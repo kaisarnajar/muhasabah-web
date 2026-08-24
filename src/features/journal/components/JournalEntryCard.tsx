@@ -83,7 +83,7 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
           </div>
         </div>
       );
-    } else if (category === 'LEARNING' || category === 'RELIGIOUS') {
+    } else if (category === 'LEARNING') {
       const colors = entry.subject ? getSubjectColor(entry.subject) : null;
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
