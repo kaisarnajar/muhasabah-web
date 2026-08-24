@@ -90,25 +90,9 @@ export default function Navigation({ notifications = [] }: NavigationProps) {
             <span className="material-symbols-outlined">auto_awesome</span>
             <span className="text-body-md">Spiritual</span>
           </Link>
-          <Link href="/dua" className={`nav-item ${pathname === '/dua' ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">favorite</span>
-            <span className="text-body-md">Dua List</span>
-          </Link>
-          <Link href="/timetable" className={`nav-item ${pathname === '/timetable' ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">calendar_today</span>
-            <span className="text-body-md">Time Table</span>
-          </Link>
-          <Link href="/tools" className={`nav-item ${pathname.startsWith('/tools') ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">build</span>
-            <span className="text-body-md">Tools</span>
-          </Link>
-          <Link href="/goals" className={`nav-item ${pathname === '/goals' ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">target</span>
-            <span className="text-body-md">Goals</span>
-          </Link>
-          <Link href="/tasks" className={`nav-item ${pathname.startsWith('/tasks') ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">checklist</span>
-            <span className="text-body-md">Tasks</span>
+          <Link href="/journal/religious" className={`nav-item ${pathname.startsWith('/journal/religious') ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">menu_book</span>
+            <span className="text-body-md">Religious Learnings</span>
           </Link>
           <Link href="/journal/learning" className={`nav-item ${pathname.startsWith('/journal/learning') ? 'active' : ''}`}>
             <span className="material-symbols-outlined">school</span>
@@ -118,17 +102,9 @@ export default function Navigation({ notifications = [] }: NavigationProps) {
             <span className="material-symbols-outlined">work</span>
             <span className="text-body-md">Office Work</span>
           </Link>
-          <Link href="/journal/religious" className={`nav-item ${pathname.startsWith('/journal/religious') ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">mosque</span>
-            <span className="text-body-md">Religious Learnings</span>
-          </Link>
-          <Link href="/relapse" className={`nav-item ${pathname === '/relapse' ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">health_and_safety</span>
-            <span className="text-body-md">Habit Tracker</span>
-          </Link>
-          <Link href="/fitness" className={`nav-item ${pathname === '/fitness' ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">fitness_center</span>
-            <span className="text-body-md">Fitness</span>
+          <Link href="/tools" className={`nav-item ${pathname.startsWith('/tools') ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">build</span>
+            <span className="text-body-md">Tools</span>
           </Link>
           <Link href="/transactions" className={`nav-item ${pathname === '/transactions' ? 'active' : ''}`}>
             <span className="material-symbols-outlined">payments</span>
@@ -138,8 +114,32 @@ export default function Navigation({ notifications = [] }: NavigationProps) {
             <span className="material-symbols-outlined">account_balance</span>
             <span className="text-body-md">Ledger</span>
           </Link>
+          <Link href="/fitness" className={`nav-item ${pathname === '/fitness' ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">fitness_center</span>
+            <span className="text-body-md">Fitness</span>
+          </Link>
+          <Link href="/timetable" className={`nav-item ${pathname === '/timetable' ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">calendar_today</span>
+            <span className="text-body-md">Time Table</span>
+          </Link>
+          <Link href="/relapse" className={`nav-item ${pathname === '/relapse' ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">health_and_safety</span>
+            <span className="text-body-md">Habit Tracker</span>
+          </Link>
+          <Link href="/goals" className={`nav-item ${pathname === '/goals' ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">target</span>
+            <span className="text-body-md">Goals</span>
+          </Link>
+          <Link href="/tasks" className={`nav-item ${pathname.startsWith('/tasks') ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">checklist</span>
+            <span className="text-body-md">Tasks</span>
+          </Link>
+          <Link href="/dua" className={`nav-item ${pathname === '/dua' ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">favorite</span>
+            <span className="text-body-md">Dua List</span>
+          </Link>
           <Link href="/books" className={`nav-item ${pathname === '/books' ? 'active' : ''}`}>
-            <span className="material-symbols-outlined">menu_book</span>
+            <span className="material-symbols-outlined">auto_stories</span>
             <span className="text-body-md">Books</span>
           </Link>
           <Link href="/documents" className={`nav-item ${pathname === '/documents' ? 'active' : ''}`}>

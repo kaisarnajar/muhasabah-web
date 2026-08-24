@@ -130,6 +130,7 @@ model SpiritualDayLog {
 enum JournalCategory {
   OFFICE
   LEARNING
+  RELIGIOUS
   MISC
   RELIGIOUS
 }

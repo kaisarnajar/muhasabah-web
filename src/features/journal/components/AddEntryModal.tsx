@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { JournalCategory } from '@prisma/client';
 import { addJournalEntry } from '@/actions/index';
-import { PREDEFINED_TOPICS, WORK_TYPES, MISC_ACTIVITIES } from './constants';
+import { PREDEFINED_TOPICS, RELIGIOUS_TOPICS, WORK_TYPES, MISC_ACTIVITIES } from './constants';
 import { useToast } from '@/context/ToastContext';
 
 interface Props {
@@ -47,7 +47,7 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
       formData.append('category', category);
       if (date) formData.append('date', date);
       
-      if (category === 'LEARNING') {
+      if (category === 'LEARNING' || category === 'RELIGIOUS') {
         const finalSubject = selectedTopicOption === 'OTHER' ? subject.trim() : selectedTopicOption;
         if (finalSubject) {
           formData.append('subject', finalSubject);
@@ -124,7 +124,7 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
           />
         </div>
         
-        {category === 'LEARNING' && (
+        {(category === 'LEARNING' || category === 'RELIGIOUS') && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -137,7 +137,7 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
                 style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px', padding: '10px 14px', backgroundColor: 'var(--c-surface-container-high)', border: '1px solid var(--c-outline-variant)' }}
               >
                 <option value="">Select a topic (Optional)</option>
-                {PREDEFINED_TOPICS.map(t => (
+                {(category === 'RELIGIOUS' ? RELIGIOUS_TOPICS : PREDEFINED_TOPICS).map(t => (
                   <option key={t} value={t}>{t}</option>
                 ))}
                 <option value="OTHER">Other...</option>
@@ -151,7 +151,7 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Next.js, System Design, Communication"
+                  placeholder={category === 'RELIGIOUS' ? "e.g. Surah Al-Kahf Tafseer, Tajweed rules" : "e.g. Next.js, System Design"}
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   className="search-input"

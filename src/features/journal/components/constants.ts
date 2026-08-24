@@ -3,9 +3,24 @@ import { JournalCategory } from '@prisma/client';
 export const CATEGORY_LABELS: Record<JournalCategory, string> = {
   OFFICE: 'Office Work',
   LEARNING: 'Career Learnings',
+  RELIGIOUS: 'Religious Learnings',
   MISC: 'Miscellaneous',
   RELIGIOUS: 'Religious Learnings',
 };
+
+export const RELIGIOUS_TOPICS = [
+  'Quran Tafseer & Study',
+  'Hadith & Sunnah',
+  'Islamic Fiqh & Jurisprudence',
+  'Seerah (Prophetic Biography)',
+  'Tajweed & Recitation',
+  'Arabic Language Studies',
+  'Aqeedah & Islamic Beliefs',
+  'Spiritual Reflections & Heart Purification',
+  'Islamic History & Companions',
+  'Dua & Supplications Study',
+  'General Islamic Reflection'
+];
 
 export const WORK_TYPES = [
   'Feature',

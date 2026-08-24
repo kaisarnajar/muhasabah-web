@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { JournalCategory, JournalEntry } from '@prisma/client';
 import { editJournalEntry } from '@/actions/index';
-import { PREDEFINED_TOPICS, WORK_TYPES, MISC_ACTIVITIES } from './constants';
+import { PREDEFINED_TOPICS, RELIGIOUS_TOPICS, WORK_TYPES, MISC_ACTIVITIES } from './constants';
 import { useToast } from '@/context/ToastContext';
 
 interface Props {
@@ -35,9 +35,10 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
     if (isOpen && selectedEntry) {
       setEditContent(selectedEntry.content);
       
-      if (category === 'LEARNING') {
+      if (category === 'LEARNING' || category === 'RELIGIOUS') {
         const subj = selectedEntry.subject || '';
-        if (PREDEFINED_TOPICS.includes(subj)) {
+        const topicsList = category === 'RELIGIOUS' ? RELIGIOUS_TOPICS : PREDEFINED_TOPICS;
+        if (topicsList.includes(subj)) {
           setEditSelectedTopicOption(subj);
           setEditSubject('');
         } else if (subj) {
@@ -72,7 +73,7 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
 
   const handleEdit = async () => {
     try {
-      const subjectValue = category === 'LEARNING'
+      const subjectValue = (category === 'LEARNING' || category === 'RELIGIOUS')
         ? (editSelectedTopicOption === 'OTHER' ? editSubject.trim() || null : editSelectedTopicOption || null)
         : category === 'RELIGIOUS' ? (editSubject.trim() || null) : null;
       const projectValue = category === 'OFFICE' ? editProject.trim() || null : null;
@@ -130,7 +131,7 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
           />
         </div>
 
-        {category === 'LEARNING' && (
+        {(category === 'LEARNING' || category === 'RELIGIOUS') && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
@@ -143,7 +144,7 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
                 style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px', padding: '10px 14px', backgroundColor: 'var(--c-surface-container-high)', border: '1px solid var(--c-outline-variant)' }}
               >
                 <option value="">Select a topic (Optional)</option>
-                {PREDEFINED_TOPICS.map(t => (
+                {(category === 'RELIGIOUS' ? RELIGIOUS_TOPICS : PREDEFINED_TOPICS).map(t => (
                   <option key={t} value={t}>{t}</option>
                 ))}
                 <option value="OTHER">Other...</option>
@@ -157,7 +158,7 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Next.js, System Design, Communication"
+                  placeholder={category === 'RELIGIOUS' ? "e.g. Surah Al-Kahf Tafseer, Tajweed rules" : "e.g. Next.js, System Design"}
                   value={editSubject}
                   onChange={(e) => setEditSubject(e.target.value)}
                   className="search-input"

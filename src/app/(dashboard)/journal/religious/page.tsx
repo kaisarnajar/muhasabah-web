@@ -1,4 +1,4 @@
-import { getJournalEntries } from '@/actions/index';
+import { getJournalEntries } from '@/features/journal/actions';
 import { BookOpenText } from 'lucide-react';
 import JournalDashboard from "@/features/journal/components/JournalDashboard";
 
