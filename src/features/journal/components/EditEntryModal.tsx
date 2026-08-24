@@ -75,7 +75,7 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
     try {
       const subjectValue = (category === 'LEARNING' || category === 'RELIGIOUS')
         ? (editSelectedTopicOption === 'OTHER' ? editSubject.trim() || null : editSelectedTopicOption || null)
-        : category === 'RELIGIOUS' ? (editSubject.trim() || null) : null;
+        : null;
       const projectValue = category === 'OFFICE' ? editProject.trim() || null : null;
       const ticketValue = category === 'OFFICE' ? editTicketId.trim() || null : null;
       const typeValue = category === 'OFFICE' ? editWorkType : null;
