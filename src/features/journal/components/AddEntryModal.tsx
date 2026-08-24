@@ -54,6 +54,12 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
         }
       }
       
+      if (category === 'RELIGIOUS') {
+        if (subject.trim()) {
+          formData.append('subject', subject.trim());
+        }
+      }
+      
       if (category === 'OFFICE') {
         if (project.trim()) formData.append('project', project.trim());
         if (ticketId.trim()) formData.append('ticketId', ticketId.trim());
@@ -99,7 +105,7 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
       <div className="card" style={{ width: '100%', maxWidth: '500px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px', boxShadow: 'var(--shadow-lg)', border: '1px solid var(--c-outline-variant)', maxHeight: '90vh', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
           <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700 }}>
-            {category === 'OFFICE' ? 'Log Office Work' : category === 'LEARNING' ? 'What did I learn today?' : category === 'MISC' ? 'Log Life Event' : 'New Journal Entry'}
+            {category === 'OFFICE' ? 'Log Office Work' : category === 'LEARNING' ? 'What did I learn today?' : category === 'RELIGIOUS' ? 'Log Religious Learning' : category === 'MISC' ? 'Log Life Event' : 'New Journal Entry'}
           </h3>
           <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--c-on-surface-variant)' }}><X size={20} /></button>
         </div>
@@ -153,6 +159,22 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
                 />
               </div>
             )}
+          </div>
+        )}
+
+        {category === 'RELIGIOUS' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Subject / Topic (Optional)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Tafseer, Seerah, Hadith, Fiqh"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className="search-input"
+              style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }}
+            />
           </div>
         )}
 

@@ -55,6 +55,7 @@ export async function addJournalEntry(formData: FormData) {
   });
   revalidatePath('/journal/office');
   revalidatePath('/journal/learning');
+  revalidatePath('/journal/religious');
   revalidatePath('/journal/misc');
   revalidatePath('/');
 }
@@ -68,6 +69,7 @@ export async function deleteJournalEntry(id: number) {
   });
   revalidatePath('/journal/office');
   revalidatePath('/journal/learning');
+  revalidatePath('/journal/religious');
   revalidatePath('/journal/misc');
   revalidatePath('/');
 }
@@ -105,6 +107,7 @@ export async function editJournalEntry(
   });
   revalidatePath('/journal/office');
   revalidatePath('/journal/learning');
+  revalidatePath('/journal/religious');
   revalidatePath('/journal/misc');
   revalidatePath('/');
 }
@@ -125,6 +128,7 @@ export async function togglePinJournalEntry(id: number) {
 
   revalidatePath('/journal/office');
   revalidatePath('/journal/learning');
+  revalidatePath('/journal/religious');
   revalidatePath('/journal/misc');
   revalidatePath('/');
 }

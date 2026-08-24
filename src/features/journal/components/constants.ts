@@ -4,6 +4,7 @@ export const CATEGORY_LABELS: Record<JournalCategory, string> = {
   OFFICE: 'Office Work',
   LEARNING: 'Career Learnings',
   MISC: 'Miscellaneous',
+  RELIGIOUS: 'Religious Learnings',
 };
 
 export const WORK_TYPES = [

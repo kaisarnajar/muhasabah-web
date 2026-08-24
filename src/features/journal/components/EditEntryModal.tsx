@@ -49,6 +49,10 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
         }
       }
       
+      if (category === 'RELIGIOUS') {
+        setEditSubject(selectedEntry.subject || '');
+      }
+      
       setEditProject(selectedEntry.project || '');
       setEditTicketId(selectedEntry.ticketId || '');
       setEditWorkType(selectedEntry.workType || 'Feature');
@@ -70,7 +74,7 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
     try {
       const subjectValue = category === 'LEARNING'
         ? (editSelectedTopicOption === 'OTHER' ? editSubject.trim() || null : editSelectedTopicOption || null)
-        : null;
+        : category === 'RELIGIOUS' ? (editSubject.trim() || null) : null;
       const projectValue = category === 'OFFICE' ? editProject.trim() || null : null;
       const ticketValue = category === 'OFFICE' ? editTicketId.trim() || null : null;
       const typeValue = category === 'OFFICE' ? editWorkType : null;
@@ -161,6 +165,22 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
                 />
               </div>
             )}
+          </div>
+        )}
+
+        {category === 'RELIGIOUS' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              Subject / Topic (Optional)
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Tafseer, Seerah, Hadith, Fiqh"
+              value={editSubject}
+              onChange={(e) => setEditSubject(e.target.value)}
+              className="search-input"
+              style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }}
+            />
           </div>
         )}
 

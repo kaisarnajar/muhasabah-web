@@ -118,6 +118,10 @@ export default function Navigation({ notifications = [] }: NavigationProps) {
             <span className="material-symbols-outlined">work</span>
             <span className="text-body-md">Office Work</span>
           </Link>
+          <Link href="/journal/religious" className={`nav-item ${pathname.startsWith('/journal/religious') ? 'active' : ''}`}>
+            <span className="material-symbols-outlined">mosque</span>
+            <span className="text-body-md">Religious Learnings</span>
+          </Link>
           <Link href="/relapse" className={`nav-item ${pathname === '/relapse' ? 'active' : ''}`}>
             <span className="material-symbols-outlined">health_and_safety</span>
             <span className="text-body-md">Habit Tracker</span>

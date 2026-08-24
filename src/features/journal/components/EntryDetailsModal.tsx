@@ -45,7 +45,7 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Entry Details</span>
-            {category === 'LEARNING' && selectedEntry.subject && (
+            {(category === 'LEARNING' || category === 'RELIGIOUS') && selectedEntry.subject && (
               <span style={{ 
                 fontSize: '10px', 
                 fontWeight: 700, 
