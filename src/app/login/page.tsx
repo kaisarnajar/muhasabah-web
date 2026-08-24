@@ -35,7 +35,7 @@ export default function Login() {
         <h2 className="text-headline-md" style={{ marginBottom: '0.5rem' }}>Welcome Back</h2>
         <p className="text-body-md text-on-surface-variant" style={{ marginBottom: '2rem' }}>Sign in to continue to Muhasabah</p>
         
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <form onSubmit={handleSubmit} method="POST" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <input
             type="email"
             name="email"
