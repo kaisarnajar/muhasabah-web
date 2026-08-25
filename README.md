@@ -49,6 +49,7 @@ A comprehensive personal dashboard and self-accountability app to help you track
 ### 📓 Structured Journal
 - **Office Logs:** Track project, Ticket ID, work type (Feature, Bug Fix, Refactor, Meeting, Deployment, Support), and duration
 - **Career Learning:** 35+ predefined topics across Mobile, Web, Languages, CS Fundamentals, AI/ML, DevOps, Cloud — or custom free-text topics
+- **Religious Learning:** Subject/Topic tags for Islamic studies (e.g., Tafseer, Seerah, Hadith, Fiqh)
 - **Miscellaneous:** Location, activity type, tag, and free-form content
 - Pinned journal entries and category search/filtering
 
@@ -183,7 +184,7 @@ src/
 | `SpiritualHabit` | name, isPrayer |
 | `SpiritualHabitLog` | habitId, date, isCompleted, prayedWithJamaat |
 | `SpiritualDayLog` | date, quranMemorization, otherActivities, shortcomings |
-| `JournalEntry` | content, category (OFFICE/LEARNING/MISC), project, ticketId, workType, duration, location, activity, tag |
+| `JournalEntry` | content, category (OFFICE/LEARNING/MISC/RELIGIOUS), project, ticketId, workType, duration, location, activity, tag |
 | `DailyTask` | title, isCompleted, targetDate, category |
 | `WeekendTask` + `WeekendTaskLog` | Recurring weekly checklists & status history matrix |
 | `FitnessLog` | activity, duration, distance, muscleGroup, exercisesCount, setsCount, repsCount, date |
