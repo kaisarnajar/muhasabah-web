@@ -272,9 +272,9 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
           zIndex: 999999, 
           width: '100vw', 
           height: '100vh', 
-          backgroundColor: '#090d16',
-          backgroundImage: 'radial-gradient(ellipse at 50% 35%, #1e293b 0%, #090d16 85%)',
-          color: '#f8fafc',
+          backgroundColor: 'var(--c-background)',
+          backgroundImage: 'radial-gradient(ellipse at 50% 35%, var(--c-surface-container-high) 0%, var(--c-background) 85%)',
+          color: 'var(--c-on-surface)',
           display: 'flex', 
           flexDirection: 'column', 
           alignItems: 'center', 
@@ -282,7 +282,8 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
           padding: '32px 24px', 
           boxSizing: 'border-box', 
           overflowY: 'auto',
-          fontFamily: 'inherit'
+          fontFamily: 'inherit',
+          transition: 'all 0.3s ease'
         }}
       >
         {/* Ambient Glow Background Effect */}
@@ -315,13 +316,13 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#eab308'
+              color: 'var(--c-primary)'
             }}>
               <Clock size={22} />
             </div>
             <div>
-              <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.3px' }}>Pomodoro Focus</h1>
-              <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8', fontWeight: 500 }}>Deep focus mode without interruptions</p>
+              <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: 'var(--c-on-surface)', letterSpacing: '-0.3px' }}>Pomodoro Focus</h1>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>Deep focus mode without interruptions</p>
             </div>
           </div>
 
@@ -335,13 +336,12 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 gap: '8px',
                 padding: '10px 16px',
                 borderRadius: '24px',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
-                backgroundColor: soundEnabled ? 'rgba(212, 175, 55, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                color: soundEnabled ? '#facc15' : '#94a3b8',
+                border: '1px solid var(--c-outline)',
+                backgroundColor: soundEnabled ? 'rgba(212, 175, 55, 0.15)' : 'var(--c-surface-container-high)',
+                color: soundEnabled ? 'var(--c-primary)' : 'var(--c-on-surface-variant)',
                 cursor: 'pointer',
                 fontSize: '13px',
                 fontWeight: 600,
-                backdropFilter: 'blur(10px)',
                 transition: 'all 0.2s'
               }}
             >
@@ -358,14 +358,13 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 gap: '8px',
                 padding: '10px 18px',
                 borderRadius: '24px',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-                backgroundColor: 'rgba(255, 255, 255, 0.12)',
-                color: '#ffffff',
+                border: '1px solid var(--c-primary)',
+                backgroundColor: 'var(--c-primary)',
+                color: 'var(--c-on-primary)',
                 cursor: 'pointer',
                 fontSize: '13px',
                 fontWeight: 700,
-                backdropFilter: 'blur(10px)',
-                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+                boxShadow: 'var(--shadow-sm)',
                 transition: 'all 0.2s'
               }}
             >
@@ -389,12 +388,12 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                   borderRadius: '24px',
                   fontWeight: 700,
                   fontSize: '14px',
-                  backgroundColor: selectedMinutes === mins ? '#d4af37' : 'rgba(255, 255, 255, 0.08)',
-                  color: selectedMinutes === mins ? '#0f172a' : '#cbd5e1',
-                  border: selectedMinutes === mins ? '1px solid #eab308' : '1px solid rgba(255, 255, 255, 0.12)',
+                  backgroundColor: selectedMinutes === mins ? 'var(--c-primary)' : 'var(--c-surface-container-high)',
+                  color: selectedMinutes === mins ? 'var(--c-on-primary)' : 'var(--c-on-surface-variant)',
+                  border: selectedMinutes === mins ? '1px solid var(--c-primary)' : '1px solid var(--c-outline)',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: selectedMinutes === mins ? '0 0 16px rgba(212, 175, 55, 0.4)' : 'none'
+                  boxShadow: selectedMinutes === mins ? 'var(--shadow-glow-primary)' : 'none'
                 }}
               >
                 {mins} Mins
@@ -408,32 +407,32 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               <div style={{ display: 'flex', gap: '6px' }}>
                 <button
                   onClick={() => handleAdjustMinutes(-5)}
-                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'var(--c-surface-container-high)', border: '1px solid var(--c-outline)', color: 'var(--c-on-surface)', cursor: 'pointer' }}
                 >
                   -5m
                 </button>
                 <button
                   onClick={() => handleAdjustMinutes(-1)}
-                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'var(--c-surface-container-high)', border: '1px solid var(--c-outline)', color: 'var(--c-on-surface)', cursor: 'pointer' }}
                 >
                   -1m
                 </button>
               </div>
               
-              <span style={{ fontSize: '16px', fontWeight: 700, color: '#f8fafc', minWidth: '80px', textAlign: 'center' }}>
+              <span style={{ fontSize: '16px', fontWeight: 700, color: 'var(--c-on-surface)', minWidth: '80px', textAlign: 'center' }}>
                 {selectedMinutes} mins
               </span>
 
               <div style={{ display: 'flex', gap: '6px' }}>
                 <button
                   onClick={() => handleAdjustMinutes(1)}
-                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'var(--c-surface-container-high)', border: '1px solid var(--c-outline)', color: 'var(--c-on-surface)', cursor: 'pointer' }}
                 >
                   +1m
                 </button>
                 <button
                   onClick={() => handleAdjustMinutes(5)}
-                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'var(--c-surface-container-high)', border: '1px solid var(--c-outline)', color: 'var(--c-on-surface)', cursor: 'pointer' }}
                 >
                   +5m
                 </button>
@@ -443,9 +442,9 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
           {/* Circular Progress & Clock Ring */}
           <div style={{ position: 'relative', width: '320px', height: '320px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '12px 0' }}>
-            <svg viewBox={`0 0 ${radius * 2} ${radius * 2}`} style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)', filter: 'drop-shadow(0 0 20px rgba(212, 175, 55, 0.25))' }}>
+            <svg viewBox={`0 0 ${radius * 2} ${radius * 2}`} style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)', filter: 'drop-shadow(0 0 16px rgba(191, 145, 41, 0.2))' }}>
               <circle
-                stroke="rgba(255, 255, 255, 0.1)"
+                stroke="var(--c-outline-variant)"
                 fill="transparent"
                 strokeWidth={stroke}
                 r={normalizedRadius}
@@ -465,7 +464,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               />
               <defs>
                 <linearGradient id="fsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#f59e0b" />
+                  <stop offset="0%" stopColor="var(--c-primary)" />
                   <stop offset="100%" stopColor="#10b981" />
                 </linearGradient>
               </defs>
@@ -478,8 +477,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 fontWeight: 800, 
                 fontFamily: 'monospace, sans-serif', 
                 letterSpacing: '-2px', 
-                color: '#ffffff',
-                textShadow: '0 0 30px rgba(255, 255, 255, 0.3)'
+                color: 'var(--c-on-surface)'
               }}>
                 {formatTime(secondsLeft)}
               </span>
@@ -489,8 +487,8 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 gap: '6px',
                 padding: '4px 14px',
                 borderRadius: '20px',
-                backgroundColor: isRunning ? 'rgba(245, 158, 11, 0.15)' : 'rgba(255, 255, 255, 0.08)',
-                border: isRunning ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid rgba(255, 255, 255, 0.15)',
+                backgroundColor: isRunning ? 'rgba(212, 175, 55, 0.15)' : 'var(--c-surface-container-high)',
+                border: isRunning ? '1px solid rgba(212, 175, 55, 0.3)' : '1px solid var(--c-outline)',
                 marginTop: '4px'
               }}>
                 <span style={{ 
@@ -498,7 +496,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                   fontWeight: 800, 
                   textTransform: 'uppercase', 
                   letterSpacing: '1.5px', 
-                  color: isRunning ? '#f59e0b' : '#cbd5e1'
+                  color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)'
                 }}>
                   {isRunning ? 'FOCUSING...' : secondsLeft === totalSeconds ? 'READY' : 'PAUSED'}
                 </span>
@@ -518,14 +516,13 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 width: '100%',
                 padding: '14px 20px',
                 borderRadius: '16px',
-                border: '1px solid rgba(255, 255, 255, 0.18)',
+                border: '1px solid var(--c-outline)',
                 fontSize: '15px',
                 fontWeight: 500,
                 textAlign: 'center',
-                backgroundColor: 'rgba(255, 255, 255, 0.07)',
-                color: '#ffffff',
+                backgroundColor: 'var(--c-surface-container-high)',
+                color: 'var(--c-on-surface)',
                 outline: 'none',
-                backdropFilter: 'blur(10px)',
                 boxSizing: 'border-box'
               }}
             />
@@ -550,17 +547,15 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 minHeight: '52px',
                 background: isRunning 
                   ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' 
-                  : 'linear-gradient(135deg, #d4af37 0%, #b59226 100%)',
-                color: '#ffffff',
+                  : 'var(--c-primary-gradient)',
+                color: 'var(--c-on-primary)',
                 border: 'none',
                 cursor: 'pointer',
-                boxShadow: isRunning 
-                  ? '0 8px 24px rgba(239, 68, 68, 0.35)' 
-                  : '0 8px 24px rgba(212, 175, 55, 0.35)',
+                boxShadow: 'var(--shadow-glow-primary)',
                 transition: 'all 0.2s'
               }}
             >
-              {isRunning ? <Pause size={20} color="#ffffff" /> : <Play size={20} color="#ffffff" />}
+              {isRunning ? <Pause size={20} color="var(--c-on-primary)" /> : <Play size={20} color="var(--c-on-primary)" />}
               <span>{isRunning ? 'Pause' : secondsLeft < totalSeconds ? 'Resume' : 'Start Focus'}</span>
             </button>
 
@@ -579,9 +574,9 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 gap: '8px',
                 fontSize: '15px',
                 minHeight: '52px',
-                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                color: '#ffffff',
-                border: '1px solid rgba(255, 255, 255, 0.15)',
+                backgroundColor: 'var(--c-surface-container-high)',
+                color: 'var(--c-on-surface)',
+                border: '1px solid var(--c-outline)',
                 cursor: isSaving || (secondsLeft === totalSeconds && !isRunning) ? 'not-allowed' : 'pointer',
                 opacity: isSaving || (secondsLeft === totalSeconds && !isRunning) ? 0.4 : 1,
                 transition: 'all 0.2s'
@@ -602,9 +597,9 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                   padding: '16px 20px',
                   borderRadius: '16px',
                   fontWeight: 800,
-                  backgroundColor: 'rgba(16, 185, 129, 0.2)',
-                  color: '#6ee7b7',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
+                  backgroundColor: 'var(--c-task-done-bg)',
+                  color: 'var(--c-task-done-icon)',
+                  border: '1px solid var(--c-task-done-border)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -612,7 +607,6 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                   fontSize: '15px',
                   minHeight: '52px',
                   cursor: 'pointer',
-                  backdropFilter: 'blur(10px)',
                   transition: 'all 0.2s'
                 }}
                 title="Log completed time so far"
@@ -627,7 +621,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
         {/* Inspirational Footer Quote */}
         <div style={{ zIndex: 2, textAlign: 'center', padding: '12px 0 0 0' }}>
-          <p style={{ margin: 0, fontSize: '13px', color: '#64748b', fontWeight: 600, letterSpacing: '0.5px' }}>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600, letterSpacing: '0.5px' }}>
             ✨ Muhasabah • Stay focused on what matters
           </p>
         </div>
