@@ -262,30 +262,394 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
   const progressRatio = totalSeconds > 0 ? (totalSeconds - secondsLeft) / totalSeconds : 0;
   const strokeDashoffset = circumference - progressRatio * circumference;
 
+  if (isFullscreen) {
+    return (
+      <div 
+        ref={containerRef}
+        style={{ 
+          position: 'fixed', 
+          inset: 0, 
+          zIndex: 999999, 
+          width: '100vw', 
+          height: '100vh', 
+          backgroundColor: '#090d16',
+          backgroundImage: 'radial-gradient(ellipse at 50% 35%, #1e293b 0%, #090d16 85%)',
+          color: '#f8fafc',
+          display: 'flex', 
+          flexDirection: 'column', 
+          alignItems: 'center', 
+          justifyContent: 'space-between',
+          padding: '32px 24px', 
+          boxSizing: 'border-box', 
+          overflowY: 'auto',
+          fontFamily: 'inherit'
+        }}
+      >
+        {/* Ambient Glow Background Effect */}
+        <div 
+          style={{
+            position: 'absolute',
+            top: '45%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: '450px',
+            height: '450px',
+            borderRadius: '50%',
+            background: isRunning 
+              ? 'radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0) 70%)' 
+              : 'radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 70%)',
+            pointerEvents: 'none',
+            transition: 'all 1s ease'
+          }}
+        />
+
+        {/* Top Header Controls */}
+        <div style={{ display: 'flex', width: '100%', maxWidth: '1000px', justifyContent: 'space-between', alignItems: 'center', zIndex: 2 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <div style={{
+              width: '42px',
+              height: '42px',
+              borderRadius: '14px',
+              backgroundColor: 'rgba(212, 175, 55, 0.15)',
+              border: '1px solid rgba(212, 175, 55, 0.3)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#eab308'
+            }}>
+              <Clock size={22} />
+            </div>
+            <div>
+              <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.3px' }}>Pomodoro Focus</h1>
+              <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8', fontWeight: 500 }}>Deep focus mode without interruptions</p>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <button
+              type="button"
+              onClick={() => setSoundEnabled(!soundEnabled)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 16px',
+                borderRadius: '24px',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                backgroundColor: soundEnabled ? 'rgba(212, 175, 55, 0.15)' : 'rgba(255, 255, 255, 0.05)',
+                color: soundEnabled ? '#facc15' : '#94a3b8',
+                cursor: 'pointer',
+                fontSize: '13px',
+                fontWeight: 600,
+                backdropFilter: 'blur(10px)',
+                transition: 'all 0.2s'
+              }}
+            >
+              {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+              <span>{soundEnabled ? 'Chime On' : 'Muted'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleFullScreen}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 18px',
+                borderRadius: '24px',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                backgroundColor: 'rgba(255, 255, 255, 0.12)',
+                color: '#ffffff',
+                cursor: 'pointer',
+                fontSize: '13px',
+                fontWeight: 700,
+                backdropFilter: 'blur(10px)',
+                boxShadow: '0 4px 12px rgba(0, 0, 0, 0.2)',
+                transition: 'all 0.2s'
+              }}
+            >
+              <Minimize2 size={16} />
+              <span>Exit Fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Main Focus Centerpiece */}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '24px', width: '100%', maxWidth: '580px', margin: 'auto 0', zIndex: 2 }}>
+          
+          {/* Presets (Horizontal Bar) */}
+          <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center', width: '100%', opacity: isRunning ? 0.6 : 1, pointerEvents: isRunning ? 'none' : 'auto' }}>
+            {PRESET_MINUTES.map((mins) => (
+              <button
+                key={mins}
+                onClick={() => handleSelectMinutes(mins)}
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '24px',
+                  fontWeight: 700,
+                  fontSize: '14px',
+                  backgroundColor: selectedMinutes === mins ? '#d4af37' : 'rgba(255, 255, 255, 0.08)',
+                  color: selectedMinutes === mins ? '#0f172a' : '#cbd5e1',
+                  border: selectedMinutes === mins ? '1px solid #eab308' : '1px solid rgba(255, 255, 255, 0.12)',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  boxShadow: selectedMinutes === mins ? '0 0 16px rgba(212, 175, 55, 0.4)' : 'none'
+                }}
+              >
+                {mins} Mins
+              </button>
+            ))}
+          </div>
+
+          {/* Custom Duration Adjustment (when not running) */}
+          {!isRunning && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', width: '100%' }}>
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <button
+                  onClick={() => handleAdjustMinutes(-5)}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                >
+                  -5m
+                </button>
+                <button
+                  onClick={() => handleAdjustMinutes(-1)}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                >
+                  -1m
+                </button>
+              </div>
+              
+              <span style={{ fontSize: '16px', fontWeight: 700, color: '#f8fafc', minWidth: '80px', textAlign: 'center' }}>
+                {selectedMinutes} mins
+              </span>
+
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <button
+                  onClick={() => handleAdjustMinutes(1)}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                >
+                  +1m
+                </button>
+                <button
+                  onClick={() => handleAdjustMinutes(5)}
+                  style={{ padding: '6px 14px', fontSize: '13px', fontWeight: 700, borderRadius: '12px', backgroundColor: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)', color: '#e2e8f0', cursor: 'pointer' }}
+                >
+                  +5m
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Circular Progress & Clock Ring */}
+          <div style={{ position: 'relative', width: '320px', height: '320px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '12px 0' }}>
+            <svg viewBox={`0 0 ${radius * 2} ${radius * 2}`} style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)', filter: 'drop-shadow(0 0 20px rgba(212, 175, 55, 0.25))' }}>
+              <circle
+                stroke="rgba(255, 255, 255, 0.1)"
+                fill="transparent"
+                strokeWidth={stroke}
+                r={normalizedRadius}
+                cx={radius}
+                cy={radius}
+              />
+              <circle
+                stroke="url(#fsGradient)"
+                fill="transparent"
+                strokeWidth={stroke}
+                strokeDasharray={circumference + ' ' + circumference}
+                style={{ strokeDashoffset, transition: 'stroke-dashoffset 0.5s ease' }}
+                strokeLinecap="round"
+                r={normalizedRadius}
+                cx={radius}
+                cy={radius}
+              />
+              <defs>
+                <linearGradient id="fsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#f59e0b" />
+                  <stop offset="100%" stopColor="#10b981" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            {/* Time text overlay */}
+            <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={{ 
+                fontSize: 'clamp(54px, 12vw, 76px)', 
+                fontWeight: 800, 
+                fontFamily: 'monospace, sans-serif', 
+                letterSpacing: '-2px', 
+                color: '#ffffff',
+                textShadow: '0 0 30px rgba(255, 255, 255, 0.3)'
+              }}>
+                {formatTime(secondsLeft)}
+              </span>
+              <div style={{ 
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 14px',
+                borderRadius: '20px',
+                backgroundColor: isRunning ? 'rgba(245, 158, 11, 0.15)' : 'rgba(255, 255, 255, 0.08)',
+                border: isRunning ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid rgba(255, 255, 255, 0.15)',
+                marginTop: '4px'
+              }}>
+                <span style={{ 
+                  fontSize: '12px', 
+                  fontWeight: 800, 
+                  textTransform: 'uppercase', 
+                  letterSpacing: '1.5px', 
+                  color: isRunning ? '#f59e0b' : '#cbd5e1'
+                }}>
+                  {isRunning ? 'FOCUSING...' : secondsLeft === totalSeconds ? 'READY' : 'PAUSED'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Task Focus Input */}
+          <div style={{ width: '100%', maxWidth: '460px' }}>
+            <input
+              type="text"
+              placeholder="What are you focusing on? (e.g. Quran Study, Coding)"
+              value={label}
+              onChange={(e) => setLabel(e.target.value)}
+              disabled={isRunning && secondsLeft < totalSeconds}
+              style={{
+                width: '100%',
+                padding: '14px 20px',
+                borderRadius: '16px',
+                border: '1px solid rgba(255, 255, 255, 0.18)',
+                fontSize: '15px',
+                fontWeight: 500,
+                textAlign: 'center',
+                backgroundColor: 'rgba(255, 255, 255, 0.07)',
+                color: '#ffffff',
+                outline: 'none',
+                backdropFilter: 'blur(10px)',
+                boxSizing: 'border-box'
+              }}
+            />
+          </div>
+
+          {/* Main Action Buttons */}
+          <div style={{ display: 'flex', gap: '14px', width: '100%', maxWidth: '460px', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginTop: '8px' }}>
+            <button
+              type="button"
+              onClick={toggleStartPause}
+              disabled={isSaving}
+              style={{
+                flex: '1 1 180px',
+                padding: '16px 28px',
+                borderRadius: '16px',
+                fontWeight: 800,
+                fontSize: '16px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '10px',
+                minHeight: '52px',
+                background: isRunning 
+                  ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' 
+                  : 'linear-gradient(135deg, #d4af37 0%, #b59226 100%)',
+                color: '#ffffff',
+                border: 'none',
+                cursor: 'pointer',
+                boxShadow: isRunning 
+                  ? '0 8px 24px rgba(239, 68, 68, 0.35)' 
+                  : '0 8px 24px rgba(212, 175, 55, 0.35)',
+                transition: 'all 0.2s'
+              }}
+            >
+              {isRunning ? <Pause size={20} color="#ffffff" /> : <Play size={20} color="#ffffff" />}
+              <span>{isRunning ? 'Pause' : secondsLeft < totalSeconds ? 'Resume' : 'Start Focus'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleReset}
+              disabled={isSaving || (secondsLeft === totalSeconds && !isRunning)}
+              style={{
+                flex: '1 1 100px',
+                padding: '16px 20px',
+                borderRadius: '16px',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '8px',
+                fontSize: '15px',
+                minHeight: '52px',
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                color: '#ffffff',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                cursor: isSaving || (secondsLeft === totalSeconds && !isRunning) ? 'not-allowed' : 'pointer',
+                opacity: isSaving || (secondsLeft === totalSeconds && !isRunning) ? 0.4 : 1,
+                transition: 'all 0.2s'
+              }}
+              title="Reset Timer"
+            >
+              <RotateCcw size={18} />
+              <span>Reset</span>
+            </button>
+
+            {secondsLeft < totalSeconds && (
+              <button
+                type="button"
+                onClick={handleFinishEarly}
+                disabled={isSaving}
+                style={{
+                  flex: '1 1 140px',
+                  padding: '16px 20px',
+                  borderRadius: '16px',
+                  fontWeight: 800,
+                  backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                  color: '#6ee7b7',
+                  border: '1px solid rgba(16, 185, 129, 0.4)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  fontSize: '15px',
+                  minHeight: '52px',
+                  cursor: 'pointer',
+                  backdropFilter: 'blur(10px)',
+                  transition: 'all 0.2s'
+                }}
+                title="Log completed time so far"
+              >
+                <CheckCircle2 size={18} />
+                <span>Finish Early</span>
+              </button>
+            )}
+          </div>
+
+        </div>
+
+        {/* Inspirational Footer Quote */}
+        <div style={{ zIndex: 2, textAlign: 'center', padding: '12px 0 0 0' }}>
+          <p style={{ margin: 0, fontSize: '13px', color: '#64748b', fontWeight: 600, letterSpacing: '0.5px' }}>
+            ✨ Muhasabah • Stay focused on what matters
+          </p>
+        </div>
+
+      </div>
+    );
+  }
+
   return (
     <div 
-      ref={containerRef}
       className="card flex-col items-center" 
       style={{ 
-        padding: isFullscreen ? '40px 24px' : '32px 24px', 
-        position: isFullscreen ? 'fixed' : 'relative', 
-        inset: isFullscreen ? 0 : undefined,
-        zIndex: isFullscreen ? 99999 : 1,
-        width: isFullscreen ? '100vw' : '100%',
-        height: isFullscreen ? '100vh' : 'auto',
-        boxSizing: 'border-box',
-        overflowY: 'auto',
-        justifyContent: isFullscreen ? 'center' : 'flex-start',
-        background: isFullscreen 
-          ? 'radial-gradient(circle at center, #111827 0%, #030712 100%)' 
-          : 'linear-gradient(145deg, var(--c-surface-container-lowest), var(--c-surface-container-low))',
-        border: isFullscreen ? 'none' : '1px solid var(--c-outline-variant)',
-        borderRadius: isFullscreen ? '0px' : '24px',
-        transition: 'all 0.3s ease'
+        padding: '32px 24px', 
+        position: 'relative', 
+        overflow: 'hidden',
+        background: 'linear-gradient(145deg, var(--c-surface-container-lowest), var(--c-surface-container-low))',
+        border: '1px solid var(--c-outline-variant)',
+        borderRadius: '24px'
       }}
     >
       {/* Header Banner */}
-      <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: isFullscreen ? '32px' : '24px', maxWidth: isFullscreen ? '560px' : '100%' }}>
+      <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 auto' }}>
           <div style={{
             width: '40px',
@@ -301,7 +665,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             <Clock size={22} />
           </div>
           <div>
-            <h2 className="text-title-lg" style={{ margin: 0, fontWeight: 700, fontSize: isFullscreen ? '20px' : '18px' }}>Pomodoro Focus Timer</h2>
+            <h2 className="text-title-lg" style={{ margin: 0, fontWeight: 700, fontSize: '18px' }}>Pomodoro Focus Timer</h2>
             <p className="text-body-sm text-on-surface-variant" style={{ margin: 0, fontSize: '13px' }}>
               Deep focus mode without interruptions
             </p>
@@ -342,24 +706,24 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               padding: '8px 14px',
               borderRadius: '20px',
               border: '1px solid var(--c-primary)',
-              backgroundColor: isFullscreen ? 'var(--c-primary)' : 'rgba(212, 175, 55, 0.1)',
-              color: isFullscreen ? 'var(--c-on-primary)' : 'var(--c-primary)',
+              backgroundColor: 'rgba(212, 175, 55, 0.1)',
+              color: 'var(--c-primary)',
               cursor: 'pointer',
               fontSize: '13px',
               fontWeight: 700,
               transition: 'all 0.2s',
               boxShadow: 'var(--shadow-xs)'
             }}
-            title={isFullscreen ? 'Exit Fullscreen' : 'Make Timer Fullscreen'}
+            title="Make Timer Fullscreen"
           >
-            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-            <span>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
+            <Maximize2 size={16} />
+            <span>Fullscreen</span>
           </button>
         </div>
       </div>
 
       {/* Timer Controls & Presets */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: isFullscreen ? '24px' : '20px', width: '100%', maxWidth: isFullscreen ? '560px' : '440px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', width: '100%', maxWidth: '440px' }}>
         
         {/* Preset Selector */}
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', width: '100%', opacity: isRunning ? 0.6 : 1, pointerEvents: isRunning ? 'none' : 'auto' }}>
@@ -370,10 +734,10 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               style={{
                 flex: '1 1 70px',
                 minWidth: '65px',
-                padding: isFullscreen ? '10px 16px' : '8px 12px',
+                padding: '8px 12px',
                 borderRadius: '20px',
                 fontWeight: 700,
-                fontSize: isFullscreen ? '14px' : '13px',
+                fontSize: '13px',
                 backgroundColor: selectedMinutes === mins ? 'var(--c-primary)' : 'var(--c-surface-container-high)',
                 color: selectedMinutes === mins ? 'var(--c-on-primary)' : 'var(--c-on-surface-variant)',
                 border: '1px solid var(--c-outline-variant)',
@@ -431,17 +795,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
         )}
 
         {/* Circular Progress & Countdown */}
-        <div style={{ 
-          position: 'relative', 
-          width: '100%', 
-          maxWidth: isFullscreen ? '310px' : '240px', 
-          aspectRatio: '1', 
-          display: 'flex', 
-          alignItems: 'center', 
-          justifyContent: 'center', 
-          margin: isFullscreen ? '16px 0' : '8px 0',
-          transition: 'all 0.3s ease'
-        }}>
+        <div style={{ position: 'relative', width: '100%', maxWidth: '240px', aspectRatio: '1', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '8px 0' }}>
           <svg viewBox={`0 0 ${radius * 2} ${radius * 2}`} style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
             {/* Background Track */}
             <circle
@@ -474,23 +828,10 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
           {/* Time text overlay */}
           <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ 
-              fontSize: isFullscreen ? 'clamp(44px, 10vw, 62px)' : 'clamp(32px, 8vw, 46px)', 
-              fontWeight: 800, 
-              fontFamily: 'monospace', 
-              letterSpacing: '-1px', 
-              color: 'var(--c-on-surface)' 
-            }}>
+            <span style={{ fontSize: 'clamp(32px, 8vw, 46px)', fontWeight: 800, fontFamily: 'monospace', letterSpacing: '-1px', color: 'var(--c-on-surface)' }}>
               {formatTime(secondsLeft)}
             </span>
-            <span style={{ 
-              fontSize: isFullscreen ? '14px' : '12px', 
-              fontWeight: 700, 
-              textTransform: 'uppercase', 
-              letterSpacing: '1px', 
-              color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', 
-              marginTop: '-4px' 
-            }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', marginTop: '-4px' }}>
               {isRunning ? 'FOCUSING...' : secondsLeft === totalSeconds ? 'READY' : 'PAUSED'}
             </span>
           </div>
@@ -507,10 +848,10 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             className="search-input"
             style={{
               width: '100%',
-              padding: isFullscreen ? '14px 20px' : '12px 16px',
+              padding: '12px 16px',
               borderRadius: '14px',
               border: '1px solid var(--c-outline-variant)',
-              fontSize: isFullscreen ? '15px' : '14px',
+              fontSize: '14px',
               textAlign: 'center',
               backgroundColor: 'var(--c-surface-container-high)',
               color: 'var(--c-on-surface)'
