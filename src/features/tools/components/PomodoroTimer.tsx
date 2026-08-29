@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Play, Pause, RotateCcw, CheckCircle2, Clock, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { Play, Pause, RotateCcw, CheckCircle2, Clock, Sparkles, Volume2, VolumeX, Maximize2, Minimize2 } from 'lucide-react';
 import { addFocusSession } from '@/features/tools/actions';
 import { useToast } from '@/context/ToastContext';
 import { FocusSession } from '@prisma/client';
@@ -53,10 +53,62 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
   const [label, setLabel] = useState<string>('');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [isSaving, setIsSaving] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
   const { showToast } = useToast();
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const targetEndTimeRef = useRef<number | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const toggleFullScreen = async () => {
+    if (!isFullscreen) {
+      setIsFullscreen(true);
+      if (containerRef.current && containerRef.current.requestFullscreen) {
+        try {
+          await containerRef.current.requestFullscreen();
+        } catch (err) {
+          console.error('Error entering fullscreen:', err);
+        }
+      }
+    } else {
+      setIsFullscreen(false);
+      if (document.fullscreenElement && document.exitFullscreen) {
+        try {
+          await document.exitFullscreen();
+        } catch (err) {
+          console.error('Error exiting fullscreen:', err);
+        }
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      const isNativeFs = Boolean(document.fullscreenElement);
+      if (!isNativeFs && isFullscreen) {
+        setIsFullscreen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isFullscreen) {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        setIsFullscreen(false);
+      }
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isFullscreen]);
 
   const totalSeconds = selectedMinutes * 60;
 
@@ -212,18 +264,28 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
   return (
     <div 
+      ref={containerRef}
       className="card flex-col items-center" 
       style={{ 
-        padding: '32px 24px', 
-        position: 'relative', 
-        overflow: 'hidden',
-        background: 'linear-gradient(145deg, var(--c-surface-container-lowest), var(--c-surface-container-low))',
-        border: '1px solid var(--c-outline-variant)',
-        borderRadius: '24px'
+        padding: isFullscreen ? '40px 24px' : '32px 24px', 
+        position: isFullscreen ? 'fixed' : 'relative', 
+        inset: isFullscreen ? 0 : undefined,
+        zIndex: isFullscreen ? 99999 : 1,
+        width: isFullscreen ? '100vw' : '100%',
+        height: isFullscreen ? '100vh' : 'auto',
+        boxSizing: 'border-box',
+        overflowY: 'auto',
+        justifyContent: isFullscreen ? 'center' : 'flex-start',
+        background: isFullscreen 
+          ? 'radial-gradient(circle at center, #111827 0%, #030712 100%)' 
+          : 'linear-gradient(145deg, var(--c-surface-container-lowest), var(--c-surface-container-low))',
+        border: isFullscreen ? 'none' : '1px solid var(--c-outline-variant)',
+        borderRadius: isFullscreen ? '0px' : '24px',
+        transition: 'all 0.3s ease'
       }}
     >
       {/* Header Banner */}
-      <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '24px' }}>
+      <div style={{ display: 'flex', width: '100%', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: isFullscreen ? '32px' : '24px', maxWidth: isFullscreen ? '560px' : '100%' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 auto' }}>
           <div style={{
             width: '40px',
@@ -239,40 +301,65 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             <Clock size={22} />
           </div>
           <div>
-            <h2 className="text-title-lg" style={{ margin: 0, fontWeight: 700, fontSize: '18px' }}>Pomodoro Focus Timer</h2>
+            <h2 className="text-title-lg" style={{ margin: 0, fontWeight: 700, fontSize: isFullscreen ? '20px' : '18px' }}>Pomodoro Focus Timer</h2>
             <p className="text-body-sm text-on-surface-variant" style={{ margin: 0, fontSize: '13px' }}>
               Deep focus mode without interruptions
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setSoundEnabled(!soundEnabled)}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '6px 12px',
-            borderRadius: '20px',
-            border: '1px solid var(--c-outline-variant)',
-            backgroundColor: soundEnabled ? 'var(--c-surface-container-high)' : 'transparent',
-            color: soundEnabled ? 'var(--c-primary)' : 'var(--c-on-surface-variant)',
-            cursor: 'pointer',
-            fontSize: '13px',
-            fontWeight: 600,
-            transition: 'all 0.2s',
-            alignSelf: 'flex-start'
-          }}
-          title={soundEnabled ? 'Chime Enabled' : 'Chime Muted'}
-        >
-          {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-          <span>{soundEnabled ? 'Chime On' : 'Muted'}</span>
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button
+            type="button"
+            onClick={() => setSoundEnabled(!soundEnabled)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '8px 14px',
+              borderRadius: '20px',
+              border: '1px solid var(--c-outline-variant)',
+              backgroundColor: soundEnabled ? 'var(--c-surface-container-high)' : 'transparent',
+              color: soundEnabled ? 'var(--c-primary)' : 'var(--c-on-surface-variant)',
+              cursor: 'pointer',
+              fontSize: '13px',
+              fontWeight: 600,
+              transition: 'all 0.2s'
+            }}
+            title={soundEnabled ? 'Chime Enabled' : 'Chime Muted'}
+          >
+            {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+            <span>{soundEnabled ? 'Chime On' : 'Muted'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleFullScreen}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '8px 14px',
+              borderRadius: '20px',
+              border: '1px solid var(--c-primary)',
+              backgroundColor: isFullscreen ? 'var(--c-primary)' : 'rgba(212, 175, 55, 0.1)',
+              color: isFullscreen ? 'var(--c-on-primary)' : 'var(--c-primary)',
+              cursor: 'pointer',
+              fontSize: '13px',
+              fontWeight: 700,
+              transition: 'all 0.2s',
+              boxShadow: 'var(--shadow-xs)'
+            }}
+            title={isFullscreen ? 'Exit Fullscreen' : 'Make Timer Fullscreen'}
+          >
+            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+            <span>{isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Timer Controls & Presets */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', width: '100%', maxWidth: '440px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: isFullscreen ? '24px' : '20px', width: '100%', maxWidth: isFullscreen ? '560px' : '440px' }}>
         
         {/* Preset Selector */}
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', width: '100%', opacity: isRunning ? 0.6 : 1, pointerEvents: isRunning ? 'none' : 'auto' }}>
@@ -283,10 +370,10 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               style={{
                 flex: '1 1 70px',
                 minWidth: '65px',
-                padding: '8px 12px',
+                padding: isFullscreen ? '10px 16px' : '8px 12px',
                 borderRadius: '20px',
                 fontWeight: 700,
-                fontSize: '13px',
+                fontSize: isFullscreen ? '14px' : '13px',
                 backgroundColor: selectedMinutes === mins ? 'var(--c-primary)' : 'var(--c-surface-container-high)',
                 color: selectedMinutes === mins ? 'var(--c-on-primary)' : 'var(--c-on-surface-variant)',
                 border: '1px solid var(--c-outline-variant)',
@@ -344,7 +431,17 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
         )}
 
         {/* Circular Progress & Countdown */}
-        <div style={{ position: 'relative', width: '100%', maxWidth: '240px', aspectRatio: '1', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '8px 0' }}>
+        <div style={{ 
+          position: 'relative', 
+          width: '100%', 
+          maxWidth: isFullscreen ? '310px' : '240px', 
+          aspectRatio: '1', 
+          display: 'flex', 
+          alignItems: 'center', 
+          justifyContent: 'center', 
+          margin: isFullscreen ? '16px 0' : '8px 0',
+          transition: 'all 0.3s ease'
+        }}>
           <svg viewBox={`0 0 ${radius * 2} ${radius * 2}`} style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}>
             {/* Background Track */}
             <circle
@@ -377,10 +474,23 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
           {/* Time text overlay */}
           <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontSize: 'clamp(32px, 8vw, 46px)', fontWeight: 800, fontFamily: 'monospace', letterSpacing: '-1px', color: 'var(--c-on-surface)' }}>
+            <span style={{ 
+              fontSize: isFullscreen ? 'clamp(44px, 10vw, 62px)' : 'clamp(32px, 8vw, 46px)', 
+              fontWeight: 800, 
+              fontFamily: 'monospace', 
+              letterSpacing: '-1px', 
+              color: 'var(--c-on-surface)' 
+            }}>
               {formatTime(secondsLeft)}
             </span>
-            <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', marginTop: '-4px' }}>
+            <span style={{ 
+              fontSize: isFullscreen ? '14px' : '12px', 
+              fontWeight: 700, 
+              textTransform: 'uppercase', 
+              letterSpacing: '1px', 
+              color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', 
+              marginTop: '-4px' 
+            }}>
               {isRunning ? 'FOCUSING...' : secondsLeft === totalSeconds ? 'READY' : 'PAUSED'}
             </span>
           </div>
@@ -397,10 +507,10 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             className="search-input"
             style={{
               width: '100%',
-              padding: '12px 16px',
+              padding: isFullscreen ? '14px 20px' : '12px 16px',
               borderRadius: '14px',
               border: '1px solid var(--c-outline-variant)',
-              fontSize: '14px',
+              fontSize: isFullscreen ? '15px' : '14px',
               textAlign: 'center',
               backgroundColor: 'var(--c-surface-container-high)',
               color: 'var(--c-on-surface)'
