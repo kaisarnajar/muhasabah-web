@@ -10,7 +10,8 @@ import Pager from '@/components/ui/Pager';
 
 export default async function TransactionsPage(props: { searchParams?: Promise<{ [key: string]: string | undefined }> }) {
   const searchParams = await props.searchParams;
-  const allTransactions = await getTransactions();
+  // Decimals cannot be handed to the browser.
+  const allTransactions = (await getTransactions()).map(t => ({ ...t, amount: t.amount.toString() }));
   const search = searchParams?.search || '';
   
   const filterType = searchParams?.filter || 'month';
