@@ -7,6 +7,7 @@ import { useToast } from '@/context/ToastContext';
 import { addWeekendTask, deleteWeekendTask, updateWeekendTaskStatus } from '@/features/tasks/actions';
 import DeleteConfirmButton from '@/components/ui/DeleteConfirmButton';
 import { WeekendTask, WeekendTaskLog } from '@prisma/client';
+import Pager from '@/components/ui/Pager';
 
 type TaskWithLogs = WeekendTask & { logs: WeekendTaskLog[] };
 
@@ -168,7 +169,6 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
             <button
               onClick={() => { setNewTaskTitle(''); setIsAddTaskOpen(true); }}
               className="primary-btn"
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', borderRadius: '10px', fontWeight: 700 }}
             >
               <Plus size={18} /> Add Task
             </button>
@@ -198,31 +198,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
             )}
 
             {/* Pagination Controls */}
-            {totalPages > 1 && (
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '24px' }}>
-                <button 
-                  disabled={activePage <= 1}
-                  onClick={() => setCurrentPage(activePage - 1)}
-                  className="primary-btn" 
-                  style={{ padding: '8px 16px', backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage <= 1 ? 0.5 : 1, cursor: activePage <= 1 ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-                >
-                  Previous
-                </button>
-                
-                <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-                  Page {activePage} of {totalPages}
-                </span>
-
-                <button 
-                  disabled={activePage >= totalPages}
-                  onClick={() => setCurrentPage(activePage + 1)}
-                  className="primary-btn" 
-                  style={{ padding: '8px 16px', backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage >= totalPages ? 0.5 : 1, cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-                >
-                  Next
-                </button>
-              </div>
-            )}
+            <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
           </div>
         </div>
       ) : (
@@ -257,14 +233,6 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                           cursor: 'pointer',
                           color: 'var(--c-primary)',
                           transition: 'color 0.2s'
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.color = 'var(--c-primary-light, #dcae2e)';
-                          e.currentTarget.style.textDecoration = 'underline';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.color = 'var(--c-primary)';
-                          e.currentTarget.style.textDecoration = 'none';
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -301,7 +269,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                                     height: '24px',
                                     borderRadius: '4px',
                                     backgroundColor: 'var(--c-task-done-bg)',
-                                    border: '1.5px solid var(--c-task-done-border)',
+                                    border: '1px solid var(--c-task-done-border)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -321,7 +289,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                                     height: '24px',
                                     borderRadius: '4px',
                                     backgroundColor: 'var(--c-task-undone-bg)',
-                                    border: '1.5px solid var(--c-task-undone-border)',
+                                    border: '1px solid var(--c-task-undone-border)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -364,14 +332,11 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
               <button 
                 disabled={activeWeekPage <= 1}
                 onClick={() => setCurrentPage(activeWeekPage - 1)}
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 16px', 
+                className="primary-btn" style={{ 
                   backgroundColor: activeWeekPage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', 
                   color: activeWeekPage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', 
                   opacity: activeWeekPage <= 1 ? 0.5 : 1, 
                   cursor: activeWeekPage <= 1 ? 'not-allowed' : 'pointer', 
-                  boxShadow: 'none' 
                 }}
               >
                 Previous
@@ -384,14 +349,11 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
               <button 
                 disabled={activeWeekPage >= totalWeekPages}
                 onClick={() => setCurrentPage(activeWeekPage + 1)}
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 16px', 
+                className="primary-btn" style={{ 
                   backgroundColor: activeWeekPage >= totalWeekPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', 
                   color: activeWeekPage >= totalWeekPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', 
                   opacity: activeWeekPage >= totalWeekPages ? 0.5 : 1, 
                   cursor: activeWeekPage >= totalWeekPages ? 'not-allowed' : 'pointer', 
-                  boxShadow: 'none' 
                 }}
               >
                 Next
@@ -448,8 +410,6 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               title="Close"
             >
               <X size={20} />
@@ -460,7 +420,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                 <Calendar size={22} style={{ color: 'var(--c-primary)' }} />
                 Edit Week Progress
               </h3>
-              <p className="text-label-sm text-primary" style={{ marginTop: '6px', textTransform: 'uppercase', fontWeight: 700 }}>
+              <p className="text-label-sm text-primary" style={{ marginTop: '6px', fontWeight: 700 }}>
                 {getWeekLabel(selectedEditWeek)}
               </p>
             </div>
@@ -514,7 +474,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                           borderRadius: '6px',
                           backgroundColor: status === 'DONE' ? 'var(--c-task-done-bg)' : 'transparent',
                           color: status === 'DONE' ? 'var(--c-task-done-icon)' : 'var(--c-on-surface-variant)',
-                          border: status === 'DONE' ? '1.5px solid var(--c-task-done-border)' : '1px solid var(--c-outline)',
+                          border: status === 'DONE' ? '1px solid var(--c-task-done-border)' : '1px solid var(--c-outline)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -536,7 +496,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                           borderRadius: '6px',
                           backgroundColor: status === 'UNDONE' ? 'var(--c-task-undone-bg)' : 'transparent',
                           color: status === 'UNDONE' ? 'var(--c-task-undone-icon)' : 'var(--c-on-surface-variant)',
-                          border: status === 'UNDONE' ? '1.5px solid var(--c-task-undone-border)' : '1px solid var(--c-outline)',
+                          border: status === 'UNDONE' ? '1px solid var(--c-task-undone-border)' : '1px solid var(--c-outline)',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -557,17 +517,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
               <button 
                 type="button" 
                 onClick={() => setSelectedEditWeek(null)} 
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 16px', 
-                  borderRadius: '8px',
-                  backgroundColor: 'var(--c-surface-container-high)', 
-                  color: 'var(--c-on-surface)', 
-                  boxShadow: 'none',
-                  border: '1px solid var(--c-outline-variant)',
-                  backgroundImage: 'none',
-                  fontSize: '14px'
-                }}
+                className="secondary-btn"
               >
                 Close
               </button>
@@ -660,8 +610,6 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               title="Close"
             >
               <X size={20} />
@@ -705,28 +653,13 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
               <button 
                 type="button" 
                 onClick={() => setIsAddWeekOpen(false)} 
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 16px', 
-                  borderRadius: '8px',
-                  backgroundColor: 'var(--c-surface-container-high)', 
-                  color: 'var(--c-on-surface)', 
-                  boxShadow: 'none',
-                  border: '1px solid var(--c-outline-variant)',
-                  backgroundImage: 'none',
-                  fontSize: '14px'
-                }}
+                className="secondary-btn"
               >
                 Cancel
               </button>
               <button 
                 type="submit" 
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 16px', 
-                  borderRadius: '8px',
-                  fontSize: '14px'
-                }}
+                className="primary-btn"
               >
                 Add Week
               </button>
@@ -757,7 +690,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
 
             <form onSubmit={handleAdd} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Task Name</label>
+                <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Task Name</label>
                 <input
                   type="text"
                   placeholder="e.g., Room Cleaning, Laundry..."
@@ -773,7 +706,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                 <button type="button" onClick={() => setIsAddTaskOpen(false)} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>
                   Cancel
                 </button>
-                <button type="submit" className="primary-btn" style={{ padding: '10px 24px', borderRadius: '8px' }} disabled={loading}>
+                <button type="submit" className="primary-btn" disabled={loading}>
                   {loading ? 'Adding…' : 'Add Task'}
                 </button>
               </div>
@@ -830,10 +763,10 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
             </button>
 
             <div style={{ textAlign: 'center', padding: '8px 0 0 0' }}>
-              <span className="text-label-sm text-primary" style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 700 }}>
+              <span className="text-label-sm text-primary" style={{ fontSize: '13px', fontWeight: 700 }}>
                 {getWeekLabel(new Date(selectedCell.weekDateStr))}
               </span>
-              <h4 style={{ margin: '4px 0 0 0', fontSize: '15px', fontWeight: 800, color: 'var(--c-on-surface)', wordBreak: 'break-word' }}>
+              <h4 style={{ margin: '4px 0 0 0', fontSize: '15px', fontWeight: 700, color: 'var(--c-on-surface)', wordBreak: 'break-word' }}>
                 {selectedTask.title}
               </h4>
             </div>
@@ -851,7 +784,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                   borderRadius: '8px',
                   backgroundColor: 'var(--c-task-done-bg)',
                   color: 'var(--c-task-done-icon)',
-                  border: '1.5px solid var(--c-task-done-border)',
+                  border: '1px solid var(--c-task-done-border)',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -877,7 +810,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                   borderRadius: '8px',
                   backgroundColor: 'var(--c-task-undone-bg)',
                   color: 'var(--c-task-undone-icon)',
-                  border: '1.5px solid var(--c-task-undone-border)',
+                  border: '1px solid var(--c-task-undone-border)',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -908,7 +841,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                   border: '1px solid var(--c-outline-variant)',
                   cursor: 'pointer',
                   fontWeight: 650,
-                  fontSize: '12px'
+                  fontSize: '13px'
                 }}
               >
                 Clear / Unmark
@@ -924,7 +857,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
                   border: '1px solid var(--c-outline)',
                   cursor: 'pointer',
                   fontWeight: 650,
-                  fontSize: '12px'
+                  fontSize: '13px'
                 }}
               >
                 Cancel

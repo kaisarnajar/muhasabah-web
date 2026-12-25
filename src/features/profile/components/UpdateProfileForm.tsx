@@ -56,8 +56,7 @@ export default function UpdateProfileForm({ initialName, initialEmail }: UpdateP
       </div>
       <button 
         onClick={() => setIsEditing(true)} 
-        className="primary-btn" 
-        style={{ padding: '10px 20px', borderRadius: '8px', width: 'fit-content', marginTop: '8px' }}
+        className="primary-btn" style={{ width: 'fit-content', marginTop: '8px' }}
       >
         Edit Profile Details
       </button>
@@ -134,7 +133,7 @@ export default function UpdateProfileForm({ initialName, initialEmail }: UpdateP
                 >
                   Cancel
                 </button>
-                <button type="submit" className="primary-btn" disabled={loading} style={{ padding: '10px 24px', borderRadius: '8px' }}>
+                <button type="submit" className="primary-btn" disabled={loading}>
                   {loading ? 'Saving...' : 'Save Changes'}
                 </button>
               </div>

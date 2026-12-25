@@ -153,16 +153,6 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                 cursor: 'pointer',
                 transition: 'transform 0.2s, box-shadow 0.2s, border-color 0.2s',
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-                e.currentTarget.style.borderColor = t.type === 'INCOME' ? 'rgba(34,197,94,0.4)' : 'rgba(239,68,68,0.4)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.boxShadow = 'none';
-                e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-              }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 {t.type === 'INCOME' ? (
@@ -237,7 +227,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
               gap: '24px',
               boxShadow: 'var(--shadow-lg)',
               backgroundColor: 'var(--c-surface)',
-              border: `1.5px solid ${selectedTx.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)'}`
+              border: `1px solid ${selectedTx.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)'}`
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -260,8 +250,6 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               title="Close"
             >
               <X size={20} />
@@ -285,7 +273,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
             {/* DELETE MODE VIEW */}
             {isDeleting && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                <div style={{ padding: '16px', backgroundColor: 'rgba(239,68,68,0.1)', borderRadius: '8px', border: '1px solid rgba(239,68,68,0.3)', color: 'var(--c-error)' }}>
+                <div style={{ padding: '16px', backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', borderRadius: '8px', border: '1px solid color-mix(in srgb, var(--c-error) 30%, transparent)', color: 'var(--c-error)' }}>
                   <p style={{ margin: 0, fontSize: '0.95rem', fontWeight: 500 }}>
                     <strong>Warning:</strong> Deleting this will permanently remove it from your records. This action cannot be undone.
                   </p>
@@ -295,15 +283,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     type="button"
                     onClick={() => setIsDeleting(false)}
                     disabled={loading}
-                    className="primary-btn"
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: 'var(--c-surface-container-high)',
-                      color: 'var(--c-on-surface)',
-                      boxShadow: 'none',
-                      border: '1px solid var(--c-outline-variant)'
-                    }}
+                    className="secondary-btn"
                   >
                     Cancel
                   </button>
@@ -312,12 +292,6 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     onClick={handleDelete}
                     disabled={loading}
                     className="primary-btn"
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: 'var(--c-error)',
-                      color: 'var(--c-on-error)'
-                    }}
                   >
                     {loading ? 'Deleting...' : 'Confirm Delete'}
                   </button>
@@ -341,8 +315,8 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                       flex: 1,
                       padding: '10px',
                       borderRadius: '8px',
-                      border: type === 'EXPENSE' ? '1.5px solid var(--c-error)' : '1px solid var(--c-outline-variant)',
-                      backgroundColor: type === 'EXPENSE' ? 'rgba(239,68,68,0.1)' : 'transparent',
+                      border: type === 'EXPENSE' ? '1px solid var(--c-error)' : '1px solid var(--c-outline-variant)',
+                      backgroundColor: type === 'EXPENSE' ? 'color-mix(in srgb, var(--c-error) 10%, transparent)' : 'transparent',
                       color: type === 'EXPENSE' ? 'var(--c-error)' : 'var(--c-on-surface)',
                       fontWeight: 600,
                       cursor: 'pointer'
@@ -361,8 +335,8 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                       flex: 1,
                       padding: '10px',
                       borderRadius: '8px',
-                      border: type === 'INCOME' ? '1.5px solid var(--c-primary)' : '1px solid var(--c-outline-variant)',
-                      backgroundColor: type === 'INCOME' ? 'rgba(34,197,94,0.1)' : 'transparent',
+                      border: type === 'INCOME' ? '1px solid var(--c-primary)' : '1px solid var(--c-outline-variant)',
+                      backgroundColor: type === 'INCOME' ? 'color-mix(in srgb, var(--c-primary) 10%, transparent)' : 'transparent',
                       color: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-on-surface)',
                       fontWeight: 600,
                       cursor: 'pointer'
@@ -435,15 +409,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     type="button"
                     onClick={() => setIsEditing(false)}
                     disabled={loading}
-                    className="primary-btn"
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: 'var(--c-surface-container-high)',
-                      color: 'var(--c-on-surface)',
-                      boxShadow: 'none',
-                      border: '1px solid var(--c-outline-variant)'
-                    }}
+                    className="secondary-btn"
                   >
                     Back
                   </button>
@@ -451,12 +417,6 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     type="submit"
                     disabled={loading}
                     className="primary-btn"
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)',
-                      color: type === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)'
-                    }}
                   >
                     {loading ? 'Saving...' : 'Save Changes'}
                   </button>
@@ -478,7 +438,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     )}
                     <div>
                       <p className="text-label-sm" style={{ margin: '0 0 2px 0', color: 'var(--c-on-surface-variant)' }}>Amount</p>
-                      <p style={{ margin: 0, fontWeight: 800, fontSize: '1.5rem', color: selectedTx.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)' }}>
+                      <p style={{ margin: 0, fontWeight: 700, fontSize: '1.5rem', color: selectedTx.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)' }}>
                         {selectedTx.type === 'INCOME' ? '+' : '-'}₹{Number(selectedTx.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </p>
                     </div>
@@ -519,18 +479,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                   <button
                     type="button"
                     onClick={() => setIsDeleting(true)}
-                    className="primary-btn"
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: 'transparent',
-                      color: 'var(--c-error)',
-                      boxShadow: 'none',
-                      border: '1px solid var(--c-error)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px'
-                    }}
+                    className="danger-btn"
                   >
                     <Trash2 size={16} /> Delete
                   </button>
@@ -538,15 +487,6 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     type="button"
                     onClick={() => setIsEditing(true)}
                     className="primary-btn"
-                    style={{
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      backgroundColor: 'var(--c-primary)',
-                      color: 'var(--c-on-primary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px'
-                    }}
                   >
                     <Edit size={16} /> Edit
                   </button>

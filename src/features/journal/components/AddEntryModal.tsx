@@ -107,7 +107,7 @@ export default function AddEntryModal({ isOpen, onClose, category, onSuccess }: 
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px', marginTop: '4px' }}>
           <button type="button" onClick={onClose} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-          <button onClick={handleAdd} className="primary-btn" disabled={loading} style={{ padding: '10px 24px', borderRadius: '8px' }}>{loading ? 'Saving...' : 'Save Entry'}</button>
+          <button onClick={handleAdd} className="primary-btn" disabled={loading}>{loading ? 'Saving...' : 'Save Entry'}</button>
         </div>
       </div>
     </div>,

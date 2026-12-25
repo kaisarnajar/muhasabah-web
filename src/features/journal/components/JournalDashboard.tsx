@@ -80,8 +80,7 @@ export default function JournalDashboard({ category, initialEntries }: Props) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
         <button 
           onClick={() => setIsAddOpen(true)}
-          className="primary-btn" 
-          style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '12px', fontSize: '14px', fontWeight: 700 }}
+          className="primary-btn"
         >
           <Plus size={18} /> Add New Entry
         </button>

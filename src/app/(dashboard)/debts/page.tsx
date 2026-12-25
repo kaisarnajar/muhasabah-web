@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { UserPlus, ArrowRight, Wallet } from 'lucide-react';
 import AddPersonDialog from "@/features/debts/components/AddPersonDialog";
 import SearchInput from "@/components/ui/SearchInput";
+import Pager from '@/components/ui/Pager';
 
 export default async function DebtsPage(props: { searchParams?: Promise<{ [key: string]: string | undefined }> }) {
   const searchParams = await props.searchParams;
@@ -68,7 +69,7 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
             padding: '20px',
             borderRadius: '16px',
             backgroundColor: 'var(--c-surface-container-low)',
-            border: '1.5px solid color-mix(in srgb, var(--c-primary) 30%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)',
             boxShadow: 'var(--shadow-sm)'
           }}
         >
@@ -86,10 +87,10 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
             <Wallet size={26} />
           </div>
           <div>
-            <span className="text-label-sm text-on-surface-variant" style={{ fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            <span className="text-label-sm text-on-surface-variant" style={{ fontWeight: 700 }}>
               They Owe You
             </span>
-            <h3 className="text-title-lg" style={{ color: 'var(--c-primary)', margin: '2px 0 0 0', fontWeight: 850, fontSize: '24px' }}>
+            <h3 className="text-title-lg" style={{ color: 'var(--c-primary)', margin: '2px 0 0 0', fontWeight: 700, fontSize: '24px' }}>
               ${totalTheyOweMe.toFixed(2)}
             </h3>
           </div>
@@ -105,7 +106,7 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
             padding: '20px',
             borderRadius: '16px',
             backgroundColor: 'var(--c-surface-container-low)',
-            border: '1.5px solid rgba(239, 68, 68, 0.3)',
+            border: '1px solid color-mix(in srgb, var(--c-error) 30%, transparent)',
             boxShadow: 'var(--shadow-sm)'
           }}
         >
@@ -123,10 +124,10 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
             <Wallet size={26} />
           </div>
           <div>
-            <span className="text-label-sm text-on-surface-variant" style={{ fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+            <span className="text-label-sm text-on-surface-variant" style={{ fontWeight: 700 }}>
               You Owe Them
             </span>
-            <h3 className="text-title-lg" style={{ color: 'var(--c-error)', margin: '2px 0 0 0', fontWeight: 850, fontSize: '24px' }}>
+            <h3 className="text-title-lg" style={{ color: 'var(--c-error)', margin: '2px 0 0 0', fontWeight: 700, fontSize: '24px' }}>
               ${totalIOweThem.toFixed(2)}
             </h3>
           </div>
@@ -169,33 +170,7 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
         )}
 
         {/* Pagination Controls */}
-        {totalPages > 1 && (
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '24px', gridColumn: '1 / -1' }}>
-            {currentPage > 1 ? (
-              <Link href={`?page=${currentPage - 1}`} className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none' }}>
-                Previous
-              </Link>
-            ) : (
-              <button disabled className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-lowest)', color: 'var(--c-on-surface-variant)', opacity: 0.5, cursor: 'not-allowed', boxShadow: 'none' }}>
-                Previous
-              </button>
-            )}
-            
-            <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-              Page {currentPage} of {totalPages}
-            </span>
-
-            {currentPage < totalPages ? (
-              <Link href={`?page=${currentPage + 1}`} className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none' }}>
-                Next
-              </Link>
-            ) : (
-              <button disabled className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-lowest)', color: 'var(--c-on-surface-variant)', opacity: 0.5, cursor: 'not-allowed', boxShadow: 'none' }}>
-                Next
-              </button>
-            )}
-          </div>
-        )}
+        <Pager page={currentPage} totalPages={totalPages} href={page => `?page=${page}`} />
       </div>
     </div>
   );

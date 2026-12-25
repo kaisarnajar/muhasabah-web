@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, Wallet } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import DeleteConfirmButton from '@/components/ui/DeleteConfirmButton';
+import Pager from '@/components/ui/Pager';
 
 export default async function PersonDebtPage(props: { 
   params: Promise<{ personId: string }>,
@@ -43,7 +44,7 @@ export default async function PersonDebtPage(props: {
   return (
     <div className="container-max">
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
-        <Link href="/debts" className="primary-btn" style={{ padding: '8px', borderRadius: '50%', background: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)' }}>
+        <Link href="/debts" className="secondary-btn">
           <ArrowLeft size={20} />
         </Link>
         <h2 className="text-headline-md" style={{ margin: 0 }}>{person.name}</h2>
@@ -86,19 +87,19 @@ export default async function PersonDebtPage(props: {
               const delAction = deleteDebtRecord.bind(null, debt.id, person.id);
 
               return (
-                <div key={debt.id} className="card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', borderRadius: '16px', border: `1.5px solid ${isCredit ? 'color-mix(in srgb, var(--c-primary) 25%, transparent)' : 'rgba(239,68,68,0.2)'}`, backgroundColor: 'var(--c-surface-container-low)', boxShadow: 'var(--shadow-sm)' }}>
+                <div key={debt.id} className="card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', borderRadius: '16px', border: `1px solid ${isCredit ? 'color-mix(in srgb, var(--c-primary) 25%, transparent)' : 'color-mix(in srgb, var(--c-error) 20%, transparent)'}`, backgroundColor: 'var(--c-surface-container-low)', boxShadow: 'var(--shadow-sm)' }}>
                   {/* Top row: badge + date */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: '10px', fontWeight: 700, padding: '3px 10px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.05em', backgroundColor: isCredit ? 'color-mix(in srgb, var(--c-primary) 12%, transparent)' : 'rgba(239,68,68,0.1)', color: isCredit ? 'var(--c-primary)' : '#ef4444' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 700, padding: '3px 10px', borderRadius: '20px', backgroundColor: isCredit ? 'color-mix(in srgb, var(--c-primary) 12%, transparent)' : 'color-mix(in srgb, var(--c-error) 10%, transparent)', color: isCredit ? 'var(--c-primary)' : 'var(--c-error)' }}>
                       {isCredit ? 'They Owe' : 'You Owe'}
                     </span>
-                    <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
                       {new Date(debt.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                     </span>
                   </div>
 
                   {/* Amount */}
-                  <p className="text-headline-sm" style={{ margin: 0, fontWeight: 800, color: isCredit ? 'var(--c-primary)' : '#ef4444', lineHeight: 1 }}>
+                  <p className="text-headline-sm" style={{ margin: 0, fontWeight: 700, color: isCredit ? 'var(--c-primary)' : 'var(--c-error)', lineHeight: 1 }}>
                     {isCredit ? '+' : '-'}${amt.toFixed(2)}
                   </p>
 
@@ -123,33 +124,7 @@ export default async function PersonDebtPage(props: {
             })}
 
             {/* Pagination Controls */}
-            {totalPages > 1 && (
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '24px' }}>
-                {currentPage > 1 ? (
-                  <Link href={`?page=${currentPage - 1}`} className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none' }}>
-                    Previous
-                  </Link>
-                ) : (
-                  <button disabled className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-lowest)', color: 'var(--c-on-surface-variant)', opacity: 0.5, cursor: 'not-allowed', boxShadow: 'none' }}>
-                    Previous
-                  </button>
-                )}
-                
-                <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-                  Page {currentPage} of {totalPages}
-                </span>
-
-                {currentPage < totalPages ? (
-                  <Link href={`?page=${currentPage + 1}`} className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none' }}>
-                    Next
-                  </Link>
-                ) : (
-                  <button disabled className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-lowest)', color: 'var(--c-on-surface-variant)', opacity: 0.5, cursor: 'not-allowed', boxShadow: 'none' }}>
-                    Next
-                  </button>
-                )}
-              </div>
-            )}
+            <Pager page={currentPage} totalPages={totalPages} href={page => `?page=${page}`} />
           </div>
         )}
       </div>

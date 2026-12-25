@@ -42,19 +42,19 @@ function PrayerDays({ prayer, items }: { prayer: string; items: PrayerDay[] }) {
           {item.date.toLocaleDateString(undefined, LONG_DATE)}
         </span>
         {!['Tahajjud', 'Azkaar'].includes(prayer) && item.isCompleted && (
-          <span style={{ fontSize: '11px', color: item.prayedWithJamaat ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+          <span style={{ fontSize: '13px', color: item.prayedWithJamaat ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
             <Users size={12} /> {item.prayedWithJamaat ? 'Prayed in Congregation' : 'Prayed Individually'}
           </span>
         )}
       </div>
 
       <span style={{
-        fontSize: '12px',
+        fontSize: '13px',
         fontWeight: 700,
         padding: '4px 10px',
         borderRadius: '999px',
-        backgroundColor: item.isCompleted ? 'rgba(40, 167, 69, 0.1)' : 'rgba(220, 53, 69, 0.1)',
-        color: item.isCompleted ? '#28a745' : '#dc3545',
+        backgroundColor: item.isCompleted ? 'color-mix(in srgb, var(--c-primary) 10%, transparent)' : 'color-mix(in srgb, var(--c-error) 10%, transparent)',
+        color: item.isCompleted ? 'var(--c-primary)' : 'var(--c-error)',
       }}>
         {item.isCompleted ? 'Completed' : 'Missed'}
       </span>
@@ -77,7 +77,7 @@ function TextEntries({ items, emptyText }: { items: DatedText[]; emptyText: stri
         border: '1px solid var(--c-outline-variant)'
       }}
     >
-      <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>
+      <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>
         {item.date.toLocaleDateString(undefined, LONG_DATE)}
       </span>
       <p style={{ margin: 0, fontSize: '14px', color: 'var(--c-on-surface)', whiteSpace: 'pre-wrap', fontWeight: 500, lineHeight: 1.5 }}>
@@ -129,8 +129,7 @@ export default function StatsDetailsModal({ activeStatsDetail, days, onClose }: 
         <div style={{ display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px', marginTop: '8px' }}>
           <button
             onClick={onClose}
-            className="primary-btn"
-            style={{ backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none', padding: '8px 24px', borderRadius: '8px' }}
+            className="secondary-btn"
           >
             Close
           </button>

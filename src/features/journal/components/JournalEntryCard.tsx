@@ -45,7 +45,7 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
   const footer = (
     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
       <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-      <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
+      <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '13px' }}>
         {new Date(entry.date || entry.createdAt).toLocaleDateString()}
       </span>
     </div>
@@ -61,22 +61,21 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
               {entry.project || 'General Work'}
             </h4>
             <span style={{ 
-              fontSize: '10px', 
+              fontSize: '13px', 
               fontWeight: 700, 
               padding: '2px 8px', 
               borderRadius: '20px', 
               backgroundColor: typeStyle.bg,
               color: typeStyle.text,
-              border: `1.5px solid ${typeStyle.border}`,
-              whiteSpace: 'nowrap',
-              textTransform: 'uppercase'
+              border: `1px solid ${typeStyle.border}`,
+              whiteSpace: 'nowrap'
             }}>
               {entry.workType || 'Other'}
             </span>
           </div>
 
           {(entry.ticketId || entry.duration) && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '11px', fontWeight: 600, color: 'var(--c-on-surface-variant)', opacity: 0.85 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '13px', fontWeight: 600, color: 'var(--c-on-surface-variant)', opacity: 0.85 }}>
               {entry.ticketId && <span>🎫 {entry.ticketId}</span>}
               {entry.duration && <span>⏱️ {entry.duration}</span>}
             </div>
@@ -95,29 +94,25 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingRight: '20px' }}>
             {entry.subject ? (
               <span style={{ 
-                fontSize: '11px', 
+                fontSize: '13px', 
                 fontWeight: 700, 
                 padding: '4px 10px', 
                 borderRadius: '20px', 
                 backgroundColor: colors?.bg,
                 color: colors?.text,
-                border: `1.5px solid ${colors?.border}`,
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em'
+                border: `1px solid ${colors?.border}`
               }}>
                 {entry.subject}
               </span>
             ) : (
               <span style={{ 
-                fontSize: '11px', 
+                fontSize: '13px', 
                 fontWeight: 600, 
                 padding: '4px 10px', 
                 borderRadius: '20px', 
                 backgroundColor: 'var(--c-surface-container-highest)',
                 color: 'var(--c-on-surface-variant)',
-                border: '1px solid var(--c-outline-variant)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em'
+                border: '1px solid var(--c-outline-variant)'
               }}>
                 General
               </span>
@@ -141,15 +136,14 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
               {entry.location || 'Everyday Event'}
             </h4>
             <span style={{ 
-              fontSize: '10px', 
+              fontSize: '13px', 
               fontWeight: 700, 
               padding: '2px 8px', 
               borderRadius: '20px', 
               backgroundColor: typeStyle.bg,
               color: typeStyle.text,
-              border: `1.5px solid ${typeStyle.border}`,
-              whiteSpace: 'nowrap',
-              textTransform: 'uppercase'
+              border: `1px solid ${typeStyle.border}`,
+              whiteSpace: 'nowrap'
             }}>
               {entry.activity || 'Other'}
             </span>
@@ -159,7 +153,7 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
           {entry.tag && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               <span style={{ 
-                fontSize: '11px', 
+                fontSize: '13px', 
                 fontWeight: 600, 
                 color: 'var(--c-primary)', 
                 backgroundColor: 'color-mix(in srgb, var(--c-primary) 6%, transparent)', 
@@ -200,8 +194,8 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
         cursor: 'pointer',
         borderRadius: '16px',
         border: entry.isPinned 
-          ? '1.5px solid var(--c-primary)' 
-          : '1.5px solid var(--c-outline-variant)',
+          ? '1px solid var(--c-primary)' 
+          : '1px solid var(--c-outline-variant)',
         backgroundColor: entry.isPinned 
           ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' 
           : 'var(--c-surface-container-low)',
@@ -209,16 +203,6 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
         minWidth: 0,
         position: 'relative',
         overflow: 'hidden'
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateY(-4px)';
-        e.currentTarget.style.borderColor = 'var(--c-primary)';
-        e.currentTarget.style.boxShadow = '0 8px 24px color-mix(in srgb, var(--c-primary) 14%, transparent)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'none';
-        e.currentTarget.style.borderColor = entry.isPinned ? 'var(--c-primary)' : 'var(--c-outline-variant)';
-        e.currentTarget.style.boxShadow = 'none';
       }}
     >
       {/* PIN BUTTON */}
@@ -243,8 +227,6 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
           transition: 'all 0.2s',
           zIndex: 5
         }}
-        onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; }}
-        onMouseLeave={(e) => { e.currentTarget.style.opacity = entry.isPinned ? '1' : '0.5'; }}
       >
         <Pin size={14} style={{ transform: entry.isPinned ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }} />
       </button>

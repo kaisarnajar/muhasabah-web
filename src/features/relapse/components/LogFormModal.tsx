@@ -79,7 +79,7 @@ export default function LogFormModal({
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px', marginTop: '8px' }}>
             <button type="button" onClick={onClose} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-            <button type="submit" className="primary-btn" disabled={loading} style={{ padding: '10px 24px', borderRadius: '8px', ...(!isEdit && { backgroundColor: '#dc3545', color: '#ffffff' }) }}>{loading ? 'Saving...' : isEdit ? 'Save Changes' : 'Confirm Log'}</button>
+            <button type="submit" className="primary-btn" disabled={loading} style={{ ...(!isEdit && { color: '#ffffff' }) }}>{loading ? 'Saving...' : isEdit ? 'Save Changes' : 'Confirm Log'}</button>
           </div>
         </form>
       </div>

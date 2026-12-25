@@ -184,14 +184,13 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
           {activeFolderId === null && (
             <button 
               onClick={openAddFolder} 
-              className="primary-btn" 
-              style={{ padding: '8px 16px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none', border: '1px solid var(--c-outline-variant)' }}
+              className="secondary-btn"
             >
               <FolderPlus size={18} /> New Folder
             </button>
           )}
 
-          <button onClick={openAddModal} className="primary-btn" style={{ padding: '8px 16px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button onClick={openAddModal} className="primary-btn">
             <Plus size={18} /> Add Note
           </button>
         </div>
@@ -234,7 +233,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
       {activeFolderId === null && initialFolders.length > 0 && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
           <FolderOpen size={16} color="var(--c-on-surface-variant)" />
-          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>
             Unfiled — {unfiledCount} note{unfiledCount !== 1 ? 's' : ''}
           </span>
         </div>
@@ -262,7 +261,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
                 flexDirection: 'column', 
                 height: '260px', 
                 padding: '20px', 
-                border: note.isPinned ? '1.5px solid var(--c-primary)' : '1px solid var(--c-outline-variant)', 
+                border: note.isPinned ? '1px solid var(--c-primary)' : '1px solid var(--c-outline-variant)', 
                 backgroundColor: note.isPinned ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' : 'var(--c-surface-container-low)',
                 cursor: 'pointer',
                 position: 'relative',
@@ -353,7 +352,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
           <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             {pinned.length > 0 && (
               <div>
-                <h3 className="text-label-md" style={{ marginBottom: '16px', color: 'var(--c-on-surface-variant)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>PINNED</h3>
+                <h3 className="text-label-md" style={{ marginBottom: '16px', color: 'var(--c-on-surface-variant)', fontWeight: 700 }}>PINNED</h3>
                 <div className="notes-grid">
                   {pinned.map(renderCard)}
                 </div>
@@ -362,7 +361,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
             
             {unpinned.length > 0 && (
               <div>
-                {pinned.length > 0 && <h3 className="text-label-md" style={{ marginBottom: '16px', color: 'var(--c-on-surface-variant)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>OTHERS</h3>}
+                {pinned.length > 0 && <h3 className="text-label-md" style={{ marginBottom: '16px', color: 'var(--c-on-surface-variant)', fontWeight: 700 }}>OTHERS</h3>}
                 <div className="notes-grid">
                   {unpinned.map(renderCard)}
                 </div>
@@ -386,8 +385,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
           <button 
             disabled={activePage <= 1}
             onClick={() => handlePageChange(activePage - 1)}
-            className="primary-btn" 
-            style={{ padding: '8px 16px', backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage <= 1 ? 0.5 : 1, cursor: activePage <= 1 ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
+            className="primary-btn" style={{ backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage <= 1 ? 0.5 : 1, cursor: activePage <= 1 ? 'not-allowed' : 'pointer', }}
           >
             Previous
           </button>
@@ -399,8 +397,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
           <button 
             disabled={activePage >= totalPages}
             onClick={() => handlePageChange(activePage + 1)}
-            className="primary-btn" 
-            style={{ padding: '8px 16px', backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage >= totalPages ? 0.5 : 1, cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
+            className="primary-btn" style={{ backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage >= totalPages ? 0.5 : 1, cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', }}
           >
             Next
           </button>
@@ -511,8 +508,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
                 <button 
                   type="button" 
                   onClick={closeModal} 
-                  className="primary-btn" 
-                  style={{ backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none' }}
+                  className="secondary-btn"
                 >
                   Cancel
                 </button>

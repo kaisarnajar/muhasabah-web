@@ -84,31 +84,14 @@ export default function DeleteConfirmButton({
           <button 
             type="button" 
             onClick={() => setIsOpen(false)} 
-            className="primary-btn" 
-            disabled={isPending}
-            style={{ 
-              backgroundColor: 'var(--c-surface-container-high)', 
-              color: 'var(--c-on-surface)', 
-              boxShadow: 'none',
-              border: '1px solid var(--c-outline-variant)',
-              padding: '8px 16px',
-              borderRadius: '8px',
-              fontSize: '14px',
-              backgroundImage: 'none'
-            }}
+            className="secondary-btn" disabled={isPending}
           >
             Cancel
           </button>
           <button 
             type="button" 
             onClick={handleConfirm} 
-            className="primary-btn" 
-            disabled={isPending}
-            style={{ 
-              padding: '8px 16px',
-              borderRadius: '8px',
-              fontSize: '14px'
-            }}
+            className="primary-btn" disabled={isPending}
           >
             {isPending ? 'Deleting...' : 'Delete'}
           </button>
@@ -135,14 +118,6 @@ export default function DeleteConfirmButton({
           transition: 'all 0.2s',
           borderRadius: '50%',
           ...style 
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.opacity = '1';
-          e.currentTarget.style.backgroundColor = 'var(--c-error-container)';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.opacity = '0.7';
-          e.currentTarget.style.backgroundColor = 'transparent';
         }}
         title={title}
       >

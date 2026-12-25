@@ -78,27 +78,27 @@ export default function DocumentFormModal({ isOpen, onClose, editingDoc, activeF
         <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700 }}>{editingDoc ? 'Edit Document' : 'Add New Document'}</h3>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Document Title</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Document Title</label>
             <input type="text" placeholder="e.g., Quran Notes" value={title} onChange={(e) => setTitle(e.target.value)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }} required />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Document Link</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Document Link</label>
             <input type="url" placeholder="https://..." value={link} onChange={(e) => setLink(e.target.value)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }} required />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Folder</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Folder</label>
             <select value={formFolderId ?? ''} onChange={(e) => setFormFolderId(e.target.value ? Number(e.target.value) : null)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }}>
               <option value="">— Unfiled —</option>
               {folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
             </select>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Notes / Context</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Notes / Context</label>
             <textarea placeholder="Your notes or context (optional)" value={notes} onChange={(e) => setNotes(e.target.value)} className="search-input" style={{ width: '100%', minHeight: '90px', borderRadius: '10px', resize: 'vertical', fontSize: '14px', lineHeight: 1.6 }} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px', marginTop: '8px' }}>
             <button type="button" onClick={onClose} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-            <button type="submit" className="primary-btn" style={{ padding: '10px 24px', borderRadius: '8px' }} disabled={loading}>{loading ? 'Saving…' : editingDoc ? 'Save Changes' : 'Add Document'}</button>
+            <button type="submit" className="primary-btn" disabled={loading}>{loading ? 'Saving…' : editingDoc ? 'Save Changes' : 'Add Document'}</button>
           </div>
         </form>
       </div>

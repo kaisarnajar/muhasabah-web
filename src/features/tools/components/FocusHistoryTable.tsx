@@ -191,17 +191,11 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
         <button
           disabled={currentPage <= 1}
           onClick={() => setCurrentPage((prev) => prev - 1)}
-          className="primary-btn"
-          style={{
-            padding: '8px 16px',
-            borderRadius: '8px',
+          className="primary-btn" style={{
             backgroundColor: currentPage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
             color: currentPage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
             opacity: currentPage <= 1 ? 0.5 : 1,
             cursor: currentPage <= 1 ? 'not-allowed' : 'pointer',
-            boxShadow: 'none',
-            fontSize: '13px',
-            fontWeight: 600
           }}
         >
           Previous
@@ -209,17 +203,11 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
         <button
           disabled={currentPage >= totalPages}
           onClick={() => setCurrentPage((prev) => prev + 1)}
-          className="primary-btn"
-          style={{
-            padding: '8px 16px',
-            borderRadius: '8px',
+          className="primary-btn" style={{
             backgroundColor: currentPage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
             color: currentPage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
             opacity: currentPage >= totalPages ? 0.5 : 1,
             cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer',
-            boxShadow: 'none',
-            fontSize: '13px',
-            fontWeight: 600
           }}
         >
           Next
@@ -248,9 +236,9 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
               <Clock size={22} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>TOTAL FOCUS TIME</span>
-              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 800, fontSize: '20px' }}>{totalHours} hrs</h3>
-              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '11px' }}>({totalMinutes} mins)</span>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>TOTAL FOCUS TIME</span>
+              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700, fontSize: '20px' }}>{totalHours} hrs</h3>
+              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '13px' }}>({totalMinutes} mins)</span>
             </div>
           </div>
 
@@ -259,9 +247,9 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
               <Flame size={22} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>TODAY FOCUS</span>
-              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 800, fontSize: '20px', color: 'var(--c-task-done-icon)' }}>{todayMinutes} mins</h3>
-              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '11px' }}>Logged today</span>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>TODAY FOCUS</span>
+              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700, fontSize: '20px', color: 'var(--c-task-done-icon)' }}>{todayMinutes} mins</h3>
+              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '13px' }}>Logged today</span>
             </div>
           </div>
 
@@ -270,9 +258,9 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
               <Trophy size={22} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>SESSIONS</span>
-              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 800, fontSize: '20px' }}>{sessionCount}</h3>
-              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '11px' }}>In current filter</span>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>SESSIONS</span>
+              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700, fontSize: '20px' }}>{sessionCount}</h3>
+              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '13px' }}>In current filter</span>
             </div>
           </div>
 
@@ -281,9 +269,9 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
               <Sparkles size={22} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>AVG DURATION</span>
-              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 800, fontSize: '20px' }}>{avgDuration} m</h3>
-              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '11px' }}>Per session</span>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>AVG DURATION</span>
+              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700, fontSize: '20px' }}>{avgDuration} m</h3>
+              <span className="text-body-xs text-on-surface-variant" style={{ fontSize: '13px' }}>Per session</span>
             </div>
           </div>
         </div>
@@ -308,7 +296,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                   gap: '6px',
                   padding: '6px 12px',
                   borderRadius: '9px',
-                  fontSize: '12px',
+                  fontSize: '13px',
                   fontWeight: 700,
                   border: 'none',
                   cursor: 'pointer',
@@ -328,7 +316,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                   gap: '6px',
                   padding: '6px 12px',
                   borderRadius: '9px',
-                  fontSize: '12px',
+                  fontSize: '13px',
                   fontWeight: 700,
                   border: 'none',
                   cursor: 'pointer',
@@ -344,7 +332,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
 
             {/* Year Dropdown */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em' }}>YEAR:</span>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>YEAR:</span>
               <select
                 value={selectedYear}
                 onChange={(e) => {
@@ -354,7 +342,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                 style={{
                   padding: '4px 10px',
                   borderRadius: '8px',
-                  fontSize: '12px',
+                  fontSize: '13px',
                   fontWeight: 600,
                   border: '1px solid var(--c-outline-variant)',
                   backgroundColor: 'var(--c-surface-container-high)',
@@ -420,7 +408,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                   style={{
                     padding: '20px',
                     borderRadius: '16px',
-                    border: '1.5px solid var(--c-outline-variant)',
+                    border: '1px solid var(--c-outline-variant)',
                     backgroundColor: 'var(--c-surface-container-low)',
                     transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                     display: 'flex',
@@ -430,29 +418,17 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                     position: 'relative',
                     overflow: 'hidden'
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-4px)';
-                    e.currentTarget.style.borderColor = 'var(--c-primary)';
-                    e.currentTarget.style.boxShadow = '0 8px 24px color-mix(in srgb, var(--c-primary) 14%, transparent)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'none';
-                    e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-                    e.currentTarget.style.boxShadow = 'none';
-                  }}
                 >
                   {/* Header Row: Category Badge + Actions */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                     <span style={{
-                      fontSize: '10px',
+                      fontSize: '13px',
                       fontWeight: 700,
                       padding: '4px 10px',
                       borderRadius: '20px',
                       backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)',
                       color: 'var(--c-primary)',
-                      border: '1.5px solid color-mix(in srgb, var(--c-primary) 35%, transparent)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em'
+                      border: '1px solid color-mix(in srgb, var(--c-primary) 35%, transparent)'
                     }}>
                       FOCUS SESSION
                     </span>
@@ -470,8 +446,6 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                           opacity: 0.7,
                           transition: 'all 0.2s'
                         }}
-                        onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--c-primary)'; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = 'var(--c-on-surface-variant)'; }}
                         title="Edit session label"
                       >
                         <Pencil size={15} />
@@ -489,8 +463,6 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                           opacity: deletingId === session.id ? 0.3 : 0.7,
                           transition: 'all 0.2s'
                         }}
-                        onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--c-error)'; }}
-                        onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = 'var(--c-on-surface-variant)'; }}
                         title="Delete session"
                       >
                         <Trash2 size={15} />
@@ -526,7 +498,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                         backgroundColor: 'var(--c-primary-container)',
                         color: 'var(--c-on-primary-container)',
                         fontWeight: 700,
-                        fontSize: '12px'
+                        fontSize: '13px'
                       }}>
                         ⏱️ {session.duration} mins
                       </span>
@@ -543,7 +515,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                     marginTop: 'auto'
                   }}>
                     <Calendar size={13} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-                    <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
+                    <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '13px' }}>
                       {formatDate(session.completedAt)}
                     </span>
                   </div>
@@ -641,7 +613,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                     <td colSpan={4} style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--c-on-surface-variant)' }}>
                       <Clock size={32} style={{ margin: '0 auto 8px auto', opacity: 0.4 }} />
                       <p style={{ margin: 0, fontWeight: 600 }}>No focus sessions recorded for this filter range.</p>
-                      <p style={{ margin: '4px 0 0 0', fontSize: '12px' }}>Start the Pomodoro timer above to log your first session!</p>
+                      <p style={{ margin: '4px 0 0 0', fontSize: '13px' }}>Start the Pomodoro timer above to log your first session!</p>
                     </td>
                   </tr>
                 )}
@@ -734,7 +706,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                 fontSize: '13px'
               }}>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase' }}>COMPLETED ON</span>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>COMPLETED ON</span>
                   <span style={{ fontWeight: 600, color: 'var(--c-on-surface)' }}>{formatDate(editingSession.completedAt)}</span>
                 </div>
                 <span style={{
@@ -743,7 +715,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                   backgroundColor: 'var(--c-primary-container)',
                   color: 'var(--c-on-primary-container)',
                   fontWeight: 700,
-                  fontSize: '12px'
+                  fontSize: '13px'
                 }}>
                   ⏱️ {editingSession.duration} mins
                 </span>
@@ -775,9 +747,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                 </button>
                 <button
                   type="submit"
-                  className="primary-btn"
-                  disabled={isSavingEdit}
-                  style={{ padding: '10px 24px', borderRadius: '12px', fontSize: '14px', color: 'var(--c-on-primary)' }}
+                  className="primary-btn" disabled={isSavingEdit}
                 >
                   {isSavingEdit ? 'Saving...' : 'Save Changes'}
                 </button>

@@ -73,21 +73,7 @@ export default function ExportButton({ transactions }: { transactions: Transacti
   return (
     <button 
       onClick={handleExport}
-      className="primary-btn" 
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        padding: '10px 18px',
-        borderRadius: '24px',
-        backgroundColor: 'var(--c-surface-container-high)',
-        color: 'var(--c-on-surface)',
-        border: '1px solid var(--c-outline-variant)',
-        boxShadow: 'none',
-        backgroundImage: 'none',
-        fontWeight: 600,
-        fontSize: '14px'
-      }}
+      className="secondary-btn"
     >
       <FileSpreadsheet size={18} style={{ color: 'var(--c-primary)' }} />
       Export to Excel

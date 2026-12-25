@@ -26,7 +26,7 @@ export default function IslamicMonthPopup({ monthNum, onClose }: Props) {
   const getCategoryBadge = (category: EventCategory) => {
     switch (category) {
       case 'EID':
-        return { label: 'Major Eid', bg: 'rgba(34, 197, 94, 0.12)', color: '#16a34a', border: 'rgba(34, 197, 94, 0.3)' };
+        return { label: 'Major Eid', bg: 'color-mix(in srgb, var(--c-primary) 12%, transparent)', color: 'var(--c-primary)', border: 'color-mix(in srgb, var(--c-primary) 30%, transparent)' };
       case 'SUNNAH_FAST':
         return { label: 'Sunnah Fasting', bg: 'rgba(234, 179, 8, 0.12)', color: '#ca8a04', border: 'rgba(234, 179, 8, 0.3)' };
       case 'SPECIAL_NIGHT':
@@ -75,17 +75,17 @@ export default function IslamicMonthPopup({ monthNum, onClose }: Props) {
             <div 
               style={{
                 width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'var(--c-primary)', color: '#ffffff',
-                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', fontWeight: 800
+                display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', fontWeight: 700
               }}
             >
               {monthNum}
             </div>
             <div>
-              <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, color: 'var(--c-on-surface)' }}>
+              <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
                 {selectedMonthDetail.name}
               </h2>
               {selectedMonthDetail.isSacred && (
-                <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', padding: '2px 8px', borderRadius: '12px', display: 'inline-block', marginTop: '4px' }}>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', padding: '2px 8px', borderRadius: '12px', display: 'inline-block', marginTop: '4px' }}>
                   Sacred Month
                 </span>
               )}
@@ -137,7 +137,7 @@ export default function IslamicMonthPopup({ monthNum, onClose }: Props) {
                         <span 
                           style={{
                             fontSize: '13px',
-                            fontWeight: 800,
+                            fontWeight: 700,
                             color: 'var(--c-primary)',
                             backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)',
                             padding: '4px 10px',
@@ -147,14 +147,14 @@ export default function IslamicMonthPopup({ monthNum, onClose }: Props) {
                         >
                           {ev.dayLabel}
                         </span>
-                        <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 750, color: 'var(--c-on-surface)' }}>
+                        <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
                           {ev.title}
                         </h4>
                       </div>
                       <span 
                         style={{
-                          fontSize: '11px',
-                          fontWeight: 750,
+                          fontSize: '13px',
+                          fontWeight: 700,
                           padding: '3px 10px',
                           borderRadius: '16px',
                           backgroundColor: badge.bg,

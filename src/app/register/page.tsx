@@ -69,7 +69,7 @@ export default function Register() {
 
             {error && <p className="text-label-sm" style={{ color: 'var(--c-error)', textAlign: 'left', margin: 0 }}>{error}</p>}
             
-            <button type="submit" className="primary-btn" style={{ width: '100%', padding: '12px', marginTop: '8px' }} disabled={loading}>
+            <button type="submit" className="primary-btn" style={{ width: '100%', marginTop: '8px' }} disabled={loading}>
               {loading ? 'Creating Account...' : 'Register'}
             </button>
 

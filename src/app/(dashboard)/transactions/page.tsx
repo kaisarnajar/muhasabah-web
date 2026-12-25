@@ -6,6 +6,7 @@ import ExportButton from "@/features/transactions/components/ExportButton";
 import TransactionGrid from "@/features/transactions/components/TransactionGrid";
 import Link from 'next/link';
 import SearchInput from "@/components/ui/SearchInput";
+import Pager from '@/components/ui/Pager';
 
 export default async function TransactionsPage(props: { searchParams?: Promise<{ [key: string]: string | undefined }> }) {
   const searchParams = await props.searchParams;
@@ -159,23 +160,23 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
 
       {/* Dynamic Summaries */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '32px' }}>
-        <div style={{ backgroundColor: 'var(--c-surface-container-low)', padding: '20px', borderRadius: '16px', border: '1.5px solid rgba(34,197,94,0.3)', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: 'var(--shadow-sm)' }}>
-          <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: 'rgba(34,197,94,0.1)', flexShrink: 0 }}>
-            <ArrowUpCircle size={24} color="#22c55e" />
+        <div style={{ backgroundColor: 'var(--c-surface-container-low)', padding: '20px', borderRadius: '16px', border: '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: 'var(--shadow-sm)' }}>
+          <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', flexShrink: 0 }}>
+            <ArrowUpCircle size={24} color="var(--c-primary)" />
           </div>
           <div>
-            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Income</p>
-            <p className="text-title-md" style={{ margin: 0, color: '#22c55e', fontWeight: 800, fontSize: '1.25rem' }}>+₹{totalIncome.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Total Income</p>
+            <p className="text-title-md" style={{ margin: 0, color: 'var(--c-primary)', fontWeight: 700, fontSize: '1.25rem' }}>+₹{totalIncome.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
           </div>
         </div>
 
-        <div style={{ backgroundColor: 'var(--c-surface-container-low)', padding: '20px', borderRadius: '16px', border: '1.5px solid rgba(239,68,68,0.3)', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: 'var(--shadow-sm)' }}>
-          <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: 'rgba(239,68,68,0.1)', flexShrink: 0 }}>
-            <ArrowDownCircle size={24} color="#ef4444" />
+        <div style={{ backgroundColor: 'var(--c-surface-container-low)', padding: '20px', borderRadius: '16px', border: '1px solid color-mix(in srgb, var(--c-error) 30%, transparent)', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: 'var(--shadow-sm)' }}>
+          <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', flexShrink: 0 }}>
+            <ArrowDownCircle size={24} color="var(--c-error)" />
           </div>
           <div>
-            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Total Expense</p>
-            <p className="text-title-md" style={{ margin: 0, color: '#ef4444', fontWeight: 800, fontSize: '1.25rem' }}>-₹{totalExpense.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Total Expense</p>
+            <p className="text-title-md" style={{ margin: 0, color: 'var(--c-error)', fontWeight: 700, fontSize: '1.25rem' }}>-₹{totalExpense.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
           </div>
         </div>
 
@@ -183,7 +184,7 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
           backgroundColor: 'var(--c-surface-container-low)', 
           padding: '20px', 
           borderRadius: '16px', 
-          border: activeTab === 'INCOME' ? '1.5px solid rgba(34,197,94,0.3)' : '1.5px solid rgba(239,68,68,0.3)', 
+          border: activeTab === 'INCOME' ? '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)' : '1px solid color-mix(in srgb, var(--c-error) 30%, transparent)', 
           display: 'flex', 
           alignItems: 'center', 
           gap: '16px', 
@@ -192,16 +193,16 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
           <div style={{ 
             padding: '12px', 
             borderRadius: '12px', 
-            backgroundColor: activeTab === 'INCOME' ? 'rgba(34,197,94,0.1)' : 'rgba(239,68,68,0.1)', 
+            backgroundColor: activeTab === 'INCOME' ? 'color-mix(in srgb, var(--c-primary) 10%, transparent)' : 'color-mix(in srgb, var(--c-error) 10%, transparent)', 
             flexShrink: 0 
           }}>
-            <Tag size={24} color={activeTab === 'INCOME' ? '#22c55e' : '#ef4444'} />
+            <Tag size={24} color={activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)'} />
           </div>
           <div>
-            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>
               {activeCategory === 'all' ? 'Category Total (All)' : `Total ${activeCategory}`}
             </p>
-            <p className="text-title-md" style={{ margin: 0, color: activeTab === 'INCOME' ? '#22c55e' : '#ef4444', fontWeight: 800, fontSize: '1.25rem' }}>
+            <p className="text-title-md" style={{ margin: 0, color: activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)', fontWeight: 700, fontSize: '1.25rem' }}>
               {activeTab === 'INCOME' ? '+' : '-'}₹{categoryTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
           </div>
@@ -239,7 +240,7 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
           style={{
             padding: '6px 16px',
             borderRadius: '20px',
-            fontSize: '12px',
+            fontSize: '13px',
             fontWeight: 600,
             textDecoration: 'none',
             whiteSpace: 'nowrap',
@@ -262,7 +263,7 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
             style={{
               padding: '6px 16px',
               borderRadius: '20px',
-              fontSize: '12px',
+              fontSize: '13px',
               fontWeight: 600,
               textDecoration: 'none',
               whiteSpace: 'nowrap',
@@ -295,33 +296,7 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
 
 
       {/* Pagination Controls */}
-      {totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '24px' }}>
-          {currentPage > 1 ? (
-            <Link href={buildUrl({ page: (currentPage - 1).toString() })} className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none' }}>
-              Previous
-            </Link>
-          ) : (
-            <button disabled className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-lowest)', color: 'var(--c-on-surface-variant)', opacity: 0.5, cursor: 'not-allowed', boxShadow: 'none' }}>
-              Previous
-            </button>
-          )}
-          
-          <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-            Page {currentPage} of {totalPages}
-          </span>
-
-          {currentPage < totalPages ? (
-            <Link href={buildUrl({ page: (currentPage + 1).toString() })} className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none' }}>
-              Next
-            </Link>
-          ) : (
-            <button disabled className="primary-btn" style={{ padding: '8px 16px', backgroundColor: 'var(--c-surface-container-lowest)', color: 'var(--c-on-surface-variant)', opacity: 0.5, cursor: 'not-allowed', boxShadow: 'none' }}>
-              Next
-            </button>
-          )}
-        </div>
-      )}
+      <Pager page={currentPage} totalPages={totalPages} href={page => buildUrl({ page: String(page) })} />
     </div>
   );
 }

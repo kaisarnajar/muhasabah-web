@@ -10,17 +10,18 @@ import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
 import { useToast } from '@/context/ToastContext';
 import { FitnessLog } from '@prisma/client';
 import { getTodayDateString, getLocalDateString } from '@/lib/dateUtils';
+import Pager from '@/components/ui/Pager';
 
 function getActivityStyle(activity: string) {
   switch (activity) {
     case 'Gym':
       return { bg: '#fff7ed', text: '#c2410c', border: '#fed7aa', accent: '#f97316' }; // Warm Orange
     case 'Cricket':
-      return { bg: '#f0fdf4', text: '#15803d', border: '#bbf7d0', accent: '#22c55e' }; // Emerald
+      return { bg: '#f0fdf4', text: 'var(--c-primary)', border: '#bbf7d0', accent: 'var(--c-primary)' }; // Emerald
     case 'Badminton':
       return { bg: '#fefce8', text: '#a16207', border: '#fef08a', accent: '#eab308' }; // Yellow
     case 'Football':
-      return { bg: '#ecfdf5', text: '#047857', border: '#a7f3d0', accent: '#10b981' }; // Teal
+      return { bg: '#ecfdf5', text: '#047857', border: '#a7f3d0', accent: 'var(--c-primary)' }; // Teal
     case 'Basketball':
       return { bg: '#fff1f2', text: '#be123c', border: '#fecdd3', accent: '#f43f5e' }; // Rose
     case 'Tennis':
@@ -32,7 +33,7 @@ function getActivityStyle(activity: string) {
     case 'Squash':
       return { bg: '#fff8f0', text: '#c2410c', border: '#ffedd5', accent: '#ea580c' }; // Deep Orange
     case 'Running':
-      return { bg: '#fef2f2', text: '#b91c1c', border: '#fecaca', accent: '#ef4444' }; // Red
+      return { bg: '#fef2f2', text: 'var(--c-error)', border: '#fecaca', accent: 'var(--c-error)' }; // Red
     case 'Swimming':
       return { bg: '#ecfeff', text: '#0e7490', border: '#c5f2f7', accent: '#06b6d4' }; // Sky
     case 'Cycling':
@@ -350,7 +351,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
       {/* Year Selector */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', marginBottom: '20px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em' }}>YEAR WISE</span>
+          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>YEAR WISE</span>
           <select
             value={selectedYear}
             onChange={(e) => {
@@ -403,20 +404,10 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
             flexDirection: 'column',
             gap: '16px', 
             padding: '20px',
-            border: '1.5px solid var(--c-outline-variant)',
+            border: '1px solid var(--c-outline-variant)',
             borderRadius: '20px',
             backgroundColor: 'var(--c-surface-container-low)',
             transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.01)';
-            e.currentTarget.style.borderColor = 'rgba(249,115,22,0.4)';
-            e.currentTarget.style.boxShadow = '0 10px 30px rgba(249,115,22,0.08)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'none';
-            e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-            e.currentTarget.style.boxShadow = 'none';
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -425,7 +416,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
             </div>
             <div>
               <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Gym Sessions</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 800, color: '#f97316', fontSize: '24px' }}>{gymCount} <span style={{ fontSize: '13px', fontWeight: 600 }}>workouts</span></h3>
+              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: '#f97316', fontSize: '24px' }}>{gymCount} <span style={{ fontSize: '13px', fontWeight: 600 }}>workouts</span></h3>
             </div>
           </div>
 
@@ -435,7 +426,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
               if (count === 0) return null;
               return (
                 <span key={focus} style={{ 
-                  fontSize: '10px', 
+                  fontSize: '13px', 
                   fontWeight: 700, 
                   padding: '2px 8px', 
                   borderRadius: '12px', 
@@ -448,7 +439,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
               );
             })}
             {gymCount === 0 && (
-              <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontStyle: 'italic' }}>No muscle focus logged</span>
+              <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontStyle: 'italic' }}>No muscle focus logged</span>
             )}
           </div>
         </div>
@@ -461,35 +452,25 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
             flexDirection: 'column',
             gap: '16px', 
             padding: '20px',
-            border: '1.5px solid var(--c-outline-variant)',
+            border: '1px solid var(--c-outline-variant)',
             borderRadius: '20px',
             backgroundColor: 'var(--c-surface-container-low)',
             transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
           }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.01)';
-            e.currentTarget.style.borderColor = 'rgba(34,197,94,0.4)';
-            e.currentTarget.style.boxShadow = '0 10px 30px rgba(34,197,94,0.08)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'none';
-            e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-            e.currentTarget.style.boxShadow = 'none';
-          }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ padding: '12px', backgroundColor: 'rgba(34,197,94,0.1)', color: '#16a34a', borderRadius: '16px', display: 'flex' }}>
+            <div style={{ padding: '12px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', color: 'var(--c-primary)', borderRadius: '16px', display: 'flex' }}>
               <Trophy size={24} />
             </div>
             <div>
               <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Sports Played</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 800, color: '#16a34a', fontSize: '24px' }}>
+              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: 'var(--c-primary)', fontSize: '24px' }}>
                 {sportsCount} <span style={{ fontSize: '13px', fontWeight: 600 }}>matches / sessions</span>
               </h3>
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '11px', fontWeight: 700 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 700 }}>
             <span>⏱️ Total Play Time: {sportsMinutes} mins</span>
           </div>
         </div>
@@ -502,35 +483,25 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
             flexDirection: 'column',
             gap: '16px', 
             padding: '20px',
-            border: '1.5px solid var(--c-outline-variant)',
+            border: '1px solid var(--c-outline-variant)',
             borderRadius: '20px',
             backgroundColor: 'var(--c-surface-container-low)',
             transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
           }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.01)';
-            e.currentTarget.style.borderColor = 'rgba(239,68,68,0.4)';
-            e.currentTarget.style.boxShadow = '0 10px 30px rgba(239,68,68,0.08)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'none';
-            e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-            e.currentTarget.style.boxShadow = 'none';
-          }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ padding: '12px', backgroundColor: 'rgba(239,68,68,0.1)', color: '#ef4444', borderRadius: '16px', display: 'flex' }}>
+            <div style={{ padding: '12px', backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', color: 'var(--c-error)', borderRadius: '16px', display: 'flex' }}>
               <Flame size={24} />
             </div>
             <div>
               <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Running Stats</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 800, color: '#ef4444', fontSize: '24px' }}>
+              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: 'var(--c-error)', fontSize: '24px' }}>
                 {runningDistance.toFixed(2)} <span style={{ fontSize: '13px', fontWeight: 600 }}>km</span>
               </h3>
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '11px', fontWeight: 700 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 700 }}>
             <span>⏱️ Total Time: {runningMinutes} mins</span>
           </div>
         </div>
@@ -543,20 +514,10 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
             flexDirection: 'column',
             gap: '16px', 
             padding: '20px',
-            border: '1.5px solid var(--c-outline-variant)',
+            border: '1px solid var(--c-outline-variant)',
             borderRadius: '20px',
             backgroundColor: 'var(--c-surface-container-low)',
             transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'scale(1.01)';
-            e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--c-primary) 40%, transparent)';
-            e.currentTarget.style.boxShadow = '0 10px 30px color-mix(in srgb, var(--c-primary) 8%, transparent)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'none';
-            e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-            e.currentTarget.style.boxShadow = 'none';
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
@@ -565,13 +526,13 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
             </div>
             <div>
               <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Active Minutes</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 800, color: 'var(--c-primary)', fontSize: '24px' }}>
+              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: 'var(--c-primary)', fontSize: '24px' }}>
                 {totalMinutes} <span style={{ fontSize: '13px', fontWeight: 600 }}>mins</span>
               </h3>
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '11px', fontWeight: 600, fontStyle: 'italic' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 600, fontStyle: 'italic' }}>
             <span>Across all activities logged in this period</span>
           </div>
         </div>
@@ -579,11 +540,10 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
 
       {/* Toolbar / Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
-        <h3 className="text-title-lg" style={{ margin: 0, fontWeight: 800, color: 'var(--c-on-surface)' }}>Activity History</h3>
+        <h3 className="text-title-lg" style={{ margin: 0, fontWeight: 700, color: 'var(--c-on-surface)' }}>Activity History</h3>
         <button 
           onClick={() => openModal()} 
-          className="primary-btn" 
-          style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', borderRadius: '10px', fontSize: '14px', fontWeight: 700 }}
+          className="primary-btn"
         >
           <Plus size={18} /> Log Workout
         </button>
@@ -605,7 +565,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
               style={{ 
                 padding: '20px', 
                 borderRadius: '16px',
-                border: '1.5px solid var(--c-outline-variant)',
+                border: '1px solid var(--c-outline-variant)',
                 backgroundColor: 'var(--c-surface-container-low)',
                 transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
                 display: 'flex',
@@ -613,16 +573,6 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                 gap: '12px',
                 position: 'relative',
                 cursor: 'pointer'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.borderColor = 'var(--c-primary)';
-                e.currentTarget.style.boxShadow = '0 8px 24px color-mix(in srgb, var(--c-primary) 12%, transparent)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-                e.currentTarget.style.boxShadow = 'none';
               }}
             >
               {/* Card Top Row */}
@@ -636,13 +586,13 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                   </span>
                 </div>
                 <span style={{ 
-                  fontSize: '11px', 
+                  fontSize: '13px', 
                   fontWeight: 700, 
                   padding: '4px 10px', 
                   borderRadius: '20px', 
                   backgroundColor: style.bg,
                   color: style.text,
-                  border: `1.5px solid ${style.border}`,
+                  border: `1px solid ${style.border}`,
                   whiteSpace: 'nowrap'
                 }}>
                   ⏱️ {log.duration} mins
@@ -655,7 +605,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                   display: 'inline-flex', 
                   alignItems: 'center', 
                   gap: '6px', 
-                  fontSize: '12px', 
+                  fontSize: '13px', 
                   fontWeight: 700, 
                   backgroundColor: 'rgba(249,115,22,0.06)', 
                   color: '#ea580c', 
@@ -674,7 +624,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                   display: 'flex', 
                   flexWrap: 'wrap', 
                   gap: '6px', 
-                  fontSize: '11px', 
+                  fontSize: '13px', 
                   fontWeight: 700, 
                   color: '#c2410c',
                   backgroundColor: 'rgba(249,115,22,0.06)',
@@ -694,7 +644,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                   display: 'inline-flex', 
                   alignItems: 'center', 
                   gap: '6px', 
-                  fontSize: '12px', 
+                  fontSize: '13px', 
                   fontWeight: 700, 
                   backgroundColor: 'rgba(59,130,246,0.06)', 
                   color: '#2563eb', 
@@ -727,7 +677,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
 
               {/* Card Footer */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', marginTop: 'auto' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--c-on-surface-variant)', opacity: 0.85, fontSize: '11px', fontWeight: 600 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--c-on-surface-variant)', opacity: 0.85, fontSize: '13px', fontWeight: 600 }}>
                   <Calendar size={13} />
                   <span>{dateString}</span>
                 </div>
@@ -746,14 +696,6 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                       padding: '4px',
                       borderRadius: '8px',
                       transition: 'all 0.2s'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'var(--c-surface-container-highest)';
-                      e.currentTarget.style.color = 'var(--c-primary)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                      e.currentTarget.style.color = 'var(--c-on-surface-variant)';
                     }}
                     title="Edit Activity"
                   >
@@ -782,31 +724,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
       </div>
 
       {/* Pagination Controls */}
-      {totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '32px' }}>
-          <button 
-            disabled={activePage <= 1}
-            onClick={() => setCurrentPage(activePage - 1)}
-            className="primary-btn" 
-            style={{ padding: '8px 16px', backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage <= 1 ? 0.5 : 1, cursor: activePage <= 1 ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-          >
-            Previous
-          </button>
-          
-          <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-            Page {activePage} of {totalPages}
-          </span>
-
-          <button 
-            disabled={activePage >= totalPages}
-            onClick={() => setCurrentPage(activePage + 1)}
-            className="primary-btn" 
-            style={{ padding: '8px 16px', backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage >= totalPages ? 0.5 : 1, cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-          >
-            Next
-          </button>
-        </div>
-      )}
+      <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
       {/* Log Workout Modal */}
       {isModalOpen && mounted && (
@@ -825,7 +743,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
 
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Activity Type</label>
+                <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Activity Type</label>
                 <select 
                   value={activity}
                   onChange={(e) => setActivity(e.target.value)}
@@ -860,7 +778,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
 
               <div style={{ display: 'flex', gap: '12px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
-                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Date</label>
+                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Date</label>
                   <input 
                     type="date" 
                     value={date}
@@ -873,7 +791,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                 </div>
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
-                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Duration (mins)</label>
+                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Duration (mins)</label>
                   <input 
                     type="number" 
                     value={duration}
@@ -889,7 +807,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
 
               <div style={{ display: 'flex', gap: '12px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
-                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Distance (km) <span style={{ opacity: 0.5, fontWeight: 500 }}>(Optional)</span></label>
+                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Distance (km) <span style={{ opacity: 0.5, fontWeight: 500 }}>(Optional)</span></label>
                   <input 
                     type="number" 
                     step="0.01"
@@ -902,7 +820,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1 }}>
-                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Muscle Focus <span style={{ opacity: 0.5, fontWeight: 500 }}>(Optional)</span></label>
+                  <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Muscle Focus <span style={{ opacity: 0.5, fontWeight: 500 }}>(Optional)</span></label>
                   <select 
                     value={muscleGroup}
                     onChange={(e) => setMuscleGroup(e.target.value)}
@@ -920,7 +838,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
               {activity === 'Gym' && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Exercises</label>
+                    <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Exercises</label>
                     <input 
                       type="number" 
                       value={exercisesCount}
@@ -932,7 +850,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                     />
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Sets</label>
+                    <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Sets</label>
                     <input 
                       type="number" 
                       value={setsCount}
@@ -944,7 +862,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                     />
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Reps</label>
+                    <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Reps</label>
                     <input 
                       type="number" 
                       value={repsCount}
@@ -959,7 +877,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
               )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Notes / Context</label>
+                <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Notes / Context</label>
                 <textarea 
                   placeholder="How did it go? (optional)"
                   value={notes}
@@ -982,7 +900,6 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                   <button 
                     type="submit" 
                     className="primary-btn"
-                    style={{ padding: '10px 24px', borderRadius: '8px' }}
                     disabled={submitting}
                   >
                     {submitting ? 'Saving...' : editId ? 'Save Changes' : 'Save Activity'}

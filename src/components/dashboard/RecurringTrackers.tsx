@@ -142,7 +142,6 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
         <button 
           onClick={() => setIsAddModalOpen(true)}
           className="primary-btn"
-          style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
         >
           <Plus size={18} /> Add Tracker
         </button>
@@ -171,14 +170,6 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
                 border: '1px solid var(--c-outline-variant)',
                 cursor: 'pointer',
                 transition: 'background-color 0.2s ease, transform 0.2s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)';
-                e.currentTarget.style.transform = 'translateY(-1px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--c-surface-container-low)';
-                e.currentTarget.style.transform = 'none';
               }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -272,8 +263,6 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               title="Close"
             >
               <X size={20} />
@@ -307,28 +296,13 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
               <button 
                 type="button" 
                 onClick={() => setIsAddModalOpen(false)} 
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 16px', 
-                  borderRadius: '8px',
-                  backgroundColor: 'var(--c-surface-container-high)', 
-                  color: 'var(--c-on-surface)', 
-                  boxShadow: 'none',
-                  border: '1px solid var(--c-outline-variant)',
-                  backgroundImage: 'none',
-                  fontSize: '14px'
-                }}
+                className="secondary-btn"
               >
                 Cancel
               </button>
               <button 
                 type="submit" 
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 16px', 
-                  borderRadius: '8px',
-                  fontSize: '14px'
-                }}
+                className="primary-btn"
               >
                 Add Tracker
               </button>
@@ -388,8 +362,6 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               title="Close"
             >
               <X size={20} />
@@ -416,16 +388,6 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
                   type="button"
                   onClick={() => handleMarkDoneToday(selectedTrackerForEdit.id, selectedTrackerForEdit.title)}
                   className="primary-btn"
-                  style={{ 
-                    padding: '12px 20px', 
-                    borderRadius: '8px', 
-                    display: 'flex', 
-                    alignItems: 'center', 
-                    justifyContent: 'center',
-                    gap: '8px',
-                    fontSize: '14px',
-                    fontWeight: 700
-                  }}
                 >
                   <Check size={18} /> Mark Completed Today
                 </button>
@@ -453,11 +415,7 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
                     type="button"
                     disabled={!editDate}
                     onClick={() => handleSaveCustomDate(selectedTrackerForEdit.id, selectedTrackerForEdit.title)}
-                    className="primary-btn"
-                    style={{ 
-                      padding: '8px 16px', 
-                      borderRadius: '8px', 
-                      fontSize: '14px',
+                    className="primary-btn" style={{
                       opacity: !editDate ? 0.5 : 1,
                       cursor: !editDate ? 'not-allowed' : 'pointer'
                     }}
@@ -473,18 +431,7 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
                   <button
                     type="button"
                     onClick={() => handleClearDate(selectedTrackerForEdit.id, selectedTrackerForEdit.title)}
-                    className="primary-btn"
-                    style={{ 
-                      padding: '10px 20px', 
-                      borderRadius: '8px', 
-                      fontSize: '14px',
-                      backgroundColor: 'var(--c-surface-container-high)',
-                      color: 'var(--c-error)',
-                      border: '1px solid var(--c-outline-variant)',
-                      boxShadow: 'none',
-                      backgroundImage: 'none',
-                      fontWeight: 600
-                    }}
+                    className="danger-btn"
                   >
                     Clear Completion Date
                   </button>
@@ -496,17 +443,7 @@ export default function RecurringTrackers({ initialTrackers }: { initialTrackers
               <button 
                 type="button" 
                 onClick={() => setSelectedTrackerForEdit(null)} 
-                className="primary-btn" 
-                style={{ 
-                  padding: '8px 20px', 
-                  borderRadius: '8px',
-                  backgroundColor: 'var(--c-surface-container-high)', 
-                  color: 'var(--c-on-surface)', 
-                  boxShadow: 'none',
-                  border: '1px solid var(--c-outline-variant)',
-                  backgroundImage: 'none',
-                  fontSize: '14px'
-                }}
+                className="secondary-btn"
               >
                 Cancel
               </button>

@@ -76,7 +76,7 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
         flexDirection: 'column',
         padding: '20px 24px',
         borderRadius: '16px',
-        border: '1.5px solid var(--c-outline-variant)',
+        border: '1px solid var(--c-outline-variant)',
         backgroundColor: 'var(--c-surface-container-low)',
         gap: '16px',
         boxShadow: 'var(--shadow-sm)'
@@ -103,10 +103,9 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
               className="text-headline-sm" 
               style={{ 
                 margin: 0, 
-                fontWeight: 800, 
+                fontWeight: 700, 
                 fontSize: '18px', 
-                color: 'var(--c-on-surface)',
-                letterSpacing: '-0.01em'
+                color: 'var(--c-on-surface)'
               }}
             >
               {hijriStr}
@@ -115,8 +114,8 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
               className="text-label-sm" 
               style={{ 
                 color: 'var(--c-on-surface-variant)', 
-                fontWeight: 550,
-                fontSize: '12px'
+                fontWeight: 500,
+                fontSize: '13px'
               }}
             >
               {gregorianStr}
@@ -131,12 +130,12 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
               className="text-label-sm" 
               style={{ 
                 fontWeight: 700, 
-                fontSize: '11px', 
-                color: '#ef4444',
-                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                fontSize: '13px', 
+                color: 'var(--c-error)',
+                backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)',
                 padding: '4px 10px',
                 borderRadius: '20px',
-                border: '1px solid rgba(239, 68, 68, 0.2)'
+                border: '1px solid color-mix(in srgb, var(--c-error) 20%, transparent)'
               }}
             >
               Offset: {offsetState > 0 ? `+${offsetState}` : offsetState} Day{Math.abs(offsetState) !== 1 && 's'}
@@ -167,15 +166,6 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
             <button
               onClick={() => setIsModalOpen(true)}
               className="primary-btn"
-              style={{
-                padding: '8px 16px',
-                borderRadius: '8px',
-                fontSize: '13px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px'
-              }}
             >
               <Edit3 size={15} /> Adjust Offset
             </button>
@@ -202,7 +192,7 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
                     alignItems: 'center',
                     padding: '12px 10px',
                     borderRadius: '12px',
-                    border: isCurrent ? '2px solid var(--c-primary)' : '1.5px solid var(--c-outline-variant)',
+                    border: isCurrent ? '2px solid var(--c-primary)' : '1px solid var(--c-outline-variant)',
                     backgroundColor: isCurrent ? 'var(--c-primary-container)' : 'var(--c-surface-container-lowest)',
                     boxShadow: isCurrent ? 'var(--shadow-sm)' : 'none',
                     textAlign: 'center',
@@ -211,38 +201,28 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
                     minHeight: '68px',
                     cursor: 'pointer'
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                    e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = isCurrent ? 'var(--shadow-sm)' : 'none';
-                  }}
                 >
                   {isCurrent && (
                     <span
                       style={{
                         position: 'absolute',
                         top: '-8px',
-                        fontSize: '9px',
-                        fontWeight: 800,
+                        fontSize: '13px',
+                        fontWeight: 700,
                         backgroundColor: 'var(--c-primary)',
                         color: 'var(--c-on-primary)',
                         padding: '1px 8px',
                         borderRadius: '10px',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.04em',
                         boxShadow: 'var(--shadow-sm)'
                       }}
                     >
                       Current
                     </span>
                   )}
-                  <span style={{ fontSize: '10px', fontWeight: 700, color: isCurrent ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: isCurrent ? 'var(--c-primary)' : 'var(--c-on-surface-variant)' }}>
                     {monthNum}
                   </span>
-                  <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--c-on-surface)', marginTop: '2px', wordBreak: 'break-word' }}>
+                  <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface)', marginTop: '2px', wordBreak: 'break-word' }}>
                     {monthName}
                   </span>
                 </div>
@@ -308,10 +288,10 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
 
             {/* Header */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: 'var(--c-on-surface)' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
                 Adjust Hijri Offset
               </h3>
-              <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-on-surface-variant)', lineHeight: 1.5 }}>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', lineHeight: 1.5 }}>
                 Manually adjust the Hijri calendar offset in days to match your local announcement.
               </p>
             </div>
@@ -352,10 +332,10 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
               </button>
 
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: '90px' }}>
-                <span style={{ fontSize: '32px', fontWeight: 800, color: 'var(--c-primary)' }}>
+                <span style={{ fontSize: '32px', fontWeight: 700, color: 'var(--c-primary)' }}>
                   {offsetState > 0 ? `+${offsetState}` : offsetState}
                 </span>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>
                   {Math.abs(offsetState) === 1 ? 'Day' : 'Days'}
                 </span>
               </div>
@@ -392,7 +372,7 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--c-on-surface)' }}>
                 <span>Adjusted date:</span>
-                <span style={{ fontWeight: 800, color: 'var(--c-primary)' }}>{hijriStr}</span>
+                <span style={{ fontWeight: 700, color: 'var(--c-primary)' }}>{hijriStr}</span>
               </div>
             </div>
 
@@ -407,9 +387,9 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
                     style={{
                       padding: '10px 16px',
                       borderRadius: '8px',
-                      backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                      color: '#ef4444',
-                      border: '1px solid rgba(239, 68, 68, 0.2)',
+                      backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)',
+                      color: 'var(--c-error)',
+                      border: '1px solid color-mix(in srgb, var(--c-error) 20%, transparent)',
                       fontWeight: 700,
                       fontSize: '13px',
                       cursor: isPending ? 'not-allowed' : 'pointer',
@@ -428,12 +408,6 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
                 type="button"
                 onClick={() => setIsModalOpen(false)}
                 className="primary-btn"
-                style={{
-                  padding: '10px 24px',
-                  borderRadius: '8px',
-                  fontSize: '13px',
-                  fontWeight: 700
-                }}
               >
                 Close
               </button>

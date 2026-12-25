@@ -11,8 +11,7 @@ export default function AddPersonDialog() {
     <>
       <button 
         onClick={() => setIsOpen(true)} 
-        className="primary-btn" 
-        style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+        className="primary-btn"
       >
         <UserPlus size={20} /> Add Person
       </button>
@@ -61,8 +60,6 @@ export default function AddPersonDialog() {
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
             >
               <X size={20} />
             </button>
@@ -98,21 +95,15 @@ export default function AddPersonDialog() {
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)} 
-                  className="primary-btn" 
-                  style={{ 
-                    flex: 1, 
-                    backgroundColor: 'var(--c-surface-container-high)', 
-                    color: 'var(--c-on-surface)', 
-                    boxShadow: 'none',
-                    border: '1px solid var(--c-outline-variant)'
+                  className="secondary-btn" style={{ 
+                    flex: 1,
                   }}
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit" 
-                  className="primary-btn" 
-                  style={{ flex: 1 }}
+                  className="primary-btn" style={{ flex: 1 }}
                 >
                   Add Contact
                 </button>

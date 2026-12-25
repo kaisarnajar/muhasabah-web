@@ -8,6 +8,7 @@ import { useToast } from '@/context/ToastContext';
 import { Dua, DuaCategory } from '@prisma/client';
 import { isArabicText } from '@/lib/text';
 import DuaFormModal from './DuaFormModal';
+import Pager from '@/components/ui/Pager';
 
 const CATEGORY_DETAILS: Record<DuaCategory, { label: string; bg: string; color: string }> = {
   PERSONAL: { label: 'Personal', bg: 'color-mix(in srgb, var(--c-primary) 12%, transparent)', color: 'var(--c-primary)' },
@@ -127,7 +128,7 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
           />
         </div>
 
-        <button onClick={openAddModal} className="primary-btn" style={{ padding: '10px 20px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <button onClick={openAddModal} className="primary-btn">
           <Plus size={18} /> Add Dua
         </button>
       </div>
@@ -190,14 +191,12 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span 
                       style={{ 
-                        fontSize: '10px', 
+                        fontSize: '13px', 
                         fontWeight: 700, 
                         backgroundColor: catInfo.bg, 
                         color: catInfo.color, 
                         padding: '2px 8px', 
-                        borderRadius: '12px',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em'
+                        borderRadius: '12px'
                       }}
                     >
                       {catInfo.label}
@@ -267,29 +266,7 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
       </div>
 
       {/* Pagination Controls */}
-      {totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '24px' }}>
-          <button
-            disabled={activePage <= 1}
-            onClick={() => setCurrentPage(activePage - 1)}
-            className="primary-btn"
-            style={{ padding: '8px 16px', backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage <= 1 ? 0.5 : 1, cursor: activePage <= 1 ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-          >
-            Previous
-          </button>
-          <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-            Page {activePage} of {totalPages}
-          </span>
-          <button
-            disabled={activePage >= totalPages}
-            onClick={() => setCurrentPage(activePage + 1)}
-            className="primary-btn"
-            style={{ padding: '8px 16px', backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage >= totalPages ? 0.5 : 1, cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-          >
-            Next
-          </button>
-        </div>
-      )}
+      <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
       {isFormOpen && mounted && (
         <DuaFormModal mode="add" onClose={() => setIsFormOpen(false)} onSubmit={handleAdd} {...formProps} />
@@ -307,14 +284,12 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
                 <span 
                   style={{ 
                     alignSelf: 'flex-start',
-                    fontSize: '10px', 
+                    fontSize: '13px', 
                     fontWeight: 700, 
                     backgroundColor: CATEGORY_DETAILS[selectedDua.category].bg, 
                     color: CATEGORY_DETAILS[selectedDua.category].color, 
                     padding: '2px 8px', 
-                    borderRadius: '12px',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em'
+                    borderRadius: '12px'
                   }}
                 >
                   {CATEGORY_DETAILS[selectedDua.category].label}
@@ -357,7 +332,7 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
             {/* Translation / Notes container */}
             {selectedDua.translation && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Translation / Meaning</span>
+                <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>Translation / Meaning</span>
                 <p style={{ margin: 0, fontSize: '14px', color: 'var(--c-on-surface-variant)', lineHeight: 1.6, whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontStyle: 'italic' }}>
                   {selectedDua.translation}
                 </p>
@@ -374,15 +349,13 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
                   setCategory(selectedDua.category);
                   setIsEditOpen(true);
                 }}
-                className="primary-btn"
-                style={{ flex: 1, padding: '10px 16px', borderRadius: '8px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, boxShadow: 'none' }}
+                className="secondary-btn" style={{ flex: 1, }}
               >
                 <Edit size={16} /> Edit
               </button>
               <button
                 onClick={() => handleDelete(selectedDua.id)}
-                className="primary-btn"
-                style={{ flex: 1, padding: '10px 16px', borderRadius: '8px', backgroundColor: 'rgba(220, 53, 69, 0.1)', color: '#dc3545', border: '1px solid rgba(220, 53, 69, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, boxShadow: 'none' }}
+                className="primary-btn" style={{ flex: 1, }}
               >
                 <Trash2 size={16} /> Delete
               </button>

@@ -81,31 +81,31 @@ export default function BookFormModal({ isOpen, onClose, editingBook, activeFold
         <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700 }}>{editingBook ? 'Edit Book' : 'Add New Book'}</h3>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Book Title</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Book Title</label>
             <input type="text" placeholder="e.g., Atomic Habits" value={title} onChange={(e) => setTitle(e.target.value)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }} required />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Author</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Author</label>
             <input type="text" placeholder="e.g., James Clear" value={author} onChange={(e) => setAuthor(e.target.value)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Google Drive Link</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Google Drive Link</label>
             <input type="url" placeholder="https://drive.google.com/…" value={driveLink} onChange={(e) => setDriveLink(e.target.value)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Folder</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Folder</label>
             <select value={formFolderId ?? ''} onChange={(e) => setFormFolderId(e.target.value ? Number(e.target.value) : null)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }}>
               <option value="">— Unfiled —</option>
               {folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
             </select>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '11px', color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Notes / Reflections</label>
+            <label className="text-label-md" style={{ fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Notes / Reflections</label>
             <textarea placeholder="Your notes or reflections (optional)" value={notes} onChange={(e) => setNotes(e.target.value)} className="search-input" style={{ width: '100%', minHeight: '90px', borderRadius: '10px', resize: 'vertical', fontSize: '14px', lineHeight: 1.6 }} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px', marginTop: '8px' }}>
             <button type="button" onClick={onClose} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-            <button type="submit" className="primary-btn" style={{ padding: '10px 24px', borderRadius: '8px' }} disabled={loading}>{loading ? 'Saving…' : editingBook ? 'Save Changes' : 'Add Book'}</button>
+            <button type="submit" className="primary-btn" disabled={loading}>{loading ? 'Saving…' : editingBook ? 'Save Changes' : 'Add Book'}</button>
           </div>
         </form>
       </div>

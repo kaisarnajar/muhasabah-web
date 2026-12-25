@@ -129,8 +129,7 @@ export default function CustomDateRangeDialog({
             type="button" 
             onClick={() => onApply(startDate, endDate)} 
             disabled={!isRangeValid} 
-            className="primary-btn" 
-            style={{ padding: '9px 16px', borderRadius: '8px', opacity: isRangeValid ? 1 : 0.5, cursor: isRangeValid ? 'pointer' : 'not-allowed' }}
+            className="primary-btn" style={{ opacity: isRangeValid ? 1 : 0.5, }}
           >
             Apply range
           </button>

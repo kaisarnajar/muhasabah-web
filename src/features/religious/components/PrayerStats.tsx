@@ -119,39 +119,29 @@ export default function PrayerStats({
                 transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
                 cursor: 'pointer',
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-                e.currentTarget.style.borderColor = 'var(--c-primary)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = 'none';
-                e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-              }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ fontWeight: 700, fontSize: '15px', color: 'var(--c-on-surface)' }}>{prayer}</span>
                 <span style={{
-                  fontSize: '11px',
+                  fontSize: '13px',
                   fontWeight: 700,
                   padding: '4px 8px',
                   borderRadius: '8px',
-                  backgroundColor: rate === 100 ? 'rgba(40, 167, 69, 0.1)' : 'color-mix(in srgb, var(--c-primary) 10%, transparent)',
-                  color: rate === 100 ? '#28a745' : 'var(--c-primary)',
+                  backgroundColor: rate === 100 ? 'color-mix(in srgb, var(--c-primary) 10%, transparent)' : 'color-mix(in srgb, var(--c-primary) 10%, transparent)',
+                  color: rate === 100 ? 'var(--c-primary)' : 'var(--c-primary)',
                 }}>
                   {rate}%
                 </span>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
                   <span style={{ color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>Completed</span>
                   <span style={{ fontWeight: 600, color: 'var(--c-on-surface)' }}>{data.completed} / {data.total} days</span>
                 </div>
                 
                 {!isTahajjud && (
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px' }}>
                     <span style={{ color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>In Jamaat</span>
                     <span style={{ fontWeight: 600, color: 'var(--c-primary)' }}>{data.jamaat} times</span>
                   </div>

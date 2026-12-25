@@ -37,7 +37,7 @@ export default function FilterSection({
         ))}
       </div>
 
-      <div style={{ padding: '6px 12px', borderRadius: '12px', backgroundColor: 'rgba(220, 53, 69, 0.1)', color: '#dc3545', fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+      <div style={{ padding: '6px 12px', borderRadius: '12px', backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', color: 'var(--c-error)', fontWeight: 700, fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
         <AlertTriangle size={14} />
         <span>Count in Selected Period: {filteredLogsCount}</span>
       </div>

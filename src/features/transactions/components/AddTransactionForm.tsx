@@ -19,16 +19,7 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="primary-btn" 
-        style={{ 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: '8px', 
-          padding: '12px 24px', 
-          borderRadius: '8px', 
-          backgroundColor: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)', 
-          color: type === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)' 
-        }}
+        className="primary-btn"
       >
         <PlusCircle size={20} /> Add {type === 'INCOME' ? 'Income' : 'Expense'}
       </button>
@@ -82,8 +73,6 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               title="Close"
             >
               <X size={20} />
@@ -188,30 +177,13 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)} 
-                  className="primary-btn" 
-                  style={{ 
-                    padding: '8px 16px', 
-                    borderRadius: '8px',
-                    backgroundColor: 'var(--c-surface-container-high)', 
-                    color: 'var(--c-on-surface)', 
-                    boxShadow: 'none',
-                    border: '1px solid var(--c-outline-variant)',
-                    backgroundImage: 'none',
-                    fontSize: '14px'
-                  }}
+                  className="secondary-btn"
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit" 
-                  className="primary-btn" 
-                  style={{ 
-                    padding: '8px 16px', 
-                    borderRadius: '8px', 
-                    backgroundColor: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)', 
-                    color: type === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)',
-                    fontSize: '14px'
-                  }}
+                  className="primary-btn"
                 >
                   Save {type === 'INCOME' ? 'Income' : 'Expense'}
                 </button>

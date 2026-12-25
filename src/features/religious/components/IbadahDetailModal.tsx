@@ -82,21 +82,7 @@ export default function IbadahDetailModal({ selectedRecord, onClose }: IbadahDet
           <button
             onClick={handleEditClick}
             disabled={isLoading}
-            className="primary-btn"
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '6px', 
-              padding: '6px 12px', 
-              borderRadius: '8px', 
-              backgroundColor: 'var(--c-surface-container-high)', 
-              color: 'var(--c-on-surface)', 
-              border: '1px solid var(--c-outline)',
-              boxShadow: 'none',
-              fontSize: '13px',
-              fontWeight: 600,
-              cursor: isLoading ? 'wait' : 'pointer'
-            }}
+            className="secondary-btn"
           >
             <Pencil size={14} /> {isLoading ? 'Loading...' : 'Edit'}
           </button>
@@ -191,21 +177,21 @@ export default function IbadahDetailModal({ selectedRecord, onClose }: IbadahDet
 
         {selectedRecord.quranMemorization && (
           <div style={{ marginTop: '20px', padding: '16px', borderRadius: '12px', backgroundColor: 'var(--c-surface-container-low)', border: '1px solid var(--c-outline-variant)' }}>
-            <p className="text-label-sm text-on-surface-variant" style={{ margin: '0 0 8px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Quran Memorization</p>
+            <p className="text-label-sm text-on-surface-variant" style={{ margin: '0 0 8px', fontWeight: 700 }}>Quran Memorization</p>
             <p className="text-body-md" style={{ margin: 0, whiteSpace: 'pre-wrap', fontWeight: 600 }}>{formatQuranMemorization(selectedRecord.quranMemorization)}</p>
           </div>
         )}
 
         {selectedRecord.otherActivities && (
           <div style={{ marginTop: '20px', padding: '16px', borderRadius: '12px', backgroundColor: 'var(--c-surface-container-low)', border: '1px solid var(--c-outline-variant)' }}>
-            <p className="text-label-sm text-on-surface-variant" style={{ margin: '0 0 8px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Other Worship / Good Deeds</p>
+            <p className="text-label-sm text-on-surface-variant" style={{ margin: '0 0 8px', fontWeight: 700 }}>Other Worship / Good Deeds</p>
             <p className="text-body-md" style={{ margin: 0, whiteSpace: 'pre-wrap', fontWeight: 600 }}>{selectedRecord.otherActivities}</p>
           </div>
         )}
 
         {selectedRecord.shortcomings && (
           <div style={{ marginTop: '20px', padding: '16px', borderRadius: '12px', backgroundColor: 'var(--c-surface-container-low)', border: '1px solid var(--c-outline-variant)' }}>
-            <p className="text-label-sm" style={{ margin: '0 0 8px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--c-error)' }}>Shortcomings / Missed Worship</p>
+            <p className="text-label-sm" style={{ margin: '0 0 8px', fontWeight: 700, color: 'var(--c-error)' }}>Shortcomings / Missed Worship</p>
             <p className="text-body-md" style={{ margin: 0, whiteSpace: 'pre-wrap', fontWeight: 600 }}>{selectedRecord.shortcomings}</p>
           </div>
         )}

@@ -44,45 +44,42 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-            <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>Entry Details</span>
+            <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>Entry Details</span>
             {(category === 'LEARNING' || category === 'RELIGIOUS') && selectedEntry.subject && (
               <span style={{ 
-                fontSize: '10px', 
+                fontSize: '13px', 
                 fontWeight: 700, 
                 padding: '2px 8px', 
                 borderRadius: '20px', 
                 backgroundColor: getSubjectColor(selectedEntry.subject).bg,
                 color: getSubjectColor(selectedEntry.subject).text,
-                border: `1px solid ${getSubjectColor(selectedEntry.subject).border}`,
-                textTransform: 'uppercase'
+                border: `1px solid ${getSubjectColor(selectedEntry.subject).border}`
               }}>
                 {selectedEntry.subject}
               </span>
             )}
             {category === 'OFFICE' && selectedEntry.workType && (
               <span style={{ 
-                fontSize: '10px', 
+                fontSize: '13px', 
                 fontWeight: 700, 
                 padding: '2px 8px', 
                 borderRadius: '20px', 
                 backgroundColor: getWorkTypeStyle(selectedEntry.workType).bg,
                 color: getWorkTypeStyle(selectedEntry.workType).text,
-                border: `1px solid ${getWorkTypeStyle(selectedEntry.workType).border}`,
-                textTransform: 'uppercase'
+                border: `1px solid ${getWorkTypeStyle(selectedEntry.workType).border}`
               }}>
                 {selectedEntry.workType}
               </span>
             )}
             {category === 'MISC' && selectedEntry.activity && (
               <span style={{ 
-                fontSize: '10px', 
+                fontSize: '13px', 
                 fontWeight: 700, 
                 padding: '2px 8px', 
                 borderRadius: '20px', 
                 backgroundColor: getMiscActivityStyle(selectedEntry.activity).bg,
                 color: getMiscActivityStyle(selectedEntry.activity).text,
-                border: `1px solid ${getMiscActivityStyle(selectedEntry.activity).border}`,
-                textTransform: 'uppercase'
+                border: `1px solid ${getMiscActivityStyle(selectedEntry.activity).border}`
               }}>
                 {selectedEntry.activity}
               </span>
@@ -90,26 +87,26 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
           </div>
 
           {category === 'OFFICE' && selectedEntry.project && (
-            <h4 style={{ margin: '4px 0 0 0', fontSize: '16px', fontWeight: 800, color: 'var(--c-primary)' }}>
+            <h4 style={{ margin: '4px 0 0 0', fontSize: '16px', fontWeight: 700, color: 'var(--c-primary)' }}>
               💼 Project: {selectedEntry.project}
             </h4>
           )}
 
           {category === 'MISC' && selectedEntry.location && (
-            <h4 style={{ margin: '4px 0 0 0', fontSize: '16px', fontWeight: 800, color: 'var(--c-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <h4 style={{ margin: '4px 0 0 0', fontSize: '16px', fontWeight: 700, color: 'var(--c-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
               📍 Place: {selectedEntry.location}
             </h4>
           )}
 
           {category === 'OFFICE' && (selectedEntry.ticketId || selectedEntry.duration) && (
-            <div style={{ display: 'flex', gap: '16px', fontSize: '12px', fontWeight: 700, color: 'var(--c-on-surface-variant)', backgroundColor: 'var(--c-surface-container-low)', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--c-outline-variant)' }}>
+            <div style={{ display: 'flex', gap: '16px', fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', backgroundColor: 'var(--c-surface-container-low)', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--c-outline-variant)' }}>
               {selectedEntry.ticketId && <span>🎫 Ticket: {selectedEntry.ticketId}</span>}
               {selectedEntry.duration && <span>⏱️ Duration: {selectedEntry.duration}</span>}
             </div>
           )}
 
           {category === 'MISC' && selectedEntry.tag && (
-            <div style={{ display: 'flex', gap: '16px', fontSize: '12px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 6%, transparent)', padding: '8px 12px', borderRadius: '8px', border: '1px dashed color-mix(in srgb, var(--c-primary) 20%, transparent)', width: 'fit-content' }}>
+            <div style={{ display: 'flex', gap: '16px', fontSize: '13px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 6%, transparent)', padding: '8px 12px', borderRadius: '8px', border: '1px dashed color-mix(in srgb, var(--c-primary) 20%, transparent)', width: 'fit-content' }}>
               <span>🏷️ Tag: {selectedEntry.tag}</span>
             </div>
           )}
@@ -119,7 +116,7 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px', borderRadius: '8px', backgroundColor: 'var(--c-surface-container-low)', border: '1px solid var(--c-outline-variant)' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-            <span style={{ fontSize: '10px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>RECORDED ON</span>
+            <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>RECORDED ON</span>
             <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--c-on-surface)' }}>
               {new Date(selectedEntry.createdAt).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at {new Date(selectedEntry.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
             </span>
@@ -129,15 +126,13 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
         <div style={{ display: 'flex', gap: '10px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '20px', marginTop: '10px', flexWrap: 'wrap' }}>
           <button
             onClick={onEditClick}
-            className="primary-btn"
-            style={{ flex: 1, padding: '10px 16px', borderRadius: '8px', backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, boxShadow: 'none' }}
+            className="secondary-btn" style={{ flex: 1, }}
           >
             <Edit size={16} /> Edit
           </button>
           <button
             onClick={handleDelete}
-            className="primary-btn"
-            style={{ flex: 1, padding: '10px 16px', borderRadius: '8px', backgroundColor: 'rgba(220, 53, 69, 0.1)', color: '#dc3545', border: '1px solid rgba(220, 53, 69, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, boxShadow: 'none' }}
+            className="primary-btn" style={{ flex: 1, }}
           >
             <Trash2 size={16} /> Delete
           </button>

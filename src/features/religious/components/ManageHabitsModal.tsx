@@ -68,9 +68,7 @@ export default function ManageHabitsModal({ isOpen, onClose, allHabits }: Manage
           />
           <button
             type="submit"
-            className="primary-btn"
-            disabled={submittingHabit}
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '8px' }}
+            className="primary-btn" disabled={submittingHabit}
           >
             <Plus size={16} /> Add
           </button>
@@ -115,8 +113,7 @@ export default function ManageHabitsModal({ isOpen, onClose, allHabits }: Manage
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '8px' }}>
           <button
             onClick={onClose}
-            className="primary-btn"
-            style={{ backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none', padding: '8px 24px', borderRadius: '8px' }}
+            className="secondary-btn"
           >
             Close
           </button>

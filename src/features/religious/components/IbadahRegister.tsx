@@ -9,6 +9,7 @@ import { getSpiritualTodayData } from '@/features/religious/actions';
 import { formatQuranMemorization, type HistoryRecord } from '@/features/religious/stats';
 import { getPeriodRange, isInRange, type Period } from '@/lib/period';
 import { getTodayDateString, getLocalDateString } from '@/lib/dateUtils';
+import Pager from '@/components/ui/Pager';
 
 interface IbadahRegisterProps {
   initialHistory: HistoryRecord[];
@@ -88,21 +89,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
               yesterday.setDate(yesterday.getDate() - 1);
               setPastDayDate(getLocalDateString(yesterday));
             }}
-            className="primary-btn"
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '8px', 
-              padding: '8px 16px', 
-              borderRadius: '8px', 
-              backgroundColor: 'var(--c-surface-container-high)', 
-              color: 'var(--c-on-surface)', 
-              border: '1px solid var(--c-outline)',
-              boxShadow: 'none',
-              fontSize: '14px',
-              fontWeight: 600,
-              cursor: 'pointer'
-            }}
+            className="secondary-btn"
           >
             <Plus size={18} /> Add Past Day
           </button>
@@ -114,7 +101,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
               marginBottom: '24px', 
               padding: '20px 24px', 
               borderRadius: '16px', 
-              border: '1.5px solid color-mix(in srgb, var(--c-primary) 30%, transparent)', 
+              border: '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)', 
               background: 'linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 8%, transparent) 0%, color-mix(in srgb, var(--c-primary) 2%, transparent) 100%)',
               display: 'flex',
               flexDirection: 'column',
@@ -133,7 +120,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                 <Calendar size={18} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 750, color: 'var(--c-on-surface)' }}>Log a Past Day</h3>
+                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: 'var(--c-on-surface)' }}>Log a Past Day</h3>
                 <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Select a previous date to enter missing ibadah records.</p>
               </div>
             </div>
@@ -162,18 +149,9 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
               <button 
                 onClick={handleStartAddingPastDay} 
                 disabled={!pastDayDate || isLoadingNew}
-                className="primary-btn"
-                style={{ 
-                  padding: '10px 20px', 
-                  borderRadius: '12px', 
-                  backgroundColor: 'var(--c-primary)', 
-                  color: 'var(--c-on-primary)', 
-                  border: 'none', 
-                  fontWeight: 650, 
-                  fontSize: '14px',
+                className="primary-btn" style={{
                   cursor: (!pastDayDate || isLoadingNew) ? 'not-allowed' : 'pointer',
                   opacity: (!pastDayDate || isLoadingNew) ? 0.7 : 1,
-                  boxShadow: '0 4px 12px color-mix(in srgb, var(--c-primary) 25%, transparent)'
                 }}
               >
                 {isLoadingNew ? 'Loading...' : 'Continue'}
@@ -242,7 +220,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
             {/* Year Selector */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', marginBottom: '8px' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em' }}>YEAR WISE</span>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>YEAR WISE</span>
                 <select
                   value={selectedYear}
                   onChange={(e) => {
@@ -351,7 +329,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                           </div>
                           {record.quranMemorization && (
                             <div style={{ 
-                              fontSize: '11px', 
+                              fontSize: '13px', 
                               color: 'var(--c-primary)', 
                               fontWeight: 600, 
                               display: 'flex', 
@@ -368,7 +346,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                           )}
                           {record.otherActivities && (
                             <div style={{ 
-                              fontSize: '11px', 
+                              fontSize: '13px', 
                               color: 'var(--c-on-surface-variant)', 
                               fontWeight: 600, 
                               display: 'flex', 
@@ -385,7 +363,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                           )}
                           {record.shortcomings && (
                             <div style={{ 
-                              fontSize: '11px', 
+                              fontSize: '13px', 
                               color: 'var(--c-error)', 
                               fontWeight: 600, 
                               display: 'flex', 
@@ -396,7 +374,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                               overflow: 'hidden',
                               whiteSpace: 'nowrap'
                             }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: '12px' }}>error</span>
+                              <span className="material-symbols-outlined" style={{ fontSize: '13px' }}>error</span>
                               <span>{record.shortcomings}</span>
                             </div>
                           )}
@@ -420,31 +398,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
             )}
 
             {/* Pagination Controls */}
-            {totalPages > 1 && (
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '16px' }}>
-                <button
-                  disabled={activePage <= 1}
-                  onClick={() => setCurrentPage(activePage - 1)}
-                  className="primary-btn"
-                  style={{ padding: '8px 16px', backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage <= 1 ? 0.5 : 1, cursor: activePage <= 1 ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-                >
-                  Previous
-                </button>
-
-                <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-                  Page {activePage} of {totalPages}
-                </span>
-
-                <button
-                  disabled={activePage >= totalPages}
-                  onClick={() => setCurrentPage(activePage + 1)}
-                  className="primary-btn"
-                  style={{ padding: '8px 16px', backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage >= totalPages ? 0.5 : 1, cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-                >
-                  Next
-                </button>
-              </div>
-            )}
+            <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
           </div>
         )}
       </div>

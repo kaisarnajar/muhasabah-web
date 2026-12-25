@@ -74,20 +74,6 @@ export default function SpiritualDashboard({
           <button
             onClick={() => setIsManageModalOpen(true)}
             className="primary-btn"
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
-              gap: '8px', 
-              padding: '10px 20px', 
-              borderRadius: '12px', 
-              backgroundColor: 'var(--c-primary)', 
-              color: '#ffffff', 
-              border: 'none',
-              boxShadow: 'none',
-              fontSize: '14px',
-              fontWeight: 600,
-              transition: 'var(--transition-fast)'
-            }}
           >
             <Settings size={18} /> Manage Habits
           </button>
@@ -189,8 +175,7 @@ export default function SpiritualDashboard({
 
         <button
           onClick={() => setIsTrackerOpen(true)}
-          className="primary-btn"
-          style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '12px', width: '100%', justifyContent: 'center', fontSize: '16px', fontWeight: 700 }}
+          className="primary-btn" style={{ width: '100%', }}
         >
           <Moon size={20} /> Open Tracker
         </button>
@@ -226,14 +211,6 @@ export default function SpiritualDashboard({
                 fontWeight: 600,
                 border: '1px solid var(--c-primary)',
                 transition: 'all 0.2s'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--c-primary)';
-                e.currentTarget.style.color = 'var(--c-on-primary)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = 'var(--c-primary-container)';
-                e.currentTarget.style.color = 'var(--c-on-primary-container)';
               }}
             >
               {label}

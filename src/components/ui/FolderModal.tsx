@@ -64,7 +64,7 @@ export default function FolderModal({ isOpen, onClose, editingFolder, onAdd, onR
           <input type="text" placeholder="Folder name…" value={folderName} onChange={(e) => setFolderName(e.target.value)} className="search-input" style={{ width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' }} autoFocus required />
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px' }}>
             <button type="button" onClick={onClose} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-            <button type="submit" className="primary-btn" style={{ padding: '10px 24px', borderRadius: '8px' }} disabled={loading}>{loading ? 'Saving…' : editingFolder ? 'Rename' : 'Create'}</button>
+            <button type="submit" className="primary-btn" disabled={loading}>{loading ? 'Saving…' : editingFolder ? 'Rename' : 'Create'}</button>
           </div>
         </form>
       </div>

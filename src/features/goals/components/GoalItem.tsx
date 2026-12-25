@@ -15,7 +15,7 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
 
   // Priority Colors matching Note cards
   const priorityColors = {
-    HIGH: { bg: 'rgba(239, 68, 68, 0.1)', text: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.25)' },
+    HIGH: { bg: 'color-mix(in srgb, var(--c-error) 10%, transparent)', text: 'var(--c-error)', border: '1px solid color-mix(in srgb, var(--c-error) 25%, transparent)' },
     MEDIUM: { bg: 'rgba(245, 158, 11, 0.1)', text: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.25)' },
     LOW: { bg: 'rgba(59, 130, 246, 0.1)', text: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.25)' },
   };
@@ -36,23 +36,13 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
         height: '240px',
         padding: '20px',
         borderRadius: '16px',
-        border: goal.isTopGoal ? '1.5px solid var(--c-primary)' : '1.5px solid color-mix(in srgb, var(--c-primary) 25%, transparent)', 
+        border: goal.isTopGoal ? '1px solid var(--c-primary)' : '1px solid color-mix(in srgb, var(--c-primary) 25%, transparent)', 
         backgroundColor: goal.isTopGoal ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' : 'var(--c-surface-container-low)',
         cursor: 'pointer',
         position: 'relative',
         overflow: 'hidden',
         boxShadow: 'var(--shadow-sm)',
         transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease'
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateY(-2px)';
-        e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-        e.currentTarget.style.borderColor = 'var(--c-primary)';
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-        e.currentTarget.style.borderColor = goal.isTopGoal ? 'var(--c-primary)' : 'color-mix(in srgb, var(--c-primary) 25%, transparent)';
       }}
     >
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>
@@ -74,7 +64,7 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
           </div>
 
           <div style={{ display: 'flex', gap: '4px', flexShrink: 0, alignItems: 'center' }}>
-            <span style={{ backgroundColor: colors.bg, color: colors.text, border: colors.border, padding: '2px 8px', borderRadius: '12px', fontSize: '10px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <span style={{ backgroundColor: colors.bg, color: colors.text, border: colors.border, padding: '2px 8px', borderRadius: '12px', fontSize: '13px', fontWeight: 700 }}>
               {goal.priority}
             </span>
           </div>
@@ -83,7 +73,7 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
         {/* Status / Overdue Badge if any */}
         {isOverdue && (
           <div style={{ marginBottom: '8px' }}>
-            <span style={{ backgroundColor: 'rgba(239, 68, 68, 0.1)', color: 'var(--c-error)', border: '1px solid rgba(239, 68, 68, 0.25)', padding: '2px 8px', borderRadius: '12px', fontSize: '10px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', color: 'var(--c-error)', border: '1px solid color-mix(in srgb, var(--c-error) 25%, transparent)', padding: '2px 8px', borderRadius: '12px', fontSize: '13px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <Clock size={11} /> OVERDUE
             </span>
           </div>
@@ -97,11 +87,11 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
 
       {/* Footer metadata line matching Notes card */}
       <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', marginTop: '12px', color: 'var(--c-on-surface-variant)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>
           <Calendar size={14} color="var(--c-primary)" />
           <span>{targetDateStr ? `TARGET: ${targetDateStr}` : 'NO TARGET DATE'}</span>
         </div>
-        <span style={{ fontSize: '10px', fontWeight: 800, color: 'var(--c-primary)', backgroundColor: 'var(--c-primary-container)', padding: '3px 10px', borderRadius: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'var(--c-primary-container)', padding: '3px 10px', borderRadius: '12px' }}>
           {goal.category}
         </span>
       </div>

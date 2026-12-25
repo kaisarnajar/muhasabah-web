@@ -96,7 +96,7 @@ export default function EditEntryModal({ isOpen, onClose, category, selectedEntr
           <button type="button" onClick={onClose} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
           <button
             onClick={handleEdit}
-            className="primary-btn" style={{ padding: '10px 24px', borderRadius: '8px' }}
+            className="primary-btn"
           >
             Save Changes
           </button>

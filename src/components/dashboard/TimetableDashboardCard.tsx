@@ -164,7 +164,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       label: 'Morning Routine',
       time: getPTFmt('Sunrise') ? `${getPTFmt('Sunrise')} – ${formatClockTime(timetable.officeDeparture)}` : `Sunrise – ${formatClockTime(timetable.officeDeparture)}`,
       desc: timetable.sunriseTillOffice,
-      color: '#10b981',
+      color: 'var(--c-primary)',
       startMin: gym === 'AFTER_FAJR' ? sunriseMin + 60 : sunriseMin,
       endMin: gym === 'BEFORE_OFFICE' ? depMin - 60 : depMin,
     },
@@ -313,12 +313,12 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
         </h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           {prayerTimes && (
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#ec4899', backgroundColor: 'rgba(236,72,153,0.1)', padding: '4px 12px', borderRadius: '20px', border: '1px solid rgba(236,72,153,0.3)' }}>
+            <span style={{ fontSize: '13px', fontWeight: 700, color: '#ec4899', backgroundColor: 'rgba(236,72,153,0.1)', padding: '4px 12px', borderRadius: '20px', border: '1px solid rgba(236,72,153,0.3)' }}>
               🌙 Isha Ends: {formatClockTime(ishaEndStr)}
             </span>
           )}
           {activeSlot && (
-            <span style={{ fontSize: '12px', fontWeight: 600, color: activeSlot.color, backgroundColor: `${activeSlot.color}18`, padding: '4px 12px', borderRadius: '20px', border: `1px solid ${activeSlot.color}40` }}>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: activeSlot.color, backgroundColor: `${activeSlot.color}18`, padding: '4px 12px', borderRadius: '20px', border: `1px solid ${activeSlot.color}40` }}>
               Now: {activeSlot.label}
             </span>
           )}
@@ -343,7 +343,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
                 minWidth: '135px',
                 padding: '12px 14px',
                 borderRadius: '14px',
-                border: `1.5px solid ${active ? slot.color : 'var(--c-outline-variant)'}`,
+                border: `1px solid ${active ? slot.color : 'var(--c-outline-variant)'}`,
                 backgroundColor: active ? `${slot.color}14` : 'var(--c-surface-container-low)',
                 transition: 'all 0.3s ease',
                 transform: active ? 'translateY(-2px)' : 'none',
@@ -360,10 +360,10 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
               <p style={{ margin: '0 0 2px 0', fontSize: '13px', fontWeight: 700, color: active ? slot.color : 'var(--c-on-surface)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 {slot.label}
               </p>
-              <p style={{ margin: '0 0 4px 0', fontSize: '11px', fontWeight: 600, color: active ? slot.color : 'var(--c-primary)', opacity: active ? 1 : 0.85 }}>
+              <p style={{ margin: '0 0 4px 0', fontSize: '13px', fontWeight: 600, color: active ? slot.color : 'var(--c-primary)', opacity: active ? 1 : 0.85 }}>
                 {slot.time}
               </p>
-              <p style={{ margin: 0, fontSize: '11px', color: 'var(--c-on-surface-variant)', lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', lineHeight: 1.4, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
                 {slot.desc}
               </p>
             </div>

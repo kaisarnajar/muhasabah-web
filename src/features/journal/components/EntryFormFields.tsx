@@ -38,7 +38,7 @@ const rowStyle = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-      <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+      <label style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>
         {label}
       </label>
       {children}

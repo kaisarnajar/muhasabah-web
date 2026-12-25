@@ -166,7 +166,7 @@ export function InstallPromptBanner() {
             <h4 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: 'var(--c-on-surface, #ffffff)' }}>
               Add Muhasabah to Home Screen
             </h4>
-            <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: 'var(--c-on-surface-variant, #94a3b8)', lineHeight: 1.3 }}>
+            <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: 'var(--c-on-surface-variant, #94a3b8)', lineHeight: 1.3 }}>
               Access faster like a native app without opening your browser!
             </p>
           </div>
@@ -267,32 +267,32 @@ export function InstallPromptBanner() {
               </div>
               <div>
                 <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#ffffff' }}>Install on iPhone / iPad</h3>
-                <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>Follow 2 easy steps in Safari</p>
+                <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8' }}>Follow 2 easy steps in Safari</p>
               </div>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', margin: '20px 0' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'var(--c-primary, #d4af37)', color: '#000000', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '14px' }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'var(--c-primary, #d4af37)', color: '#000000', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '14px' }}>
                   1
                 </div>
                 <div>
                   <p style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     Tap the <strong>Share</strong> button <Share size={16} color="#007aff" />
                   </p>
-                  <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#94a3b8' }}>Located in Safari toolbar (bottom or top bar)</p>
+                  <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>Located in Safari toolbar (bottom or top bar)</p>
                 </div>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'var(--c-primary, #d4af37)', color: '#000000', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '14px' }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: '50%', backgroundColor: 'var(--c-primary, #d4af37)', color: '#000000', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '14px' }}>
                   2
                 </div>
                 <div>
                   <p style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     Select <strong>Add to Home Screen</strong> <PlusSquare size={16} color="#d4af37" />
                   </p>
-                  <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#94a3b8' }}>Scroll down the share menu list to find it</p>
+                  <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>Scroll down the share menu list to find it</p>
                 </div>
               </div>
             </div>

@@ -13,7 +13,7 @@ export default function MorningEveningAzkaarPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Sun size={20} color="var(--c-primary)" />
             <Moon size={20} color="var(--c-primary)" />
-            <h1 className="text-headline-md" style={{ margin: 0, fontWeight: 800, color: 'var(--c-on-surface)' }}>
+            <h1 className="text-headline-md" style={{ margin: 0, fontWeight: 700, color: 'var(--c-on-surface)' }}>
               Morning & Evening Azkaar
             </h1>
           </div>

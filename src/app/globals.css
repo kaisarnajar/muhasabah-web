@@ -280,8 +280,9 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
   border-radius: 20px;
 }
 @media (max-width: 640px) { .card { padding: 18px; } }
+.card[style*='cursor: pointer']:hover { border-color: var(--c-outline); }
 
-.primary-btn, .secondary-btn {
+.primary-btn, .secondary-btn, .danger-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -289,17 +290,20 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
   min-height: 44px;
   padding: 10px 24px;
   border: 1px solid transparent;
-  border-radius: 999px !important;
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: var(--transition-fast);
 }
-.primary-btn { background: var(--c-primary); color: var(--c-on-primary) !important; }
+.primary-btn { background: var(--c-primary); color: var(--c-on-primary); }
 .primary-btn:hover { background: color-mix(in srgb, var(--c-primary) 86%, #000); }
 .primary-btn:disabled { opacity: 0.6; cursor: default; }
 .secondary-btn { border-color: var(--c-outline); color: var(--c-on-surface); }
 .secondary-btn:hover { background: var(--c-surface-container-high); }
+
+.danger-btn { border-color: var(--c-error); color: var(--c-error); }
+.danger-btn:hover { background: var(--c-error-container); }
 
 .text-btn { min-height: 44px; font-size: 15px; font-weight: 700; color: var(--c-primary); }
 .text-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -483,3 +487,4 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
   cursor: pointer;
 }
 .habit-checkbox.checked { background: var(--c-primary); border-color: transparent; color: var(--c-on-primary); }
+.pager { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 28px; font-weight: 600; color: var(--c-on-surface-variant); }

@@ -27,16 +27,6 @@ export default function InsightCard({
         transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
         border: '1px solid var(--c-outline-variant)'
       }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = 'translateY(-2px)';
-        e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-        e.currentTarget.style.borderColor = accentColor;
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = 'none';
-        e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-      }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
         {icon}
@@ -45,11 +35,11 @@ export default function InsightCard({
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px', borderRadius: '12px', backgroundColor: 'var(--c-surface-container-low)', border: '1px solid var(--c-outline-variant)' }}>
         <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>Active Days</span>
-        <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--c-on-surface)' }}>{entries.length}</span>
+        <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--c-on-surface)' }}>{entries.length}</span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexGrow: 1 }}>
-        <span style={{ fontSize: '12px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>{historyLabel}</span>
+        <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>{historyLabel}</span>
         <div style={{
           maxHeight: '130px',
           overflowY: 'auto',
@@ -74,7 +64,7 @@ export default function InsightCard({
                   gap: '4px',
                 }}
               >
-                <span style={{ fontSize: '10px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>
+                <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>
                   {entry.date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                 </span>
                 <span style={{ whiteSpace: 'pre-wrap' }}>{entry.text}</span>

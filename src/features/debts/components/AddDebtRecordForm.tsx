@@ -19,8 +19,7 @@ export default function AddDebtRecordForm({ personId }: { personId: number }) {
       <div style={{ marginBottom: '40px' }}>
         <button 
           onClick={() => setShowForm(true)} 
-          className="primary-btn" 
-          style={{ padding: '12px 24px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+          className="primary-btn"
         >
           <Plus size={20} /> Add Transaction
         </button>
@@ -75,8 +74,6 @@ export default function AddDebtRecordForm({ personId }: { personId: number }) {
                 borderRadius: '50%',
                 transition: 'background-color 0.2s'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--c-surface-container-high)'}
-              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
               title="Close"
             >
               <X size={20} />
@@ -149,31 +146,13 @@ export default function AddDebtRecordForm({ personId }: { personId: number }) {
                 <button 
                   type="button" 
                   onClick={() => setShowForm(false)} 
-                  className="primary-btn" 
-                  style={{ 
-                    padding: '8px 16px', 
-                    borderRadius: '8px',
-                    backgroundColor: 'var(--c-surface-container-high)', 
-                    color: 'var(--c-on-surface)', 
-                    boxShadow: 'none',
-                    border: '1px solid var(--c-outline-variant)',
-                    backgroundImage: 'none',
-                    fontSize: '14px'
-                  }}
+                  className="secondary-btn"
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit" 
-                  className="primary-btn" 
-                  style={{ 
-                    padding: '8px 16px', 
-                    borderRadius: '8px',
-                    fontSize: '14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px'
-                  }}
+                  className="primary-btn"
                 >
                   <Plus size={16} /> Add Record
                 </button>

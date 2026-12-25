@@ -118,7 +118,7 @@ export default function TransactionFilter() {
 
       {/* Year Selector */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '8px' }}>
-        <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--c-on-surface-variant)', letterSpacing: '0.05em' }}>YEAR WISE</span>
+        <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>YEAR WISE</span>
         <select
           value={filterType === 'year' ? dateValue : 'all'}
           onChange={(e) => {

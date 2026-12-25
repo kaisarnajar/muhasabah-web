@@ -1,5 +1,6 @@
 import { AlertTriangle, Clock } from 'lucide-react';
 import { RelapseLog } from '@prisma/client';
+import Pager from '@/components/ui/Pager';
 
 interface LogListProps {
   paginatedLogs: RelapseLog[];
@@ -49,14 +50,12 @@ export default function LogList({
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span 
                       style={{ 
-                        fontSize: '9px', 
-                        fontWeight: 800, 
-                        backgroundColor: 'rgba(220, 53, 69, 0.12)', 
-                        color: '#dc3545', 
+                        fontSize: '13px', 
+                        fontWeight: 700, 
+                        backgroundColor: 'color-mix(in srgb, var(--c-error) 12%, transparent)', 
+                        color: 'var(--c-error)', 
                         padding: '2px 8px', 
                         borderRadius: '12px',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '4px'
@@ -100,29 +99,7 @@ export default function LogList({
         )}
       </div>
 
-      {totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginTop: '24px' }}>
-          <button
-            disabled={currentPage <= 1}
-            onClick={() => setCurrentPage(currentPage - 1)}
-            className="primary-btn"
-            style={{ padding: '8px 16px', backgroundColor: currentPage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: currentPage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: currentPage <= 1 ? 0.5 : 1, cursor: currentPage <= 1 ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-          >
-            Previous
-          </button>
-          <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>
-            Page {currentPage} of {totalPages}
-          </span>
-          <button
-            disabled={currentPage >= totalPages}
-            onClick={() => setCurrentPage(currentPage + 1)}
-            className="primary-btn"
-            style={{ padding: '8px 16px', backgroundColor: currentPage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: currentPage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: currentPage >= totalPages ? 0.5 : 1, cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer', boxShadow: 'none' }}
-          >
-            Next
-          </button>
-        </div>
-      )}
+      <Pager page={currentPage} totalPages={totalPages} onPage={setCurrentPage} />
     </>
   );
 }

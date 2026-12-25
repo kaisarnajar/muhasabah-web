@@ -134,7 +134,7 @@ export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTod
                             padding: '6px 14px',
                             borderRadius: '20px',
                             border: habit.isCompleted && !habit.prayedWithJamaat 
-                              ? '1.5px solid var(--c-primary)' 
+                              ? '1px solid var(--c-primary)' 
                               : '1px solid var(--c-outline)',
                             backgroundColor: habit.isCompleted && !habit.prayedWithJamaat 
                               ? 'var(--c-primary-container)' 
@@ -168,13 +168,13 @@ export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTod
                             padding: '6px 14px',
                             borderRadius: '20px',
                             border: habit.isCompleted && habit.prayedWithJamaat 
-                              ? '1.5px solid #22c55e' 
+                              ? '1px solid var(--c-primary)' 
                               : '1px solid var(--c-outline)',
                             backgroundColor: habit.isCompleted && habit.prayedWithJamaat 
-                              ? 'rgba(34, 197, 94, 0.15)' 
+                              ? 'color-mix(in srgb, var(--c-primary) 15%, transparent)' 
                               : 'var(--c-surface)',
                             color: habit.isCompleted && habit.prayedWithJamaat 
-                              ? '#15803d' 
+                              ? 'var(--c-primary)' 
                               : 'var(--c-on-surface-variant)',
                             fontSize: '13px',
                             fontWeight: 700,
@@ -236,7 +236,7 @@ export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTod
             <Plus color="var(--c-primary)" size={18} />
             <h3 className="text-title-md" style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>Other Worship / Good Deeds</h3>
           </div>
-          <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
             Record any other good deeds done today (e.g., Watched video lecture, read a book, gave Sadaqah, helped someone, etc.)
           </p>
           <textarea
@@ -274,7 +274,7 @@ export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTod
             <span className="material-symbols-outlined" style={{ color: 'var(--c-error)', fontSize: '18px' }}>error</span>
             <h3 className="text-title-md" style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>Shortcomings / Missed Worship</h3>
           </div>
-          <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
             Record any missed obligations or areas of improvement (e.g., &quot;Today, I missed Fajr Salah. May Allah Forgive Me&quot;, missed Azkaar, etc.)
           </p>
           <textarea
@@ -327,20 +327,6 @@ export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTod
             onClick={handleSaveAll}
             disabled={savingAll}
             className="primary-btn"
-            style={{
-              padding: '10px 24px',
-              borderRadius: '8px',
-              backgroundColor: 'var(--c-primary)',
-              color: 'var(--c-on-primary)',
-              border: 'none',
-              fontWeight: 700,
-              fontSize: '14px',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              boxShadow: 'none',
-            }}
           >
             <CheckCircle2 size={16} />
             {savingAll ? 'Saving...' : 'Save'}

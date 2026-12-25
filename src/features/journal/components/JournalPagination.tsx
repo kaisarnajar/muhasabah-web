@@ -14,15 +14,11 @@ export default function JournalPagination({ activePage, totalPages, setCurrentPa
       <button
         disabled={activePage <= 1}
         onClick={() => setCurrentPage(activePage - 1)}
-        className="primary-btn"
-        style={{ 
-          padding: '8px 16px', 
-          borderRadius: '8px', 
+        className="primary-btn" style={{ 
           backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', 
           color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', 
           opacity: activePage <= 1 ? 0.5 : 1, 
           cursor: activePage <= 1 ? 'not-allowed' : 'pointer', 
-          boxShadow: 'none' 
         }}
       >
         Previous
@@ -33,15 +29,11 @@ export default function JournalPagination({ activePage, totalPages, setCurrentPa
       <button
         disabled={activePage >= totalPages}
         onClick={() => setCurrentPage(activePage + 1)}
-        className="primary-btn"
-        style={{ 
-          padding: '8px 16px', 
-          borderRadius: '8px', 
+        className="primary-btn" style={{ 
           backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', 
           color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', 
           opacity: activePage >= totalPages ? 0.5 : 1, 
           cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', 
-          boxShadow: 'none' 
         }}
       >
         Next

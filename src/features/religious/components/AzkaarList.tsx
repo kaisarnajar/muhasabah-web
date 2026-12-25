@@ -51,7 +51,7 @@ export default function AzkaarList({ heading, azkaar, defaultReference, titlePad
               display: 'flex', 
               alignItems: 'center', 
               justifyContent: 'center', 
-              fontSize: '12px', 
+              fontSize: '13px', 
               fontWeight: 700 
             }}>
               {index + 1}

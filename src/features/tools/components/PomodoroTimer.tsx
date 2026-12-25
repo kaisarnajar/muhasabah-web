@@ -323,7 +323,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               <Clock size={22} />
             </div>
             <div>
-              <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: 'var(--c-on-surface)', letterSpacing: '-0.3px' }}>Pomodoro Focus</h1>
+              <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 700, color: 'var(--c-on-surface)' }}>Pomodoro Focus</h1>
               <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>Deep focus mode without interruptions</p>
             </div>
           </div>
@@ -467,7 +467,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               <defs>
                 <linearGradient id="fsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stopColor="var(--c-primary)" />
-                  <stop offset="100%" stopColor="#10b981" />
+                  <stop offset="100%" stopColor="var(--c-primary)" />
                 </linearGradient>
               </defs>
             </svg>
@@ -476,9 +476,8 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
               <span style={{ 
                 fontSize: 'clamp(54px, 12vw, 76px)', 
-                fontWeight: 800, 
+                fontWeight: 700, 
                 fontFamily: 'monospace, sans-serif', 
-                letterSpacing: '-2px', 
                 color: 'var(--c-on-surface)'
               }}>
                 {formatTime(secondsLeft)}
@@ -494,10 +493,8 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 marginTop: '4px'
               }}>
                 <span style={{ 
-                  fontSize: '12px', 
-                  fontWeight: 800, 
-                  textTransform: 'uppercase', 
-                  letterSpacing: '1.5px', 
+                  fontSize: '13px', 
+                  fontWeight: 700, 
                   color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)'
                 }}>
                   {isRunning ? 'FOCUSING...' : secondsLeft === totalSeconds ? 'READY' : 'PAUSED'}
@@ -540,7 +537,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 flex: '1 1 180px',
                 padding: '16px 28px',
                 borderRadius: '16px',
-                fontWeight: 800,
+                fontWeight: 700,
                 fontSize: '16px',
                 display: 'flex',
                 alignItems: 'center',
@@ -548,7 +545,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 gap: '10px',
                 minHeight: '52px',
                 background: isRunning 
-                  ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' 
+                  ? 'linear-gradient(135deg, var(--c-error) 0%, #dc2626 100%)' 
                   : 'var(--c-primary)',
                 color: 'var(--c-on-primary)',
                 border: 'none',
@@ -598,7 +595,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                   flex: '1 1 140px',
                   padding: '16px 20px',
                   borderRadius: '16px',
-                  fontWeight: 800,
+                  fontWeight: 700,
                   backgroundColor: 'var(--c-task-done-bg)',
                   color: 'var(--c-task-done-icon)',
                   border: '1px solid var(--c-task-done-border)',
@@ -623,7 +620,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
         {/* Inspirational Footer Quote */}
         <div style={{ zIndex: 2, textAlign: 'center', padding: '12px 0 0 0' }}>
-          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600, letterSpacing: '0.5px' }}>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>
             ✨ Muhasabah • Stay focused on what matters
           </p>
         </div>
@@ -754,14 +751,14 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               <button
                 onClick={() => handleAdjustMinutes(-5)}
                 className="secondary-btn"
-                style={{ padding: '8px 12px', fontSize: '12px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
+                style={{ padding: '8px 12px', fontSize: '13px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
               >
                 -5m
               </button>
               <button
                 onClick={() => handleAdjustMinutes(-1)}
                 className="secondary-btn"
-                style={{ padding: '8px 12px', fontSize: '12px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
+                style={{ padding: '8px 12px', fontSize: '13px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
               >
                 -1m
               </button>
@@ -775,14 +772,14 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               <button
                 onClick={() => handleAdjustMinutes(1)}
                 className="secondary-btn"
-                style={{ padding: '8px 12px', fontSize: '12px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
+                style={{ padding: '8px 12px', fontSize: '13px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
               >
                 +1m
               </button>
               <button
                 onClick={() => handleAdjustMinutes(5)}
                 className="secondary-btn"
-                style={{ padding: '8px 12px', fontSize: '12px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
+                style={{ padding: '8px 12px', fontSize: '13px', fontWeight: 700, borderRadius: '10px', minHeight: '36px' }}
               >
                 +5m
               </button>
@@ -824,10 +821,10 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
           {/* Time text overlay */}
           <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-            <span style={{ fontSize: 'clamp(32px, 8vw, 46px)', fontWeight: 800, fontFamily: 'monospace', letterSpacing: '-1px', color: 'var(--c-on-surface)' }}>
+            <span style={{ fontSize: 'clamp(32px, 8vw, 46px)', fontWeight: 700, fontFamily: 'monospace', color: 'var(--c-on-surface)' }}>
               {formatTime(secondsLeft)}
             </span>
-            <span style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', marginTop: '-4px' }}>
+            <span style={{ fontSize: '13px', fontWeight: 700, color: isRunning ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', marginTop: '-4px' }}>
               {isRunning ? 'FOCUSING...' : secondsLeft === totalSeconds ? 'READY' : 'PAUSED'}
             </span>
           </div>
@@ -861,19 +858,9 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             type="button"
             onClick={toggleStartPause}
             disabled={isSaving}
-            className="primary-btn"
-            style={{
+            className="primary-btn" style={{
               flex: '1 1 140px',
-              padding: '14px 20px',
-              borderRadius: '14px',
-              fontWeight: 700,
-              fontSize: '15px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
               minHeight: '48px',
-              color: 'var(--c-on-primary)'
             }}
           >
             {isRunning ? <Pause size={18} color="var(--c-on-primary)" /> : <Play size={18} color="var(--c-on-primary)" />}

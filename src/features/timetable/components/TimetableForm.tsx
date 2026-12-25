@@ -71,7 +71,7 @@ function TimeInput({ name, label, icon, defaultValue, required = true }: {
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-      <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+      <label style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '6px' }}>
         {icon} {label}
       </label>
       <input
@@ -98,7 +98,7 @@ function TextAreaInput({ name, label, icon, defaultValue, placeholder }: {
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-      <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+      <label style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '6px' }}>
         {icon} {label}
       </label>
       <textarea
@@ -310,7 +310,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
         </div>
         <div>
           <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: 'var(--c-on-surface)' }}>{title}</h3>
-          <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-on-surface-variant)' }}>{subtitle}</p>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>{subtitle}</p>
         </div>
       </div>
       {rightElement}
@@ -347,7 +347,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
 
           {/* Calculation Method Dropdown */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', width: '100%', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px' }}>
-            <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <label style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Clock size={13} /> Calculation Method (For timing accuracy)
             </label>
             <select
@@ -382,7 +382,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
                 <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
                   Isha End Time (Islamic Midnight): <span style={{ color: '#ec4899' }}>{ishaEndDisplay}</span>
                 </span>
-                <p style={{ margin: '2px 0 0 0', fontSize: '11px', color: 'var(--c-on-surface-variant)' }}>
+                <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>
                   Calculated as exact midpoint between Sunset ({prayerTimes?.Sunset || prayerTimes?.Maghrib}) and Fajr ({prayerTimes?.Fajr}).
                 </p>
               </div>
@@ -407,7 +407,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
             { key: 'officeReturn',     label: 'Return from Office',   val: initialData.officeReturn,     icon: <Home size={15} color="#0ea5e9" /> },
             { key: 'asrTiming',        label: 'Asr Prayer Timing',    val: initialData.asrTiming === 1 ? 'Later Asr' : 'Earlier Asr', icon: <Sun size={15} color="#f97316" />, rawVal: initialData.asrTiming ?? 0 },
             { key: 'gymPreference',    label: 'Gym Preference',       val: getGymLabel(selectedGym),     icon: <Dumbbell size={15} color="#e11d48" />, rawVal: selectedGym },
-            { key: 'sleepTime',        label: 'Sleep Time',           val: initialData.sleepTime,        icon: <Moon size={15} color="#10b981" /> }
+            { key: 'sleepTime',        label: 'Sleep Time',           val: initialData.sleepTime,        icon: <Moon size={15} color="var(--c-primary)" /> }
           ].map((item, idx) => (
             <div
               key={idx}
@@ -423,21 +423,11 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
                 gap: '12px',
                 padding: '12px 16px',
                 borderRadius: '12px',
-                border: '1.5px solid var(--c-outline-variant)',
+                border: '1px solid var(--c-outline-variant)',
                 backgroundColor: 'var(--c-surface-container-low)',
                 position: 'relative',
                 cursor: 'pointer',
                 transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'var(--c-primary)';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 6px 16px color-mix(in srgb, var(--c-primary) 8%, transparent)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-                e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.boxShadow = 'none';
               }}
               title={`Edit ${item.label}`}
             >
@@ -445,7 +435,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
                 {item.icon}
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-                <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--c-on-surface-variant)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
                   {item.label}
                 </span>
                 <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
@@ -491,7 +481,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
           />
         </div>
         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <button type="submit" className="primary-btn" disabled={activitiesLoading} style={{ padding: '10px 24px', fontSize: '13px' }}>
+          <button type="submit" className="primary-btn" disabled={activitiesLoading}>
             {activitiesLoading ? 'Saving...' : 'Save Routine Activities'}
           </button>
         </div>
@@ -529,7 +519,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
 
             {editingTiming.key === 'asrTiming' ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-on-surface-variant)', lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', lineHeight: 1.5 }}>
                   Choose when Asr begins — earlier uses a shadow length of 1× the object, later uses 2×.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -563,12 +553,12 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
                             {opt.label}
                           </span>
                         </div>
-                        <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', paddingLeft: '26px' }}>
+                        <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', paddingLeft: '26px' }}>
                           {opt.desc}
                         </span>
                         {isSel && (
                           <div style={{ position: 'absolute', top: '12px', right: '12px', width: '16px', height: '16px', borderRadius: '50%', backgroundColor: 'var(--c-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <span style={{ color: '#fff', fontSize: '10px', fontWeight: 700 }}>✓</span>
+                            <span style={{ color: '#fff', fontSize: '13px', fontWeight: 700 }}>✓</span>
                           </div>
                         )}
                       </button>
@@ -578,7 +568,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
               </div>
             ) : editingTiming.key === 'gymPreference' ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <p style={{ margin: 0, fontSize: '12px', color: 'var(--c-on-surface-variant)', lineHeight: 1.5 }}>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', lineHeight: 1.5 }}>
                   Choose one time slot for your gym session.
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '280px', overflowY: 'auto', paddingRight: '4px' }}>
@@ -609,17 +599,17 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
                             {opt.label}
                           </span>
                           {opt.badge && (
-                            <span style={{ fontSize: '10px', fontWeight: 700, color: '#fff', backgroundColor: opt.badge === 'Morning' ? '#f59e0b' : '#3b82f6', padding: '2px 8px', borderRadius: '10px', marginLeft: 'auto', marginRight: isSel ? '16px' : '0' }}>
+                            <span style={{ fontSize: '13px', fontWeight: 700, color: '#fff', backgroundColor: opt.badge === 'Morning' ? '#f59e0b' : '#3b82f6', padding: '2px 8px', borderRadius: '10px', marginLeft: 'auto', marginRight: isSel ? '16px' : '0' }}>
                               {opt.badge}
                             </span>
                           )}
                         </div>
-                        <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', paddingLeft: '26px' }}>
+                        <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', paddingLeft: '26px' }}>
                           {opt.desc}
                         </span>
                         {isSel && (
                           <div style={{ position: 'absolute', top: '12px', right: '12px', width: '16px', height: '16px', borderRadius: '50%', backgroundColor: 'var(--c-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                            <span style={{ color: '#fff', fontSize: '10px', fontWeight: 700 }}>✓</span>
+                            <span style={{ color: '#fff', fontSize: '13px', fontWeight: 700 }}>✓</span>
                           </div>
                         )}
                       </button>
@@ -646,9 +636,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
               </button>
               <button
                 type="submit"
-                className="primary-btn"
-                disabled={timingsLoading}
-                style={{ padding: '10px 24px', borderRadius: '8px' }}
+                className="primary-btn" disabled={timingsLoading}
               >
                 {timingsLoading ? 'Saving…' : 'Save'}
               </button>

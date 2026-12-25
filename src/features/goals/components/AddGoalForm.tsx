@@ -19,8 +19,7 @@ export function AddGoalForm({ activeCategory }: { activeCategory: GoalCategory |
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="primary-btn" 
-        style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '8px', marginBottom: '24px' }}
+        className="primary-btn" style={{ marginBottom: '24px' }}
       >
         <Plus size={20} /> Create New Goal
       </button>
@@ -117,7 +116,7 @@ export function AddGoalForm({ activeCategory }: { activeCategory: GoalCategory |
                 >
                   Cancel
                 </button>
-                <button type="submit" className="primary-btn" style={{ padding: '10px 24px', borderRadius: '8px' }}>
+                <button type="submit" className="primary-btn">
                   Save Goal
                 </button>
               </div>

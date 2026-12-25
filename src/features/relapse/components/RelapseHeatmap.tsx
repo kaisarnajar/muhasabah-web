@@ -55,7 +55,7 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
         </div>
         
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>Year:</span>
+          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>Year:</span>
           <select
             value={selectedYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
@@ -79,7 +79,7 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
                 style={{ 
                   position: 'absolute', 
                   left: `${leftPos}px`, 
-                  fontSize: '10px', 
+                  fontSize: '13px', 
                   fontWeight: 700, 
                   color: 'var(--c-on-surface-variant)', 
                   opacity: 0.8 
@@ -92,7 +92,7 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
         </div>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', minWidth: `${32 + grid.length * 13}px` }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '9px', fontWeight: 700, color: 'var(--c-on-surface-variant)', width: '24px', textAlign: 'right', paddingRight: '4px', paddingTop: '1px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', width: '24px', textAlign: 'right', paddingRight: '4px', paddingTop: '1px' }}>
             <span style={{ height: '10px', lineHeight: '10px' }}>Sun</span>
             <span style={{ height: '10px', lineHeight: '10px', visibility: 'hidden' }}>Mon</span>
             <span style={{ height: '10px', lineHeight: '10px' }}>Tue</span>
@@ -126,7 +126,7 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
                   let bgColor = 'var(--c-surface-container-high)';
                   if (count === 1) bgColor = '#fecaca';
                   else if (count === 2) bgColor = '#f87171';
-                  else if (count === 3) bgColor = '#ef4444';
+                  else if (count === 3) bgColor = 'var(--c-error)';
                   else if (count >= 4) bgColor = '#991b1b';
                   
                   return (
@@ -153,12 +153,6 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
                         backgroundColor: bgColor,
                         cursor: 'pointer',
                         transition: 'transform 0.1s ease',
-                      }}
-                      onMouseOver={(e) => {
-                        e.currentTarget.style.transform = 'scale(1.2)';
-                      }}
-                      onMouseOut={(e) => {
-                        e.currentTarget.style.transform = 'scale(1)';
                       }}
                     />
                   );
@@ -191,10 +185,10 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
             }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
                 {hoveredDay.date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: hoveredDay.count > 0 ? '#dc3545' : 'var(--c-primary)' }}>
+              <span style={{ fontSize: '13px', fontWeight: 700, color: hoveredDay.count > 0 ? 'var(--c-error)' : 'var(--c-primary)' }}>
                 {hoveredDay.count} {hoveredDay.count === 1 ? 'relapse' : 'relapses'}
               </span>
             </div>
@@ -205,7 +199,7 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
                   const timeStr = new Date(log.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                   return (
                     <div key={log.id} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                      <span style={{ fontSize: '9px', fontWeight: 800, color: '#dc3545', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-error)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Clock size={10} /> {timeStr}
                       </span>
                       {log.notes && (
@@ -222,12 +216,12 @@ export default function RelapseHeatmap({ initialLogs }: { initialLogs: RelapseLo
         )}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '6px', marginTop: '12px', fontSize: '11px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '6px', marginTop: '12px', fontSize: '13px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
         <span>Less</span>
         <div style={{ width: '10px', height: '10px', borderRadius: '2px', backgroundColor: 'var(--c-surface-container-high)' }} title="0 relapses" />
         <div style={{ width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#fecaca' }} title="1 relapse" />
         <div style={{ width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#f87171' }} title="2 relapses" />
-        <div style={{ width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#ef4444' }} title="3 relapses" />
+        <div style={{ width: '10px', height: '10px', borderRadius: '2px', backgroundColor: 'var(--c-error)' }} title="3 relapses" />
         <div style={{ width: '10px', height: '10px', borderRadius: '2px', backgroundColor: '#991b1b' }} title="4+ relapses" />
         <span>More</span>
       </div>

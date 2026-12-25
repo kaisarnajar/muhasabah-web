@@ -21,7 +21,7 @@ export default function StreakAndActionBlock({ initialLogs, onOpenAddModal }: St
           </span>
           <div>
             <span className="text-label-sm text-on-surface-variant">CURRENT RECOVERY STREAK</span>
-            <h2 className="text-headline-lg" style={{ margin: 0, fontWeight: 800, color: 'var(--c-primary)' }}>
+            <h2 className="text-headline-lg" style={{ margin: 0, fontWeight: 700, color: 'var(--c-primary)' }}>
               {streakInfo.days} {streakInfo.days === 1 ? 'Day' : 'Days'}
             </h2>
           </div>
@@ -38,7 +38,7 @@ export default function StreakAndActionBlock({ initialLogs, onOpenAddModal }: St
           <h4 className="text-title-md" style={{ margin: '0 0 4px 0', fontWeight: 700 }}>Stay Mindful</h4>
           <p className="text-label-md text-on-surface-variant" style={{ margin: 0 }}>Every minute is a victory. Log immediately to maintain accountability.</p>
         </div>
-        <button onClick={onOpenAddModal} className="primary-btn" style={{ padding: '10px 24px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <button onClick={onOpenAddModal} className="primary-btn">
           <Plus size={18} /> Log Occurrence
         </button>
       </div>

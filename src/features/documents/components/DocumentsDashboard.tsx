@@ -11,6 +11,7 @@ import DocumentFormModal from './DocumentFormModal';
 import DocumentViewerModal from './DocumentViewerModal';
 import DocumentCard from './DocumentCard';
 import FolderCard from '@/components/ui/FolderCard';
+import Pager from '@/components/ui/Pager';
 
 interface Props {
   initialDocuments: Document[];
@@ -125,13 +126,11 @@ export default function DocumentsDashboard({ initialDocuments, initialFolders }:
         </div>
         <div style={{ display: 'flex', gap: '10px' }}>
           {activeFolderId === null && (
-            <button onClick={openAddFolder} className="primary-btn"
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', borderRadius: '10px', fontWeight: 700, backgroundColor: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', boxShadow: 'none', border: '1px solid var(--c-outline-variant)' }}>
+            <button onClick={openAddFolder} className="secondary-btn">
               <FolderPlus size={17} /> New Folder
             </button>
           )}
-          <button onClick={openAddModal} className="primary-btn"
-            style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', borderRadius: '10px', fontWeight: 700 }}>
+          <button onClick={openAddModal} className="primary-btn">
             <Plus size={18} /> Add Document
           </button>
         </div>
@@ -169,7 +168,7 @@ export default function DocumentsDashboard({ initialDocuments, initialFolders }:
 
       {/* ── Unfiled label (root only when there are folders) ── */}
       {activeFolderId === null && initialFolders.length > 0 && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 700 }}>
           <FolderOpen size={16} />
           <span>Unfiled Documents ({unfiledCount})</span>
         </div>
@@ -195,19 +194,7 @@ export default function DocumentsDashboard({ initialDocuments, initialFolders }:
       </div>
 
       {/* ── Pagination ── */}
-      {totalPages > 1 && (
-        <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
-          <button disabled={activePage <= 1} onClick={() => setCurrentPage(activePage - 1)} className="primary-btn"
-            style={{ padding: '8px 16px', backgroundColor: activePage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage <= 1 ? 0.5 : 1, cursor: activePage <= 1 ? 'not-allowed' : 'pointer', boxShadow: 'none' }}>
-            Previous
-          </button>
-          <span className="text-body-md text-on-surface-variant" style={{ fontWeight: 600 }}>Page {activePage} of {totalPages}</span>
-          <button disabled={activePage >= totalPages} onClick={() => setCurrentPage(activePage + 1)} className="primary-btn"
-            style={{ padding: '8px 16px', backgroundColor: activePage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)', color: activePage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)', opacity: activePage >= totalPages ? 0.5 : 1, cursor: activePage >= totalPages ? 'not-allowed' : 'pointer', boxShadow: 'none' }}>
-            Next
-          </button>
-        </div>
-      )}
+      <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
       {/* ── Modals ── */}
       <FolderModal
