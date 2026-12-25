@@ -32,7 +32,7 @@ export default function Register() {
         <Link href="/login" className="primary-btn">Sign in</Link>
       ) : (
         <>
-          <form className="form" onSubmit={handleSubmit}>
+          <form className="form" method="post" onSubmit={handleSubmit}>
             <label className="field">
               Name
               <input name="name" className="search-input" autoComplete="name" required autoFocus />

@@ -31,7 +31,7 @@ export default function Login() {
 
   return (
     <AuthScreen title="Muhasabah" note="Take account of your day.">
-      <form className="form" onSubmit={handleSubmit}>
+      <form className="form" method="post" onSubmit={handleSubmit}>
         <label className="field">
           Email
           <input type="email" name="email" className="search-input" autoComplete="username" required autoFocus />
