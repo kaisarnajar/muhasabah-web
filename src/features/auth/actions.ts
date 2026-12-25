@@ -5,6 +5,7 @@ import { hashPassword, createSession, destroySession, getSession } from '@/lib/a
 import { redirect } from 'next/navigation';
 import { isEmailAuthorized } from './authorization';
 import { checkLogin, getGlobalPassword } from './credentials';
+import { saveProfile } from './profile';
 
 export async function register(formData: FormData) {
   const name = formData.get('name') as string;
@@ -94,20 +95,10 @@ export async function updateProfile(formData: FormData) {
     return { error: 'Name and email are required.' };
   }
 
-  if (email !== user.email) {
-    const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
-      return { error: 'Email address is already in use.' };
-    }
+  const updatedUser = await saveProfile(user, name, email);
+  if (!updatedUser) {
+    return { error: 'Email address is already in use.' };
   }
-
-  const updatedUser = await prisma.user.update({
-    where: { id: user.id },
-    data: {
-      name: name.trim(),
-      email: email.trim(),
-    }
-  });
 
   await createSession({
     userId: updatedUser.id,
