@@ -27,7 +27,6 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
   // Past day entry states
   const [isAddingPastDay, setIsAddingPastDay] = useState(false);
   const [pastDayDate, setPastDayDate] = useState<string>('');
-  const [isEditingNew, setIsEditingNew] = useState(false);
   const [editData, setEditData] = useState<Awaited<ReturnType<typeof getSpiritualTodayData>> | null>(null);
   const [isLoadingNew, setIsLoadingNew] = useState(false);
 
@@ -35,9 +34,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
     if (!pastDayDate) return;
     setIsLoadingNew(true);
     try {
-      const data = await getSpiritualTodayData(pastDayDate);
-      setEditData(data);
-      setIsEditingNew(true);
+      setEditData(await getSpiritualTodayData(pastDayDate));
     } catch (err) {
       console.error(err);
     } finally {
@@ -164,16 +161,10 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
       {filteredHistory.length === 0 && <p className="empty">No days saved for this time.</p>}
       <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
-      <IbadahDetailModal
-        selectedRecord={selectedRecord}
-        onClose={() => setSelectedHistoryIndex(null)}
-      />
-
-      {isEditingNew && editData && (
+      {selectedRecord && <IbadahDetailModal record={selectedRecord} onClose={() => setSelectedHistoryIndex(null)} />}
+      {editData && (
         <TodayTrackerModal
-          isOpen={true}
           onClose={() => {
-            setIsEditingNew(false);
             setIsAddingPastDay(false);
             setPastDayDate('');
             setEditData(null);

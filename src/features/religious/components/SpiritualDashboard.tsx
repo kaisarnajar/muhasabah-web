@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { CheckCircle2, Circle } from 'lucide-react';
 import PeriodPicker, { PERIODS } from '@/components/ui/PeriodPicker';
 import type { PrayerTimings } from '@/features/timetable/slots';
@@ -38,12 +38,9 @@ export default function SpiritualDashboard({
   timings,
   startCheckIn,
 }: SpiritualDashboardProps) {
-  // Modal states
   const [isTrackerOpen, setIsTrackerOpen] = useState(startCheckIn);
   const [isManageModalOpen, setIsManageModalOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  // Statistics Filter States
   const [statsFilter, setStatsFilter] = useState<Period>('month');
   const [statsCustomStart, setStatsCustomStart] = useState<string>('');
   const [statsCustomEnd, setStatsCustomEnd] = useState<string>('');
@@ -51,11 +48,6 @@ export default function SpiritualDashboard({
 
   const completedCount = initialTodayData.habits.filter(h => !OPTIONAL_HABIT_NAMES.has(h.name) && h.isCompleted).length;
   const totalCount = initialTodayData.habits.filter(h => !OPTIONAL_HABIT_NAMES.has(h.name)).length;
-
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   const range = getPeriodRange(statsFilter, statsCustomStart, statsCustomEnd);
   const days = daysInRange(initialHistory, initialTodayData, dateStr, range);
@@ -122,39 +114,24 @@ export default function SpiritualDashboard({
           title="Good deeds"
           entries={goodDeeds}
           emptyText="None written down for this time."
-          onClick={() => setActiveStatsDetail({ type: 'deeds', title: 'Good Deeds Log' })}
+          onClick={() => setActiveStatsDetail({ type: 'deeds', title: 'Good deeds' })}
         />
         <InsightCard
           title="Shortcomings"
           entries={shortcomings}
           emptyText="None written down for this time."
-          onClick={() => setActiveStatsDetail({ type: 'shortcomings', title: 'Recent Shortcomings' })}
+          onClick={() => setActiveStatsDetail({ type: 'shortcomings', title: 'Shortcomings' })}
         />
       </div>
 
       <IbadahRegister initialHistory={initialHistory} />
 
-      {/* TODAY'S TRACKER MODAL */}
-      <TodayTrackerModal
-        isOpen={isTrackerOpen}
-        onClose={() => setIsTrackerOpen(false)}
-        dateStr={dateStr}
-        initialTodayData={initialTodayData}
-      />
-
-      {/* MANAGE HABITS MODAL */}
-      <ManageHabitsModal
-        isOpen={isManageModalOpen}
-        onClose={() => setIsManageModalOpen(false)}
-        allHabits={allHabits}
-      />
-
-      {activeStatsDetail && mounted && (
-        <StatsDetailsModal
-          activeStatsDetail={activeStatsDetail}
-          onClose={() => setActiveStatsDetail(null)}
-          days={days}
-        />
+      {isTrackerOpen && (
+        <TodayTrackerModal onClose={() => setIsTrackerOpen(false)} dateStr={dateStr} initialTodayData={initialTodayData} />
+      )}
+      {isManageModalOpen && <ManageHabitsModal onClose={() => setIsManageModalOpen(false)} allHabits={allHabits} />}
+      {activeStatsDetail && (
+        <StatsDetailsModal activeStatsDetail={activeStatsDetail} onClose={() => setActiveStatsDetail(null)} days={days} />
       )}
     </div>
   );

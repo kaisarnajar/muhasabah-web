@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useOptimistic, useState, useTransition } from 'react';
+import { arch, LATTICE, WINDOW_HEIGHT, WINDOW_WIDTH } from '@/components/ui/arch';
 import { setPrayerStatus } from '@/features/religious/actions';
 import { PRAYERS, type PrayerStatus } from '@/features/religious/windows';
 import type { PrayerTimings } from '@/features/timetable/slots';
@@ -16,20 +17,9 @@ export const SKIES: Record<string, { sky: [string, string]; ground: string }> = 
   Isha: { sky: ['#0f1638', '#3b3f7d'], ground: '#0a0f28' },
 };
 
-const W = 100;
-const H = 276;
-
-/** A pointed arch, as in the windows of a mosque. */
-const arch = (x: number, y: number, w: number, h: number) =>
-  `M${x} ${y + h}V${y + w * 0.62}C${x} ${y + w * 0.3} ${x + w * 0.3} ${y + w * 0.18} ${x + w / 2} ${y}` +
-  `C${x + w * 0.7} ${y + w * 0.18} ${x + w} ${y + w * 0.3} ${x + w} ${y + w * 0.62}V${y + h}Z`;
-
+const W = WINDOW_WIDTH;
+const H = WINDOW_HEIGHT;
 const OPENING = arch(8, 12, W - 16, H - 12);
-
-const LATTICE = Array.from({ length: 26 }, (_, i) => {
-  const x = (i - 13) * 14;
-  return `M${x} 0l${H * 0.6} ${H}M${W - x} 0l${-H * 0.6} ${H}`;
-}).join('');
 
 function InTheSky({ prayer }: { prayer: string }) {
   switch (prayer) {

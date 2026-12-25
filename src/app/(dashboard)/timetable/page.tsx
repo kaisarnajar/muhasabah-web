@@ -1,46 +1,39 @@
-import { getAuthenticatedUser } from '@/features/auth/actions';
-import TimetableForm from "@/features/timetable/components/TimetableForm";
-import TimetableDashboardCard from '@/components/dashboard/TimetableDashboardCard';
-import HijriDateDisplay from '@/components/ui/HijriDateDisplay';
 import { redirect } from 'next/navigation';
+import { getAuthenticatedUser } from '@/features/auth/actions';
+import { minutesNow } from '@/features/religious/windows';
 import { getPrayerTimesAndMaghribStatus } from '@/features/timetable/actions';
+import DayTimeline from '@/features/timetable/components/DayTimeline';
+import HijriDate from '@/features/timetable/components/HijriDate';
+import TimetableForm from '@/features/timetable/components/TimetableForm';
 import { getOrCreateTimeTable } from '@/features/timetable/queries';
+import { buildDaySlots } from '@/features/timetable/slots';
 
 export default async function TimetablePage() {
-  const sessionUser = await getAuthenticatedUser();
-  if (!sessionUser) {
-    redirect('/login');
-  }
+  const user = await getAuthenticatedUser();
+  if (!user) redirect('/login');
 
-  const user = sessionUser;
-  const [timetable, prayerTimesData] = await Promise.all([
+  const [timetable, { prayerTimes }] = await Promise.all([
     getOrCreateTimeTable(user.id),
-    getPrayerTimesAndMaghribStatus()
+    getPrayerTimesAndMaghribStatus(),
   ]);
 
-  const { prayerTimes } = prayerTimesData;
-  const baseOffset = user.hijriOffset ?? 0;
-
-  const initialData = {
-    ...timetable,
-    latitude: user.latitude || null,
-    longitude: user.longitude || null,
-    locationName: user.locationName || null,
-    calculationMethod: user.calculationMethod ?? 1,
-    asrTiming: user.asrTiming ?? 0,
-  };
-
   return (
-    <div className="container-max" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      <HijriDateDisplay baseOffset={baseOffset} showControls={true} />
-
-      <div className="w-full" style={{ marginBottom: '12px' }}>
-        <TimetableDashboardCard timetable={initialData} prayerTimes={prayerTimes} />
-      </div>
-
-      <div className="w-full">
-        <TimetableForm initialData={initialData} prayerTimes={prayerTimes} />
-      </div>
+    <div className="container-max with-side">
+      <section>
+        <div className="toolbar">
+          <TimetableForm
+            timetable={timetable}
+            prayerSettings={{
+              locationName: user.locationName,
+              hasLocation: user.latitude !== null,
+              calculationMethod: user.calculationMethod ?? 1,
+              asrTiming: user.asrTiming ?? 0,
+            }}
+          />
+        </div>
+        <DayTimeline slots={buildDaySlots(timetable, prayerTimes)} initialMinutes={minutesNow()} />
+      </section>
+      <HijriDate offset={user.hijriOffset ?? 0} />
     </div>
   );
 }

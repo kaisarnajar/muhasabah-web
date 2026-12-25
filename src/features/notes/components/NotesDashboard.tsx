@@ -319,7 +319,6 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
                         action={async () => {
                           await deleteNote(note.id);
                         }}
-                        iconSize={16}
                         title="Delete Note"
                         message="Are you sure you want to permanently delete this note?"
                       />

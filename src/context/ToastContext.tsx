@@ -40,7 +40,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         <div 
           style={{ 
             position: 'fixed', 
-            bottom: '40px', 
+            bottom: 'var(--toast-bottom)', 
             left: '50%', 
             transform: 'translateX(-50%)', 
             zIndex: 99999, 
@@ -58,9 +58,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               style={{ 
                 padding: '12px 24px', 
                 borderRadius: '50px', 
-                backgroundColor: 'var(--c-surface-container-high)', 
-                border: '1px solid var(--c-outline-variant)',
-                color: toast.type === 'error' ? 'var(--c-error)' : 'var(--c-primary)', 
+                backgroundColor: toast.type === 'error' ? 'var(--c-error)' : 'var(--c-ink)', 
+                border: 0,
+                color: toast.type === 'error' ? 'var(--c-on-error)' : 'var(--c-background)', 
                 boxShadow: 'var(--shadow-lg)',
                 fontSize: '14px',
                 fontWeight: 600,

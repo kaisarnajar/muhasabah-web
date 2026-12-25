@@ -51,7 +51,6 @@ export default async function PersonDebtPage(props: {
         <h2 style={{ fontSize: '32px' }}>{person.name}</h2>
         <DeleteConfirmButton
           action={deletePersonAction}
-          iconSize={20}
           title="Delete Person"
           message={`Are you sure you want to delete ${person.name}? This will permanently delete all associated credit and debit records.`}
         />

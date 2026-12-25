@@ -21,7 +21,7 @@ export default function PrayerStats({ stats, onOpen }: PrayerStatsProps) {
         key={prayer}
         type="button"
         className="prayer-rate"
-        onClick={() => onOpen({ type: 'prayer', title: `${prayer} Completion Details`, prayerName: prayer })}
+        onClick={() => onOpen({ type: 'prayer', title: prayer, prayerName: prayer })}
       >
         <span className="display">{prayer}</span>
         <span className="meter"><i style={{ width: `${rate}%`, background: `linear-gradient(90deg, ${from}, ${to})` }} /></span>

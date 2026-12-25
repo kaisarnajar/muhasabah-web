@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+import { useState } from 'react';
+import Dialog from './Dialog';
 
 interface CustomDateRangeDialogProps {
   initialStartDate: string;
@@ -11,131 +10,25 @@ interface CustomDateRangeDialogProps {
   onClose: () => void;
 }
 
-export default function CustomDateRangeDialog({
-  initialStartDate,
-  initialEndDate,
-  onApply,
-  onClose,
-}: CustomDateRangeDialogProps) {
+export default function CustomDateRangeDialog({ initialStartDate, initialEndDate, onApply, onClose }: CustomDateRangeDialogProps) {
   const [startDate, setStartDate] = useState(initialStartDate);
   const [endDate, setEndDate] = useState(initialEndDate);
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
-
-  const isRangeValid = Boolean(startDate && endDate && startDate <= endDate);
-
-  if (!mounted) return null;
-
-  return createPortal(
-    <div
-      role="presentation"
-      onClick={onClose}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 9999,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '20px',
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
-        backdropFilter: 'blur(4px)',
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="custom-date-range-title"
-        onClick={(event) => event.stopPropagation()}
-        className="card"
-        style={{ 
-          width: '100%', 
-          maxWidth: '440px', 
-          padding: '28px', 
-          borderRadius: '16px',
-          backgroundColor: 'var(--c-surface)',
-          boxShadow: 'var(--shadow-lg)',
-          border: '1px solid var(--c-outline-variant)'
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '20px' }}>
-          <div>
-            <h2 id="custom-date-range-title" className="text-title-lg" style={{ margin: 0, fontWeight: 700, color: 'var(--c-on-surface)' }}>
-              Custom date range
-            </h2>
-            <p className="text-body-sm text-on-surface-variant" style={{ margin: '4px 0 0' }}>
-              Choose the start and end dates to filter by.
-            </p>
-          </div>
-          <button 
-            type="button" 
-            onClick={onClose} 
-            aria-label="Close custom date range" 
-            style={{ 
-              border: 'none', 
-              background: 'transparent', 
-              color: 'var(--c-on-surface-variant)', 
-              cursor: 'pointer', 
-              display: 'flex', 
-              padding: '4px',
-              borderRadius: '50%'
-            }}
-          >
-            <X size={20} />
-          </button>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px' }}>
-          <label className="text-label-md" style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontWeight: 600, color: 'var(--c-on-surface)' }}>
+  return (
+    <Dialog title="Choose dates" onClose={onClose}>
+      <form className="form" onSubmit={e => { e.preventDefault(); onApply(startDate, endDate); }}>
+        <div className="pair">
+          <label className="field">
             From
-            <input 
-              type="date" 
-              value={startDate} 
-              onChange={(event) => setStartDate(event.target.value)} 
-              className="search-input" 
-              style={{ borderRadius: '8px' }} 
-            />
+            <input type="date" className="search-input" value={startDate} max={endDate || undefined} onChange={e => setStartDate(e.target.value)} required />
           </label>
-          <label className="text-label-md" style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontWeight: 600, color: 'var(--c-on-surface)' }}>
+          <label className="field">
             To
-            <input 
-              type="date" 
-              value={endDate} 
-              min={startDate || undefined} 
-              onChange={(event) => setEndDate(event.target.value)} 
-              className="search-input" 
-              style={{ borderRadius: '8px' }} 
-            />
+            <input type="date" className="search-input" value={endDate} min={startDate || undefined} onChange={e => setEndDate(e.target.value)} required />
           </label>
         </div>
-
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '24px' }}>
-          <button 
-            type="button" 
-            onClick={onClose} 
-            className="secondary-btn" 
-            style={{ padding: '9px 16px', borderRadius: '8px' }}
-          >
-            Cancel
-          </button>
-          <button 
-            type="button" 
-            onClick={() => onApply(startDate, endDate)} 
-            disabled={!isRangeValid} 
-            className="primary-btn" style={{ opacity: isRangeValid ? 1 : 0.5, }}
-          >
-            Apply range
-          </button>
-        </div>
-      </div>
-    </div>,
-    document.body
+        <div className="dialog-actions" style={{ marginTop: 0 }}><button type="submit" className="primary-btn">Show</button></div>
+      </form>
+    </Dialog>
   );
 }

@@ -1,340 +1,118 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import { Moon, Plus, X, Users, User, CheckCircle2 } from 'lucide-react';
-import { saveSpiritualDayData } from '@/features/religious/actions';
+import { useState } from 'react';
+import { Check } from 'lucide-react';
+import Dialog from '@/components/ui/Dialog';
 import { useToast } from '@/context/ToastContext';
-import { PRAYER_HABIT_NAMES } from '@/lib/spiritualHabits';
-import { getTodayDateString, formatDateForDisplay } from '@/lib/dateUtils';
+import { saveSpiritualDayData } from '@/features/religious/actions';
 import type { DayData, HabitStatus } from '@/features/religious/stats';
+import { formatDateForDisplay, getTodayDateString } from '@/lib/dateUtils';
+import { PRAYER_HABIT_NAMES } from '@/lib/spiritualHabits';
 
 interface TodayTrackerModalProps {
-  isOpen: boolean;
   onClose: () => void;
   dateStr: string;
   initialTodayData: DayData;
 }
 
-export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTodayData }: TodayTrackerModalProps) {
+const CHOICES = [
+  { label: 'Not yet', isCompleted: false, prayedWithJamaat: false },
+  { label: 'Alone', isCompleted: true, prayedWithJamaat: false },
+  { label: "Jama'at", isCompleted: true, prayedWithJamaat: true },
+];
+
+/** The check-in: everything about one day in a single form. */
+export default function TodayTrackerModal({ onClose, dateStr, initialTodayData }: TodayTrackerModalProps) {
   const { showToast } = useToast();
-  
-  const isToday = getTodayDateString() === dateStr;
-  const formattedDisplayDate = formatDateForDisplay(dateStr);
-
   const [habits, setHabits] = useState<HabitStatus[]>(initialTodayData.habits);
-  const [otherActivities, setOtherActivities] = useState<string>(initialTodayData.otherActivities || '');
-  const [shortcomings, setShortcomings] = useState<string>(initialTodayData.shortcomings || '');
-  const [savingAll, setSavingAll] = useState(false);
+  const [otherActivities, setOtherActivities] = useState(initialTodayData.otherActivities || '');
+  const [shortcomings, setShortcomings] = useState(initialTodayData.shortcomings || '');
+  const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    setHabits(initialTodayData.habits);
-    setOtherActivities(initialTodayData.otherActivities || '');
-    setShortcomings(initialTodayData.shortcomings || '');
-  }, [initialTodayData, isOpen]);
+  const update = (id: number, change: Partial<HabitStatus>) =>
+    setHabits(current => current.map(habit => (habit.id === id ? { ...habit, ...change } : habit)));
 
-  if (!isOpen) return null;
-
-  const handleToggle = (habitId: number, currentCompleted: boolean) => {
-    const nextCompleted = !currentCompleted;
-    setHabits(prev => prev.map(h => h.id === habitId ? { ...h, isCompleted: nextCompleted } : h));
-  };
-
-  const handleStatusChange = (habitId: number, status: 'NONE' | 'INDIVIDUAL' | 'JAMAAT') => {
-    const nextCompleted = status !== 'NONE';
-    const nextJamaat = status === 'JAMAAT';
-    setHabits(prev => prev.map(h => h.id === habitId ? { ...h, isCompleted: nextCompleted, prayedWithJamaat: nextJamaat } : h));
-  };
-
-  const handleSaveAll = async () => {
-    setSavingAll(true);
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSaving(true);
     try {
       await saveSpiritualDayData(dateStr, habits, otherActivities, shortcomings);
-
-      showToast('Spiritual tracker progress saved!', 'success');
+      showToast('Saved', 'success');
       onClose();
-    } catch (error) {
-      console.error(error);
-      showToast('Failed to save spiritual tracker details.', 'error');
+    } catch {
+      showToast('The day was not saved. Try again.', 'error');
     } finally {
-      setSavingAll(false);
+      setIsSaving(false);
     }
   };
 
-  return createPortal(
-    <div
-      style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '16px', backdropFilter: 'blur(4px)' }}
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+  return (
+    <Dialog
+      title={dateStr === getTodayDateString() ? 'How was today?' : 'How was that day?'}
+      note={formatDateForDisplay(dateStr)}
+      onClose={onClose}
+      width={560}
     >
-      <div className="card" style={{ width: '100%', maxWidth: '600px', maxHeight: '90vh', overflowY: 'auto', padding: '28px', position: 'relative', boxShadow: 'var(--shadow-lg)' }}>
-        <button
-          onClick={onClose}
-          style={{ position: 'absolute', top: '16px', right: '16px', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--c-on-surface-variant)' }}
-        >
-          <X size={20} />
-        </button>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-          <Moon color="var(--c-primary)" size={24} />
-          <h2 className="text-headline-md" style={{ margin: 0, fontWeight: 700 }}>{isToday ? "Today's Spiritual Tracker" : "Spiritual Tracker"}</h2>
-        </div>
-
-        <p className="text-body-md text-on-surface-variant mb-24" style={{ fontWeight: 500 }}>
-          {formattedDisplayDate}
-        </p>
-
-        {habits.length === 0 ? (
-          <div style={{ padding: '32px', textAlign: 'center', backgroundColor: 'var(--c-surface-container-low)', border: '1px dashed var(--c-outline)', borderRadius: '12px' }}>
-            <p className="text-on-surface-variant" style={{ margin: 0 }}>No habits added yet. Click &quot;Manage Habits&quot; to create tracking tasks!</p>
+      <form onSubmit={handleSave}>
+        {habits.map(habit => (PRAYER_HABIT_NAMES.has(habit.name) ? (
+          <div key={habit.id} className="entry" style={{ flexWrap: 'wrap', gap: '6px 14px' }}>
+            <span className="entry-main display" style={{ fontSize: '21px' }}>{habit.name}</span>
+            <span className="segments" role="group" aria-label={habit.name}>
+              {CHOICES.map(({ label, ...choice }) => {
+                const isChosen = habit.isCompleted === choice.isCompleted
+                  && (!choice.isCompleted || habit.prayedWithJamaat === choice.prayedWithJamaat);
+                return (
+                  <button
+                    key={label}
+                    type="button"
+                    className={isChosen ? 'active' : ''}
+                    style={{ padding: '0 14px' }}
+                    aria-pressed={isChosen}
+                    onClick={() => update(habit.id, choice)}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </span>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {habits.map((habit) => {
-              const isPrayer = PRAYER_HABIT_NAMES.has(habit.name);
-
-              return (
-                <div
-                  key={habit.id}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '12px',
-                    padding: '16px',
-                    borderRadius: '12px',
-                    backgroundColor: habit.isCompleted ? 'color-mix(in srgb, var(--c-primary) 6%, transparent)' : 'var(--c-surface-container-low)',
-                    border: `1px solid ${habit.isCompleted ? 'var(--c-primary)' : 'var(--c-outline-variant)'}`,
-                    opacity: savingAll ? 0.7 : 1,
-                    transition: 'all 0.18s ease',
-                  }}
-                >
-                  {isPrayer ? (
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', width: '100%', flexWrap: 'wrap' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '18px' }}>🕌</span>
-                        <p className="text-body-md" style={{ fontWeight: 700, margin: 0, color: 'var(--c-on-surface)' }}>
-                          {habit.name}
-                        </p>
-                      </div>
-
-                      {/* Separate Natural Buttons for Prayer Options */}
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        {/* Individual Option */}
-                        <button
-                          type="button"
-                          disabled={savingAll}
-                          onClick={() => {
-                            if (savingAll) return;
-                            const isCurrentlyIndividual = habit.isCompleted && !habit.prayedWithJamaat;
-                            handleStatusChange(habit.id, isCurrentlyIndividual ? 'NONE' : 'INDIVIDUAL');
-                          }}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            padding: '6px 14px',
-                            borderRadius: '20px',
-                            border: habit.isCompleted && !habit.prayedWithJamaat 
-                              ? '1px solid var(--c-primary)' 
-                              : '1px solid var(--c-outline)',
-                            backgroundColor: habit.isCompleted && !habit.prayedWithJamaat 
-                              ? 'var(--c-primary-container)' 
-                              : 'var(--c-surface)',
-                            color: habit.isCompleted && !habit.prayedWithJamaat 
-                              ? 'var(--c-on-primary-container)' 
-                              : 'var(--c-on-surface-variant)',
-                            fontSize: '13px',
-                            fontWeight: 700,
-                            cursor: savingAll ? 'not-allowed' : 'pointer',
-                            transition: 'all 0.18s ease',
-                          }}
-                        >
-                          <User size={14} />
-                          Individual
-                        </button>
-
-                        {/* With Jamaat Option */}
-                        <button
-                          type="button"
-                          disabled={savingAll}
-                          onClick={() => {
-                            if (savingAll) return;
-                            const isCurrentlyJamaat = habit.isCompleted && habit.prayedWithJamaat;
-                            handleStatusChange(habit.id, isCurrentlyJamaat ? 'NONE' : 'JAMAAT');
-                          }}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '6px',
-                            padding: '6px 14px',
-                            borderRadius: '20px',
-                            border: habit.isCompleted && habit.prayedWithJamaat 
-                              ? '1px solid var(--c-primary)' 
-                              : '1px solid var(--c-outline)',
-                            backgroundColor: habit.isCompleted && habit.prayedWithJamaat 
-                              ? 'color-mix(in srgb, var(--c-primary) 15%, transparent)' 
-                              : 'var(--c-surface)',
-                            color: habit.isCompleted && habit.prayedWithJamaat 
-                              ? 'var(--c-primary)' 
-                              : 'var(--c-on-surface-variant)',
-                            fontSize: '13px',
-                            fontWeight: 700,
-                            cursor: savingAll ? 'not-allowed' : 'pointer',
-                            transition: 'all 0.18s ease',
-                          }}
-                        >
-                          <Users size={14} />
-                          With Jama&apos;at
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px', width: '100%' }}>
-                      <span
-                        onClick={() => !savingAll && handleToggle(habit.id, habit.isCompleted)}
-                        style={{
-                          border: '2px solid var(--c-primary)',
-                          width: '24px',
-                          height: '24px',
-                          minWidth: '24px',
-                          borderRadius: '6px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          background: habit.isCompleted ? 'var(--c-primary)' : 'none',
-                          cursor: savingAll ? 'not-allowed' : 'pointer',
-                        }}
-                      >
-                        {habit.isCompleted && <span className="material-symbols-outlined" style={{ fontSize: '16px', color: 'var(--c-on-primary)', fontWeight: 'bold' }}>check</span>}
-                      </span>
-                      <p
-                        className="text-body-md"
-                        onClick={() => !savingAll && handleToggle(habit.id, habit.isCompleted)}
-                        style={{ fontWeight: 600, margin: 0, cursor: savingAll ? 'not-allowed' : 'pointer', flex: 1 }}
-                      >
-                        {habit.name}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Other Activities Textarea */}
-        <div style={{
-          marginTop: '20px',
-          padding: '16px',
-          borderRadius: '12px',
-          backgroundColor: 'var(--c-surface-container-low)',
-          border: '1px solid var(--c-outline-variant)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Plus color="var(--c-primary)" size={18} />
-            <h3 className="text-title-md" style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>Other Worship / Good Deeds</h3>
-          </div>
-          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
-            Record any other good deeds done today (e.g., Watched video lecture, read a book, gave Sadaqah, helped someone, etc.)
-          </p>
-          <textarea
-            rows={3}
-            placeholder="Describe your activities..."
-            value={otherActivities}
-            onChange={(e) => setOtherActivities(e.target.value)}
-            style={{
-              width: '100%',
-              padding: '12px',
-              borderRadius: '8px',
-              border: '1px solid var(--c-outline)',
-              backgroundColor: 'var(--c-surface)',
-              color: 'var(--c-on-surface)',
-              fontSize: '14px',
-              fontFamily: 'inherit',
-              resize: 'vertical',
-              outline: 'none',
-            }}
-          />
-        </div>
-
-        {/* Shortcomings Textarea */}
-        <div style={{
-          marginTop: '20px',
-          padding: '16px',
-          borderRadius: '12px',
-          backgroundColor: 'var(--c-surface-container-low)',
-          border: '1px solid var(--c-outline-variant)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px'
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span className="material-symbols-outlined" style={{ color: 'var(--c-error)', fontSize: '18px' }}>error</span>
-            <h3 className="text-title-md" style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>Shortcomings / Missed Worship</h3>
-          </div>
-          <p style={{ margin: 0, fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
-            Record any missed obligations or areas of improvement (e.g., &quot;Today, I missed Fajr Salah. May Allah Forgive Me&quot;, missed Azkaar, etc.)
-          </p>
-          <textarea
-            rows={3}
-            placeholder="Log any missed worships or shortcomings..."
-            value={shortcomings}
-            onChange={(e) => setShortcomings(e.target.value)}
-            style={{
-              width: '100%',
-              padding: '12px',
-              borderRadius: '8px',
-              border: '1px solid var(--c-outline)',
-              backgroundColor: 'var(--c-surface)',
-              color: 'var(--c-on-surface)',
-              fontSize: '14px',
-              fontFamily: 'inherit',
-              resize: 'vertical',
-              outline: 'none',
-            }}
-          />
-        </div>
-
-        {/* Modal Footer Actions */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          gap: '12px',
-          marginTop: '24px',
-          paddingTop: '16px',
-          borderTop: '1px solid var(--c-outline-variant)'
-        }}>
           <button
+            key={habit.id}
             type="button"
-            onClick={onClose}
-            style={{
-              padding: '10px 20px',
-              borderRadius: '8px',
-              backgroundColor: 'transparent',
-              color: 'var(--c-on-surface-variant)',
-              border: '1px solid var(--c-outline-variant)',
-              fontWeight: 600,
-              fontSize: '14px',
-              cursor: 'pointer',
-            }}
+            className="entry"
+            aria-pressed={habit.isCompleted}
+            onClick={() => update(habit.id, { isCompleted: !habit.isCompleted })}
           >
-            Cancel
+            <span className="entry-main display" style={{ fontSize: '21px' }}>{habit.name}</span>
+            <span className={`habit-checkbox ${habit.isCompleted ? 'checked' : ''}`}><Check size={18} strokeWidth={3} /></span>
           </button>
-          <button
-            type="button"
-            onClick={handleSaveAll}
-            disabled={savingAll}
-            className="primary-btn"
-          >
-            <CheckCircle2 size={16} />
-            {savingAll ? 'Saving...' : 'Save'}
-          </button>
-        </div>
+        )))}
 
-      </div>
-    </div>,
-    document.body
+        <div className="form" style={{ marginTop: '24px' }}>
+          <label className="field">
+            Good deeds
+            <textarea
+              className="search-input"
+              placeholder="A lecture, sadaqah, helping someone"
+              value={otherActivities}
+              onChange={e => setOtherActivities(e.target.value)}
+            />
+          </label>
+          <label className="field">
+            Shortcomings
+            <textarea
+              className="search-input"
+              placeholder="What you want to do better"
+              value={shortcomings}
+              onChange={e => setShortcomings(e.target.value)}
+            />
+          </label>
+        </div>
+        <div className="dialog-actions">
+          <button type="submit" className="primary-btn" disabled={isSaving}>{isSaving ? 'Saving…' : 'Save'}</button>
+        </div>
+      </form>
+    </Dialog>
   );
 }

@@ -1,6 +1,6 @@
 import { getWeekendTasks, getRecurringTrackers } from '@/features/tasks/actions';
 import WeekendTasksClient from '@/features/tasks/components/WeekendTasksClient';
-import RecurringTrackers from '@/components/dashboard/RecurringTrackers';
+import RecurringTrackers from '@/features/tasks/components/RecurringTrackers';
 import { ensureDefaultTrackers, ensureDefaultWeekendTasks } from '@/features/tasks/queries';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 
@@ -17,7 +17,7 @@ export default async function TasksPage() {
   const uniqueTasks = Array.from(new Map(tasks.map(item => [item.title, item])).values());
 
   return (
-    <div className="container-max" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+    <div className="container-max">
       <WeekendTasksClient initialTasks={uniqueTasks} />
       <RecurringTrackers initialTrackers={trackers} />
     </div>
