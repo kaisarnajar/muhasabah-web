@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Calendar, CheckCircle, Edit, Trash2 } from 'lucide-react';
+import { ChevronDown, X, Calendar, CheckCircle, Edit, Trash2 } from 'lucide-react';
 import { GoalItem } from './GoalItem';
 import { AddGoalForm } from './AddGoalForm';
 import { Goal, GoalCategory, GoalPriority } from '@prisma/client';
@@ -56,48 +56,23 @@ export function GoalsDashboard({ goals }: { goals: Goal[] }) {
 
   return (
     <div>
-      <AddGoalForm activeCategory={activeTab} />
-
-      <div style={{ marginBottom: '16px' }} />
-
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', overflowX: 'auto', paddingBottom: '8px', borderBottom: '1px solid var(--c-outline-variant)' }}>
-        {tabs.map(tab => (
-          <button 
-            key={tab.value}
-            onClick={() => handleTabChange(tab.value)}
-            style={{
-              padding: '8px 16px',
-              borderRadius: '24px',
-              fontWeight: 600,
-              backgroundColor: activeTab === tab.value ? 'var(--c-primary)' : 'transparent',
-              color: activeTab === tab.value ? 'var(--c-on-primary)' : 'var(--c-on-surface-variant)',
-              border: 'none',
-              cursor: 'pointer',
-              whiteSpace: 'nowrap'
-            }}
-          >
-            {tab.label}
-          </button>
-        ))}
+      <div className="toolbar" style={{ justifyContent: 'space-between' }}>
+        <span className="picker">
+          <select aria-label="Category" value={activeTab} onChange={e => handleTabChange(e.target.value as GoalCategory | 'ALL')}>
+            {tabs.map(tab => <option key={tab.value} value={tab.value}>{tab.label}</option>)}
+          </select>
+          <ChevronDown size={18} aria-hidden="true" />
+        </span>
+        <AddGoalForm activeCategory={activeTab} />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
+      <div className="entries two">
         {paginatedGoals.map(goal => (
-          <GoalItem 
-            key={goal.id} 
-            goal={goal} 
-            onClick={() => setSelectedGoal(goal)}
-          />
+          <GoalItem key={goal.id} goal={goal} onClick={() => setSelectedGoal(goal)} />
         ))}
-        {paginatedGoals.length === 0 && (
-          <p className="text-on-surface-variant" style={{ textAlign: 'center', padding: '40px 0', fontStyle: 'italic' }}>
-            No goals found under this category. Create one above!
-          </p>
-        )}
-
-        {/* Pagination Controls */}
-        <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
       </div>
+      {paginatedGoals.length === 0 && <p className="empty">No goals here yet.</p>}
+      <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
       {/* GOAL DETAILS MODAL */}
       {selectedGoal && mounted && createPortal(

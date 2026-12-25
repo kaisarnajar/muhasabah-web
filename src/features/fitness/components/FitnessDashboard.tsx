@@ -1,51 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Plus, Calendar, Clock, X, Dumbbell, Flame, Activity, Sparkles, Trophy } from 'lucide-react';
+import { Edit, Plus, X } from 'lucide-react';
 import { addFitnessLog, deleteFitnessLog, editFitnessLog } from '@/features/fitness/actions';
-import { Edit } from 'lucide-react';
 import DeleteConfirmButton from '@/components/ui/DeleteConfirmButton';
 import { matchesFilterTab } from '@/lib/period';
-import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
+import PeriodPicker, { FILTER_TABS } from '@/components/ui/PeriodPicker';
 import { useToast } from '@/context/ToastContext';
 import { FitnessLog } from '@prisma/client';
 import { getTodayDateString, getLocalDateString } from '@/lib/dateUtils';
 import Pager from '@/components/ui/Pager';
-
-function getActivityStyle(activity: string) {
-  switch (activity) {
-    case 'Gym':
-      return { bg: '#fff7ed', text: '#c2410c', border: '#fed7aa', accent: '#f97316' }; // Warm Orange
-    case 'Cricket':
-      return { bg: '#f0fdf4', text: 'var(--c-primary)', border: '#bbf7d0', accent: 'var(--c-primary)' }; // Emerald
-    case 'Badminton':
-      return { bg: '#fefce8', text: '#a16207', border: '#fef08a', accent: '#eab308' }; // Yellow
-    case 'Football':
-      return { bg: '#ecfdf5', text: '#047857', border: '#a7f3d0', accent: 'var(--c-primary)' }; // Teal
-    case 'Basketball':
-      return { bg: '#fff1f2', text: '#be123c', border: '#fecdd3', accent: '#f43f5e' }; // Rose
-    case 'Tennis':
-      return { bg: '#f7fee7', text: '#4d7c0f', border: '#d9f99d', accent: '#84cc16' }; // Lime
-    case 'Table Tennis':
-      return { bg: '#fdf2f8', text: '#be185d', border: '#fbcfe8', accent: '#ec4899' }; // Pink
-    case 'Volleyball':
-      return { bg: '#faf5ff', text: '#6b21a8', border: '#e9d5ff', accent: '#a855f7' }; // Purple
-    case 'Squash':
-      return { bg: '#fff8f0', text: '#c2410c', border: '#ffedd5', accent: '#ea580c' }; // Deep Orange
-    case 'Running':
-      return { bg: '#fef2f2', text: 'var(--c-error)', border: '#fecaca', accent: 'var(--c-error)' }; // Red
-    case 'Swimming':
-      return { bg: '#ecfeff', text: '#0e7490', border: '#c5f2f7', accent: '#06b6d4' }; // Sky
-    case 'Cycling':
-      return { bg: '#f0f9ff', text: '#0369a1', border: '#bae6fd', accent: '#0ea5e9' }; // Blue
-    case 'Walking':
-      return { bg: '#f8fafc', text: '#475569', border: '#e2e8f0', accent: '#64748b' }; // Slate
-    case 'Yoga':
-      return { bg: '#f5f3ff', text: '#6d28d9', border: '#ddd6fe', accent: '#8b5cf6' }; // Violet
-    default:
-      return { bg: '#f9fafb', text: '#374151', border: '#e5e7eb', accent: '#64748b' }; // Slate
-  }
-}
 
 const MUSCLE_GROUPS = [
   'Chest',
@@ -85,7 +49,6 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
   const [filterPeriod, setFilterPeriod] = useState('WEEK');
   const [customStart, setCustomStart] = useState('');
   const [customEnd, setCustomEnd] = useState('');
-  const [isCustomRangeOpen, setIsCustomRangeOpen] = useState(false);
   const [selectedYear, setSelectedYear] = useState('all');
 
   // Form states
@@ -203,15 +166,6 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
     }
   };
 
-  const handleFilterChange = (newPeriod: string) => {
-    if (newPeriod === 'CUSTOM') {
-      setIsCustomRangeOpen(true);
-      return;
-    }
-    setFilterPeriod(newPeriod);
-    setCurrentPage(1);
-  };
-
   const availableYears = Array.from(
     new Set([
       new Date().getFullYear(),
@@ -278,452 +232,85 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
   // Total active minutes in period
   const totalMinutes = filteredLogs.reduce((sum, log) => sum + log.duration, 0);
 
-  // Icon mapping helper
-  const getActivityIcon = (type: string, color: string) => {
-    switch (type) {
-      case 'Gym':
-        return <Dumbbell size={18} color={color} />;
-      case 'Cricket':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🏏</span>;
-      case 'Badminton':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🏸</span>;
-      case 'Football':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>⚽</span>;
-      case 'Basketball':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🏀</span>;
-      case 'Tennis':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🎾</span>;
-      case 'Table Tennis':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🏓</span>;
-      case 'Volleyball':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🏐</span>;
-      case 'Squash':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🎾</span>;
-      case 'Running':
-        return <Flame size={18} color={color} />;
-      case 'Swimming':
-        return <Activity size={18} color={color} />;
-      case 'Cycling':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🚴</span>;
-      case 'Walking':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🚶</span>;
-      case 'Yoga':
-        return <span style={{ fontSize: '16px', lineHeight: 1 }}>🧘</span>;
-      default:
-        return <Sparkles size={18} color={color} />;
-    }
-  };
-
-  const filterTabs = [
-    { id: 'TODAY', label: 'Today' },
-    { id: 'WEEK', label: 'This Week' },
-    { id: 'MONTH', label: 'This Month' },
-    { id: 'YEAR', label: 'This Year' },
-    { id: 'ALL', label: 'All Time' },
-    { id: 'CUSTOM', label: 'Custom Range' },
-  ];
-
   return (
     <div>
-      {/* FILTER TABS */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
-        {filterTabs.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => handleFilterChange(tab.id)}
-            style={{
-              padding: '8px 16px',
-              borderRadius: '24px',
-              fontWeight: 600,
-              fontSize: '13px',
-              backgroundColor: filterPeriod === tab.id ? 'var(--c-primary)' : 'var(--c-surface-container-high)',
-              color: filterPeriod === tab.id ? 'var(--c-on-primary)' : 'var(--c-on-surface-variant)',
-              border: 'none',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease',
-            }}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Year Selector */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', marginBottom: '20px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>YEAR WISE</span>
-          <select
-            value={selectedYear}
-            onChange={(e) => {
-              setSelectedYear(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="search-input"
-            style={{
-              padding: '6px 12px',
-              borderRadius: '8px',
-              fontSize: '13px',
-              fontWeight: 600,
-              border: '1px solid var(--c-outline-variant)',
-              backgroundColor: 'var(--c-surface)',
-              color: 'var(--c-on-surface)',
-              outline: 'none',
-              minWidth: '120px'
-            }}
-          >
-            <option value="all">All Years</option>
-            {availableYears.map(yr => (
-              <option key={yr} value={yr}>{yr}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {isCustomRangeOpen && (
-        <CustomDateRangeDialog
-          initialStartDate={customStart}
-          initialEndDate={customEnd}
-          onClose={() => setIsCustomRangeOpen(false)}
-          onApply={(startDate, endDate) => {
-            setCustomStart(startDate);
-            setCustomEnd(endDate);
+      <div className="toolbar" style={{ justifyContent: 'space-between' }}>
+        <PeriodPicker
+          options={FILTER_TABS}
+          value={filterPeriod}
+          onChange={period => { setFilterPeriod(period); setCurrentPage(1); }}
+          start={customStart}
+          end={customEnd}
+          onDates={(start, end) => {
+            setCustomStart(start);
+            setCustomEnd(end);
             setFilterPeriod('CUSTOM');
             setCurrentPage(1);
-            setIsCustomRangeOpen(false);
+          }}
+          years={availableYears}
+          year={selectedYear}
+          onYear={year => {
+            setSelectedYear(year);
+            if (year !== 'all') setFilterPeriod('ALL');
+            setCurrentPage(1);
           }}
         />
-      )}
-
-      {/* Summary Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '20px', marginBottom: '36px' }}>
-        {/* Gym Workouts Summary Card */}
-        <div 
-          className="card" 
-          style={{ 
-            display: 'flex', 
-            flexDirection: 'column',
-            gap: '16px', 
-            padding: '20px',
-            border: '1px solid var(--c-outline-variant)',
-            borderRadius: '20px',
-            backgroundColor: 'var(--c-surface-container-low)',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ padding: '12px', backgroundColor: 'rgba(249,115,22,0.1)', color: '#f97316', borderRadius: '16px', display: 'flex' }}>
-              <Dumbbell size={24} />
-            </div>
-            <div>
-              <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Gym Sessions</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: '#f97316', fontSize: '24px' }}>{gymCount} <span style={{ fontSize: '13px', fontWeight: 600 }}>workouts</span></h3>
-            </div>
-          </div>
-
-          {/* Muscle breakdown badges */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px' }}>
-            {Object.entries(muscleBreakdown).map(([focus, count]) => {
-              if (count === 0) return null;
-              return (
-                <span key={focus} style={{ 
-                  fontSize: '13px', 
-                  fontWeight: 700, 
-                  padding: '2px 8px', 
-                  borderRadius: '12px', 
-                  backgroundColor: 'rgba(249,115,22,0.06)', 
-                  color: '#ea580c', 
-                  border: '1px solid rgba(249,115,22,0.12)' 
-                }}>
-                  💪 {focus}: {count}
-                </span>
-              );
-            })}
-            {gymCount === 0 && (
-              <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontStyle: 'italic' }}>No muscle focus logged</span>
-            )}
-          </div>
-        </div>
-
-        {/* Sports Summary Card */}
-        <div 
-          className="card" 
-          style={{ 
-            display: 'flex', 
-            flexDirection: 'column',
-            gap: '16px', 
-            padding: '20px',
-            border: '1px solid var(--c-outline-variant)',
-            borderRadius: '20px',
-            backgroundColor: 'var(--c-surface-container-low)',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ padding: '12px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', color: 'var(--c-primary)', borderRadius: '16px', display: 'flex' }}>
-              <Trophy size={24} />
-            </div>
-            <div>
-              <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Sports Played</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: 'var(--c-primary)', fontSize: '24px' }}>
-                {sportsCount} <span style={{ fontSize: '13px', fontWeight: 600 }}>matches / sessions</span>
-              </h3>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 700 }}>
-            <span>⏱️ Total Play Time: {sportsMinutes} mins</span>
-          </div>
-        </div>
-
-        {/* Running Summary Card */}
-        <div 
-          className="card" 
-          style={{ 
-            display: 'flex', 
-            flexDirection: 'column',
-            gap: '16px', 
-            padding: '20px',
-            border: '1px solid var(--c-outline-variant)',
-            borderRadius: '20px',
-            backgroundColor: 'var(--c-surface-container-low)',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ padding: '12px', backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', color: 'var(--c-error)', borderRadius: '16px', display: 'flex' }}>
-              <Flame size={24} />
-            </div>
-            <div>
-              <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Running Stats</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: 'var(--c-error)', fontSize: '24px' }}>
-                {runningDistance.toFixed(2)} <span style={{ fontSize: '13px', fontWeight: 600 }}>km</span>
-              </h3>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 700 }}>
-            <span>⏱️ Total Time: {runningMinutes} mins</span>
-          </div>
-        </div>
-
-        {/* Total Active Minutes Card */}
-        <div 
-          className="card" 
-          style={{ 
-            display: 'flex', 
-            flexDirection: 'column',
-            gap: '16px', 
-            padding: '20px',
-            border: '1px solid var(--c-outline-variant)',
-            borderRadius: '20px',
-            backgroundColor: 'var(--c-surface-container-low)',
-            transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ padding: '12px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', color: 'var(--c-primary)', borderRadius: '16px', display: 'flex' }}>
-              <Clock size={24} />
-            </div>
-            <div>
-              <span className="text-label-md text-on-surface-variant" style={{ fontWeight: 600 }}>Active Minutes</span>
-              <h3 className="text-display-sm" style={{ margin: '2px 0 0 0', fontWeight: 700, color: 'var(--c-primary)', fontSize: '24px' }}>
-                {totalMinutes} <span style={{ fontSize: '13px', fontWeight: 600 }}>mins</span>
-              </h3>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', color: 'var(--c-on-surface-variant)', fontSize: '13px', fontWeight: 600, fontStyle: 'italic' }}>
-            <span>Across all activities logged in this period</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Toolbar / Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '16px' }}>
-        <h3 className="text-title-lg" style={{ margin: 0, fontWeight: 700, color: 'var(--c-on-surface)' }}>Activity History</h3>
-        <button 
-          onClick={() => openModal()} 
-          className="primary-btn"
-        >
-          <Plus size={18} /> Log Workout
+        <button type="button" onClick={() => openModal()} className="primary-btn">
+          <Plus size={18} /> Log activity
         </button>
       </div>
 
-      {/* Grid of Workouts */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(285px, 1fr))', gap: '20px' }}>
-        {paginatedLogs.map(log => {
-          const logDate = new Date(log.date);
-          const dateString = logDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-          const distanceVal = log.distance ? Number(log.distance) : null;
-          const style = getActivityStyle(log.activity);
-
-          return (
-            <div 
-              key={log.id} 
-              className="card" 
-              onClick={() => openModal(log, true)}
-              style={{ 
-                padding: '20px', 
-                borderRadius: '16px',
-                border: '1px solid var(--c-outline-variant)',
-                backgroundColor: 'var(--c-surface-container-low)',
-                transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px',
-                position: 'relative',
-                cursor: 'pointer'
-              }}
-            >
-              {/* Card Top Row */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <div style={{ padding: '8px', backgroundColor: style.bg, borderRadius: '50%', display: 'flex', border: `1px solid ${style.border}`, alignItems: 'center', justifyContent: 'center' }}>
-                    {getActivityIcon(log.activity, style.accent)}
-                  </div>
-                  <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
-                    {log.activity}
-                  </span>
-                </div>
-                <span style={{ 
-                  fontSize: '13px', 
-                  fontWeight: 700, 
-                  padding: '4px 10px', 
-                  borderRadius: '20px', 
-                  backgroundColor: style.bg,
-                  color: style.text,
-                  border: `1px solid ${style.border}`,
-                  whiteSpace: 'nowrap'
-                }}>
-                  ⏱️ {log.duration} mins
-                </span>
-              </div>
-
-              {/* Gym Muscle Focus detail row */}
-              {log.activity === 'Gym' && log.muscleGroup && (
-                <div style={{ 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '6px', 
-                  fontSize: '13px', 
-                  fontWeight: 700, 
-                  backgroundColor: 'rgba(249,115,22,0.06)', 
-                  color: '#ea580c', 
-                  padding: '6px 12px', 
-                  borderRadius: '8px',
-                  width: 'fit-content',
-                  border: '1px solid rgba(249,115,22,0.1)'
-                }}>
-                  💪 Focus: {log.muscleGroup}
-                </div>
-              )}
-
-              {/* Gym Exercises / Sets / Reps metrics row */}
-              {log.activity === 'Gym' && (log.exercisesCount || log.setsCount || log.repsCount) && (
-                <div style={{ 
-                  display: 'flex', 
-                  flexWrap: 'wrap', 
-                  gap: '6px', 
-                  fontSize: '13px', 
-                  fontWeight: 700, 
-                  color: '#c2410c',
-                  backgroundColor: 'rgba(249,115,22,0.06)',
-                  padding: '6px 10px',
-                  borderRadius: '8px',
-                  border: '1px dashed rgba(249,115,22,0.2)'
-                }}>
-                  {log.exercisesCount && <span>🏋️ {log.exercisesCount} exercises</span>}
-                  {log.setsCount && <span>🔁 {log.setsCount} sets</span>}
-                  {log.repsCount && <span>🔥 {log.repsCount} reps</span>}
-                </div>
-              )}
-
-              {/* Distance Detail Row */}
-              {distanceVal !== null && (
-                <div style={{ 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '6px', 
-                  fontSize: '13px', 
-                  fontWeight: 700, 
-                  backgroundColor: 'rgba(59,130,246,0.06)', 
-                  color: '#2563eb', 
-                  padding: '6px 12px', 
-                  borderRadius: '8px',
-                  width: 'fit-content',
-                  border: '1px solid rgba(59,130,246,0.1)'
-                }}>
-                  🏃‍♂️ {distanceVal.toFixed(2)} km covered
-                </div>
-              )}
-
-              {/* Notes Speech Bubble */}
-              {log.notes && (
-                <p style={{ 
-                  margin: '4px 0 0 0', 
-                  padding: '10px 14px', 
-                  borderRadius: '12px', 
-                  backgroundColor: 'var(--c-surface-container-high)',
-                  fontSize: '13px', 
-                  color: 'var(--c-on-surface-variant)', 
-                  lineHeight: 1.5, 
-                  fontStyle: 'italic',
-                  borderLeft: `4px solid ${style.accent}`,
-                  wordBreak: 'break-word'
-                }}>
-                  "{log.notes}"
-                </p>
-              )}
-
-              {/* Card Footer */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', marginTop: 'auto' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--c-on-surface-variant)', opacity: 0.85, fontSize: '13px', fontWeight: 600 }}>
-                  <Calendar size={13} />
-                  <span>{dateString}</span>
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }} onClick={(e) => e.stopPropagation()}>
-                  <button
-                    onClick={() => openModal(log, false)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: 'var(--c-on-surface-variant)',
-                      padding: '4px',
-                      borderRadius: '8px',
-                      transition: 'all 0.2s'
-                    }}
-                    title="Edit Activity"
-                  >
-                    <Edit size={16} />
-                  </button>
-                  <DeleteConfirmButton 
-                    action={async () => {
-                      await deleteFitnessLog(log.id);
-                      setCurrentPage(1);
-                    }}
-                    iconSize={16}
-                    title="Delete Activity"
-                    message="Are you sure you want to delete this activity log?"
-                  />
-                </div>
-              </div>
-            </div>
-          );
-        })}
-
-        {filteredLogs.length === 0 && (
-          <div className="card" style={{ padding: '48px', textAlign: 'center', gridColumn: '1 / -1', border: '1px dashed var(--c-outline)', backgroundColor: 'var(--c-surface-container-low)' }}>
-            <p className="text-on-surface-variant" style={{ margin: 0, fontStyle: 'italic', fontWeight: 600 }}>No workouts logged for this time period.</p>
-          </div>
-        )}
+      <div className="figures">
+        <div><p>Active</p><p className="value">{totalMinutes} min</p></div>
+        <div>
+          <p>Gym</p>
+          <p className="value">{gymCount}</p>
+          <p className="note">
+            {Object.entries(muscleBreakdown).filter(([, count]) => count > 0).map(([focus, count]) => `${focus} ${count}`).join(', ')}
+          </p>
+        </div>
+        <div>
+          <p>Running</p>
+          <p className="value">{runningDistance.toFixed(1)} km</p>
+          <p className="note">{runningMinutes} min</p>
+        </div>
+        <div><p>Sports</p><p className="value">{sportsCount}</p><p className="note">{sportsMinutes} min</p></div>
       </div>
 
-      {/* Pagination Controls */}
+      <div className="entries two">
+        {paginatedLogs.map(log => (
+          <div key={log.id} className="entry">
+            <button type="button" className="entry-main" style={{ textAlign: 'left' }} onClick={() => openModal(log, true)}>
+              <span className="entry-title">{log.activity}{log.activity === 'Gym' && log.muscleGroup ? `, ${log.muscleGroup.toLowerCase()}` : ''}</span>
+              <span className="entry-sub">
+                {[
+                  new Date(log.date).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }),
+                  log.distance && `${Number(log.distance)} km`,
+                  log.exercisesCount && `${log.exercisesCount} exercises`,
+                  log.setsCount && `${log.setsCount} sets`,
+                  log.repsCount && `${log.repsCount} reps`,
+                ].filter(Boolean).join(', ')}
+              </span>
+              {log.notes && <span className="entry-sub clamp">{log.notes}</span>}
+            </button>
+            <span className="entry-end">{log.duration} min</span>
+            <span style={{ display: 'flex', marginRight: '-10px' }}>
+              <button type="button" className="icon-btn" onClick={() => openModal(log, false)} aria-label="Edit activity">
+                <Edit size={17} />
+              </button>
+              <DeleteConfirmButton
+                action={async () => {
+                  await deleteFitnessLog(log.id);
+                  setCurrentPage(1);
+                }}
+                title="Delete Activity"
+                message="Are you sure you want to delete this activity log?"
+              />
+            </span>
+          </div>
+        ))}
+      </div>
+      {filteredLogs.length === 0 && <p className="empty">Nothing logged for this time.</p>}
       <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
       {/* Log Workout Modal */}
@@ -761,14 +348,14 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
                     <option value="Yoga">Yoga</option>
                   </optgroup>
                   <optgroup label="Sports & Outdoor Games">
-                    <option value="Cricket">Cricket 🏏</option>
-                    <option value="Badminton">Badminton 🏸</option>
-                    <option value="Football">Football ⚽</option>
-                    <option value="Basketball">Basketball 🏀</option>
-                    <option value="Tennis">Tennis 🎾</option>
-                    <option value="Table Tennis">Table Tennis 🏓</option>
-                    <option value="Volleyball">Volleyball 🏐</option>
-                    <option value="Squash">Squash 🎾</option>
+                    <option value="Cricket">Cricket</option>
+                    <option value="Badminton">Badminton</option>
+                    <option value="Football">Football</option>
+                    <option value="Basketball">Basketball</option>
+                    <option value="Tennis">Tennis</option>
+                    <option value="Table Tennis">Table Tennis</option>
+                    <option value="Volleyball">Volleyball</option>
+                    <option value="Squash">Squash</option>
                   </optgroup>
                   <optgroup label="Other">
                     <option value="Other">Other</option>

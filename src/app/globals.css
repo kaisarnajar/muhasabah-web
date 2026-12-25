@@ -493,7 +493,7 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 28px; }
 .toolbar .grow { flex: 1 1 240px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin: 48px 0 16px; }
-.section-head:first-child { margin-top: 0; }
+.container-max > .section-head:first-child, .with-side .section-head { margin-top: 0; }
 .section-head h2 { font-size: 26px; line-height: 1.2; }
 .picker { position: relative; display: inline-flex; align-items: center; }
 .picker select {
@@ -557,4 +557,48 @@ button.entry:hover .entry-title, a.entry:hover .entry-title, .entry[role='button
   justify-content: center;
   padding: 16px;
   background: rgba(30, 12, 20, 0.55);
+}
+.tag { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 12px; background: var(--c-surface-container-high); font-size: 13px; font-weight: 600; }
+.icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--c-on-surface-variant);
+}
+.icon-btn:hover { background: var(--c-surface-container-high); color: var(--c-on-surface); }
+.entry .habit-checkbox { flex: none; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: pre-wrap; }
+
+/* Deen: today on a piece of wall, then the bars */
+.today-wall { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; padding: 34px 38px 20px; border-radius: 28px; }
+.today-wall h2 { font-size: 34px; line-height: 1.2; }
+.today-wall ul { margin: 18px 0; list-style: none; }
+.today-wall li { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-weight: 600; }
+.today-wall .windows { max-width: 760px; margin: 0 auto; }
+@media (max-width: 1024px) {
+  .today-wall { display: flex; flex-direction: column-reverse; gap: 12px; margin: 0 -8px; padding: 24px 16px 26px; }
+}
+.prayer-rate {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 56px 210px;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 56px;
+  border-bottom: 1px solid var(--c-outline-variant);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+.prayer-rate .display { font-size: 20px; }
+.prayer-rate .num { text-align: right; }
+.prayer-rate .facts { font-weight: 500; color: var(--c-on-surface-variant); }
+.prayer-rate:hover .display { color: var(--c-primary); }
+@media (max-width: 640px) {
+  .prayer-rate { grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 4px 12px; padding: 12px 0; }
+  .prayer-rate .facts { grid-column: 2 / -1; text-align: left; font-size: 14px; }
 }

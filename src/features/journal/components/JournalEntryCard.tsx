@@ -2,10 +2,8 @@
 
 import { useState } from 'react';
 import { JournalEntry, JournalCategory } from '@prisma/client';
-import { Calendar, GraduationCap, MapPin, Pin, BookOpenText } from 'lucide-react';
-import { getWorkTypeStyle, getSubjectColor, getMiscActivityStyle } from './utils';
+import { Pin } from 'lucide-react';
 import { togglePinJournalEntry } from '@/features/journal/actions';
-import { clampLines } from '@/components/ui/clampLines';
 import { useToast } from '@/context/ToastContext';
 
 interface Props {
@@ -14,224 +12,56 @@ interface Props {
   onClick: (entry: JournalEntry) => void;
 }
 
+/** What an entry is about, and the small facts beside its date. */
+function describe(entry: JournalEntry, category: JournalCategory): { title: string; facts: Array<string | null> } {
+  switch (category) {
+    case 'OFFICE':
+      return { title: entry.project || 'General work', facts: [entry.workType, entry.ticketId, entry.duration] };
+    case 'MISC':
+      return { title: entry.location || 'Everyday', facts: [entry.activity, entry.tag] };
+    default:
+      return { title: entry.subject || 'General', facts: [] };
+  }
+}
+
 export default function JournalEntryCard({ entry, category, onClick }: Props) {
   const { showToast } = useToast();
   const [isPinning, setIsPinning] = useState(false);
+  const { title, facts } = describe(entry, category);
+  const date = new Date(entry.date || entry.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-  const handleTogglePin = async (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleTogglePin = async () => {
     setIsPinning(true);
     try {
       await togglePinJournalEntry(entry.id);
-      showToast(entry.isPinned ? 'Unpinned entry' : 'Pinned entry to top', 'success');
+      showToast(entry.isPinned ? 'Unpinned' : 'Pinned to the top', 'success');
     } catch {
-      showToast('Failed to toggle pin', 'error');
+      showToast('The pin was not changed. Try again.', 'error');
     } finally {
       setIsPinning(false);
     }
   };
 
-  const text = (lines: number, style: React.CSSProperties) => (
-    <p
-      className="text-body-md"
-      style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, margin: 0, ...clampLines(lines), wordBreak: 'break-word', ...style }}
-    >
-      {entry.content}
-    </p>
-  );
-  const shortText = text(3, { color: 'var(--c-on-surface-variant)', fontSize: '13px' });
-  const longText = text(4, { color: 'var(--c-on-surface)', fontWeight: 500 });
-
-  const footer = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
-      <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-      <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '13px' }}>
-        {new Date(entry.date || entry.createdAt).toLocaleDateString()}
-      </span>
-    </div>
-  );
-
-  const renderCardContent = () => {
-    if (category === 'OFFICE') {
-      const typeStyle = getWorkTypeStyle(entry.workType || 'Other');
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', paddingRight: '20px' }}>
-            <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: 'var(--c-on-surface)', wordBreak: 'break-word', lineHeight: 1.4 }}>
-              {entry.project || 'General Work'}
-            </h4>
-            <span style={{ 
-              fontSize: '13px', 
-              fontWeight: 700, 
-              padding: '2px 8px', 
-              borderRadius: '20px', 
-              backgroundColor: typeStyle.bg,
-              color: typeStyle.text,
-              border: `1px solid ${typeStyle.border}`,
-              whiteSpace: 'nowrap'
-            }}>
-              {entry.workType || 'Other'}
-            </span>
-          </div>
-
-          {(entry.ticketId || entry.duration) && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '13px', fontWeight: 600, color: 'var(--c-on-surface-variant)', opacity: 0.85 }}>
-              {entry.ticketId && <span>🎫 {entry.ticketId}</span>}
-              {entry.duration && <span>⏱️ {entry.duration}</span>}
-            </div>
-          )}
-
-          {shortText}
-
-          {footer}
-        </div>
-      );
-    } else if (category === 'LEARNING' || category === 'RELIGIOUS') {
-      const TopicIcon = category === 'LEARNING' ? GraduationCap : BookOpenText;
-      const colors = entry.subject ? getSubjectColor(entry.subject) : null;
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingRight: '20px' }}>
-            {entry.subject ? (
-              <span style={{ 
-                fontSize: '13px', 
-                fontWeight: 700, 
-                padding: '4px 10px', 
-                borderRadius: '20px', 
-                backgroundColor: colors?.bg,
-                color: colors?.text,
-                border: `1px solid ${colors?.border}`
-              }}>
-                {entry.subject}
-              </span>
-            ) : (
-              <span style={{ 
-                fontSize: '13px', 
-                fontWeight: 600, 
-                padding: '4px 10px', 
-                borderRadius: '20px', 
-                backgroundColor: 'var(--c-surface-container-highest)',
-                color: 'var(--c-on-surface-variant)',
-                border: '1px solid var(--c-outline-variant)'
-              }}>
-                General
-              </span>
-            )}
-            <TopicIcon size={16} color="var(--c-primary)" style={{ opacity: 0.8 }} />
-          </div>
-
-          {longText}
-
-          {footer}
-        </div>
-      );
-    } else if (category === 'MISC') {
-      const typeStyle = getMiscActivityStyle(entry.activity || 'Other');
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
-          {/* Card Header */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', paddingRight: '20px' }}>
-            <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: 'var(--c-on-surface)', display: 'flex', alignItems: 'center', gap: '4px', lineHeight: 1.4 }}>
-              <MapPin size={13} color="var(--c-primary)" />
-              {entry.location || 'Everyday Event'}
-            </h4>
-            <span style={{ 
-              fontSize: '13px', 
-              fontWeight: 700, 
-              padding: '2px 8px', 
-              borderRadius: '20px', 
-              backgroundColor: typeStyle.bg,
-              color: typeStyle.text,
-              border: `1px solid ${typeStyle.border}`,
-              whiteSpace: 'nowrap'
-            }}>
-              {entry.activity || 'Other'}
-            </span>
-          </div>
-
-          {/* Tags row */}
-          {entry.tag && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-              <span style={{ 
-                fontSize: '13px', 
-                fontWeight: 600, 
-                color: 'var(--c-primary)', 
-                backgroundColor: 'color-mix(in srgb, var(--c-primary) 6%, transparent)', 
-                border: '1.5px dashed color-mix(in srgb, var(--c-primary) 20%, transparent)',
-                padding: '2px 8px', 
-                borderRadius: '6px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px'
-              }}>
-                🏷️ {entry.tag}
-              </span>
-            </div>
-          )}
-
-          {shortText}
-
-          {footer}
-        </div>
-      );
-    } else {
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
-          {longText}
-
-          {footer}
-        </div>
-      );
-    }
-  };
-
   return (
-    <div 
-      className="card" 
-      onClick={() => onClick(entry)}
-      style={{ 
-        padding: '20px', 
-        cursor: 'pointer',
-        borderRadius: '16px',
-        border: entry.isPinned 
-          ? '1px solid var(--c-primary)' 
-          : '1px solid var(--c-outline-variant)',
-        backgroundColor: entry.isPinned 
-          ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' 
-          : 'var(--c-surface-container-low)',
-        transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-        minWidth: 0,
-        position: 'relative',
-        overflow: 'hidden'
-      }}
-    >
-      {/* PIN BUTTON */}
+    <article className="entry" style={{ alignItems: 'flex-start', padding: '18px 0' }}>
+      <button type="button" className="entry-main" style={{ textAlign: 'left' }} onClick={() => onClick(entry)}>
+        <span className="entry-title">{title}</span>
+        <span className="entry-sub">{[date, ...facts].filter(Boolean).join(', ')}</span>
+        <span className="clamp" style={{ marginTop: '8px', fontSize: '15px', lineHeight: 1.55, overflowWrap: 'anywhere' }}>
+          {entry.content}
+        </span>
+      </button>
       <button
+        type="button"
+        className="icon-btn"
         onClick={handleTogglePin}
         disabled={isPinning}
-        title={entry.isPinned ? "Unpin entry" : "Pin to top"}
-        style={{
-          position: 'absolute',
-          top: '12px',
-          right: '12px',
-          background: entry.isPinned ? 'color-mix(in srgb, var(--c-primary) 15%, transparent)' : 'none',
-          border: entry.isPinned ? '1px solid color-mix(in srgb, var(--c-primary) 40%, transparent)' : 'none',
-          cursor: 'pointer',
-          padding: '4px',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: entry.isPinned ? 'var(--c-primary)' : 'var(--c-on-surface-variant)',
-          opacity: entry.isPinned ? 1 : 0.5,
-          transition: 'all 0.2s',
-          zIndex: 5
-        }}
+        aria-pressed={entry.isPinned}
+        aria-label={entry.isPinned ? 'Unpin' : 'Pin to the top'}
+        style={{ marginTop: '-8px', color: entry.isPinned ? 'var(--c-primary)' : undefined }}
       >
-        <Pin size={14} style={{ transform: entry.isPinned ? 'rotate(45deg)' : 'none', transition: 'transform 0.2s' }} />
+        <Pin size={18} fill={entry.isPinned ? 'currentColor' : 'none'} />
       </button>
-
-      {renderCardContent()}
-    </div>
+    </article>
   );
 }

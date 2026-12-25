@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom';
 import { X, Edit, Trash2 } from 'lucide-react';
 import { JournalCategory, JournalEntry } from '@prisma/client';
 import { deleteJournalEntry } from '@/actions/index';
-import { getSubjectColor, getWorkTypeStyle, getMiscActivityStyle } from './utils';
 import { useToast } from '@/context/ToastContext';
 
 interface Props {
@@ -46,41 +45,17 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
           <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>Entry Details</span>
             {(category === 'LEARNING' || category === 'RELIGIOUS') && selectedEntry.subject && (
-              <span style={{ 
-                fontSize: '13px', 
-                fontWeight: 700, 
-                padding: '2px 8px', 
-                borderRadius: '20px', 
-                backgroundColor: getSubjectColor(selectedEntry.subject).bg,
-                color: getSubjectColor(selectedEntry.subject).text,
-                border: `1px solid ${getSubjectColor(selectedEntry.subject).border}`
-              }}>
+              <span className="tag">
                 {selectedEntry.subject}
               </span>
             )}
             {category === 'OFFICE' && selectedEntry.workType && (
-              <span style={{ 
-                fontSize: '13px', 
-                fontWeight: 700, 
-                padding: '2px 8px', 
-                borderRadius: '20px', 
-                backgroundColor: getWorkTypeStyle(selectedEntry.workType).bg,
-                color: getWorkTypeStyle(selectedEntry.workType).text,
-                border: `1px solid ${getWorkTypeStyle(selectedEntry.workType).border}`
-              }}>
+              <span className="tag">
                 {selectedEntry.workType}
               </span>
             )}
             {category === 'MISC' && selectedEntry.activity && (
-              <span style={{ 
-                fontSize: '13px', 
-                fontWeight: 700, 
-                padding: '2px 8px', 
-                borderRadius: '20px', 
-                backgroundColor: getMiscActivityStyle(selectedEntry.activity).bg,
-                color: getMiscActivityStyle(selectedEntry.activity).text,
-                border: `1px solid ${getMiscActivityStyle(selectedEntry.activity).border}`
-              }}>
+              <span className="tag">
                 {selectedEntry.activity}
               </span>
             )}
@@ -88,26 +63,26 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
 
           {category === 'OFFICE' && selectedEntry.project && (
             <h4 style={{ margin: '4px 0 0 0', fontSize: '16px', fontWeight: 700, color: 'var(--c-primary)' }}>
-              💼 Project: {selectedEntry.project}
+              {selectedEntry.project}
             </h4>
           )}
 
           {category === 'MISC' && selectedEntry.location && (
             <h4 style={{ margin: '4px 0 0 0', fontSize: '16px', fontWeight: 700, color: 'var(--c-primary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              📍 Place: {selectedEntry.location}
+              Place: {selectedEntry.location}
             </h4>
           )}
 
           {category === 'OFFICE' && (selectedEntry.ticketId || selectedEntry.duration) && (
             <div style={{ display: 'flex', gap: '16px', fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)', backgroundColor: 'var(--c-surface-container-low)', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--c-outline-variant)' }}>
-              {selectedEntry.ticketId && <span>🎫 Ticket: {selectedEntry.ticketId}</span>}
-              {selectedEntry.duration && <span>⏱️ Duration: {selectedEntry.duration}</span>}
+              {selectedEntry.ticketId && <span>Ticket: {selectedEntry.ticketId}</span>}
+              {selectedEntry.duration && <span>Duration: {selectedEntry.duration}</span>}
             </div>
           )}
 
           {category === 'MISC' && selectedEntry.tag && (
             <div style={{ display: 'flex', gap: '16px', fontSize: '13px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 6%, transparent)', padding: '8px 12px', borderRadius: '8px', border: '1px dashed color-mix(in srgb, var(--c-primary) 20%, transparent)', width: 'fit-content' }}>
-              <span>🏷️ Tag: {selectedEntry.tag}</span>
+              <span>Tag: {selectedEntry.tag}</span>
             </div>
           )}
 

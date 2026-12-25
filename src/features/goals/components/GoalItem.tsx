@@ -1,100 +1,43 @@
 'use client';
 
-import { toggleGoal } from '@/actions/index';
-import { Calendar, Clock } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Goal } from '@prisma/client';
+import { toggleGoal } from '@/actions/index';
+
+const PRIORITY_LABELS: Record<Goal['priority'], string> = { HIGH: 'High priority', MEDIUM: 'Medium priority', LOW: 'Low priority' };
 
 export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void }) {
-  const handleToggle = (e: React.MouseEvent) => {
-    e.stopPropagation(); // Prevent opening details modal
-    toggleGoal(goal.id, goal.isCompleted);
-  };
-
-  // Overdue check
-  const isOverdue = goal.targetDate && new Date(goal.targetDate) < new Date() && !goal.isCompleted;
-
-  // Priority Colors matching Note cards
-  const priorityColors = {
-    HIGH: { bg: 'color-mix(in srgb, var(--c-error) 10%, transparent)', text: 'var(--c-error)', border: '1px solid color-mix(in srgb, var(--c-error) 25%, transparent)' },
-    MEDIUM: { bg: 'rgba(245, 158, 11, 0.1)', text: '#f59e0b', border: '1px solid rgba(245, 158, 11, 0.25)' },
-    LOW: { bg: 'rgba(59, 130, 246, 0.1)', text: '#3b82f6', border: '1px solid rgba(59, 130, 246, 0.25)' },
-  };
-  const colors = priorityColors[goal.priority as keyof typeof priorityColors] || priorityColors.MEDIUM;
-
-  const targetDateObj = goal.targetDate ? new Date(goal.targetDate) : null;
-  const targetDateStr = targetDateObj 
-    ? targetDateObj.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase()
-    : null;
+  const target = goal.targetDate ? new Date(goal.targetDate) : null;
+  const isOverdue = target !== null && target < new Date() && !goal.isCompleted;
+  const targetText = target?.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
-    <div 
-      className="card" 
-      onClick={onClick}
-      style={{ 
-        display: 'flex',
-        flexDirection: 'column',
-        height: '240px',
-        padding: '20px',
-        borderRadius: '16px',
-        border: goal.isTopGoal ? '1px solid var(--c-primary)' : '1px solid color-mix(in srgb, var(--c-primary) 25%, transparent)', 
-        backgroundColor: goal.isTopGoal ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' : 'var(--c-surface-container-low)',
-        cursor: 'pointer',
-        position: 'relative',
-        overflow: 'hidden',
-        boxShadow: 'var(--shadow-sm)',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease'
-      }}
-    >
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>
-        {/* Top Header Row */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '8px' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', flex: 1, minWidth: 0 }}>
-            <button 
-              onClick={handleToggle}
-              className={`habit-checkbox ${goal.isCompleted ? 'checked' : ''}`}
-              style={{ marginTop: '2px', flexShrink: 0 }}
-              title={goal.isCompleted ? "Mark Incomplete" : "Mark Complete"}
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: '16px' }}>check</span>
-            </button>
-            <h3 className="text-title-md" style={{ margin: 0, fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', color: 'var(--c-on-surface)', textDecoration: goal.isCompleted ? 'line-through' : 'none', opacity: goal.isCompleted ? 0.6 : 1, lineHeight: '1.35' }}>
-              {goal.isTopGoal && <span style={{ marginRight: '6px' }} title="Top Goal">📌</span>}
-              {goal.title}
-            </h3>
-          </div>
-
-          <div style={{ display: 'flex', gap: '4px', flexShrink: 0, alignItems: 'center' }}>
-            <span style={{ backgroundColor: colors.bg, color: colors.text, border: colors.border, padding: '2px 8px', borderRadius: '12px', fontSize: '13px', fontWeight: 700 }}>
-              {goal.priority}
-            </span>
-          </div>
-        </div>
-
-        {/* Status / Overdue Badge if any */}
-        {isOverdue && (
-          <div style={{ marginBottom: '8px' }}>
-            <span style={{ backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', color: 'var(--c-error)', border: '1px solid color-mix(in srgb, var(--c-error) 25%, transparent)', padding: '2px 8px', borderRadius: '12px', fontSize: '13px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-              <Clock size={11} /> OVERDUE
-            </span>
-          </div>
-        )}
-
-        {/* Goal Description */}
-        <p className="text-body-md text-on-surface-variant" style={{ margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', lineBreak: 'anywhere', whiteSpace: 'pre-wrap', lineHeight: '1.55', fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>
-          {goal.description || <span style={{ fontStyle: 'italic', opacity: 0.6 }}>No description provided.</span>}
-        </p>
-      </div>
-
-      {/* Footer metadata line matching Notes card */}
-      <div style={{ flexShrink: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', marginTop: '12px', color: 'var(--c-on-surface-variant)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>
-          <Calendar size={14} color="var(--c-primary)" />
-          <span>{targetDateStr ? `TARGET: ${targetDateStr}` : 'NO TARGET DATE'}</span>
-        </div>
-        <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'var(--c-primary-container)', padding: '3px 10px', borderRadius: '12px' }}>
-          {goal.category}
+    <div className="entry" style={{ alignItems: 'flex-start', padding: '18px 0' }}>
+      <button
+        type="button"
+        onClick={() => toggleGoal(goal.id, goal.isCompleted)}
+        className={`habit-checkbox ${goal.isCompleted ? 'checked' : ''}`}
+        aria-pressed={goal.isCompleted}
+        aria-label={goal.isCompleted ? `Reopen ${goal.title}` : `Mark ${goal.title} as done`}
+      >
+        <Check size={18} strokeWidth={3} />
+      </button>
+      <button type="button" className="entry-main" style={{ textAlign: 'left' }} onClick={onClick}>
+        <span className="entry-title" style={goal.isCompleted ? { textDecoration: 'line-through', opacity: 0.65 } : undefined}>
+          {goal.title}
         </span>
-      </div>
+        <span className="entry-sub">
+          {goal.isTopGoal && <strong style={{ color: 'var(--c-primary)' }}>Top goal, </strong>}
+          {PRIORITY_LABELS[goal.priority]}
+          {targetText && (
+            <>, <span style={isOverdue ? { color: 'var(--c-error)', fontWeight: 600 } : undefined}>
+              {isOverdue ? `was due ${targetText}` : `by ${targetText}`}
+            </span></>
+          )}
+        </span>
+        {goal.description && <span className="entry-sub clamp">{goal.description}</span>}
+      </button>
+      <span className="entry-end num text-on-surface-variant">{goal.progress}%</span>
     </div>
   );
 }

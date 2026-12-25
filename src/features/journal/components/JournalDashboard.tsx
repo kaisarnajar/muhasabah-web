@@ -4,14 +4,13 @@ import { useState, useEffect } from 'react';
 import { Plus } from 'lucide-react';
 import { JournalEntry, JournalCategory } from '@prisma/client';
 import { matchesFilterTab } from '@/lib/period';
-import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
+import Pager from '@/components/ui/Pager';
+import PeriodPicker, { FILTER_TABS } from '@/components/ui/PeriodPicker';
 import SearchInput from '@/components/ui/SearchInput';
 
 import { getLocalDateString, getTodayDateString } from '@/lib/dateUtils';
 
-import JournalFilterTabs from './JournalFilterTabs';
 import JournalEntryCard from './JournalEntryCard';
-import JournalPagination from './JournalPagination';
 import AddEntryModal from './AddEntryModal';
 import EditEntryModal from './EditEntryModal';
 import EntryDetailsModal from './EntryDetailsModal';
@@ -25,7 +24,6 @@ export default function JournalDashboard({ category, initialEntries }: Props) {
   const [filterPeriod, setFilterPeriod] = useState('ALL');
   const [customStart, setCustomStart] = useState('');
   const [customEnd, setCustomEnd] = useState('');
-  const [isCustomRangeOpen, setIsCustomRangeOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedEntry, setSelectedEntry] = useState<JournalEntry | null>(null);
   const [search, setSearch] = useState('');
@@ -38,15 +36,6 @@ export default function JournalDashboard({ category, initialEntries }: Props) {
     setMounted(true);
     return () => setMounted(false);
   }, []);
-
-  const handleFilterChange = (newPeriod: string) => {
-    if (newPeriod === 'CUSTOM') {
-      setIsCustomRangeOpen(true);
-      return;
-    }
-    setFilterPeriod(newPeriod);
-    setCurrentPage(1);
-  };
 
   // Filter entries by time period
   const filteredEntries = initialEntries.filter(entry => {
@@ -76,62 +65,40 @@ export default function JournalDashboard({ category, initialEntries }: Props) {
 
   return (
     <div>
-      {/* ADD BUTTON & SEARCH INPUT ROW */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
-        <button 
-          onClick={() => setIsAddOpen(true)}
-          className="primary-btn"
-        >
-          <Plus size={18} /> Add New Entry
-        </button>
-        <SearchInput 
-          placeholder="Search journal entries..." 
-          value={search} 
-          onChange={(val) => { setSearch(val); setCurrentPage(1); }} 
-          isClientSide 
-        />
-      </div>
-
-      {/* FILTER TABS */}
-      <JournalFilterTabs filterPeriod={filterPeriod} onFilterChange={handleFilterChange} />
-
-      {isCustomRangeOpen && (
-        <CustomDateRangeDialog
-          initialStartDate={customStart}
-          initialEndDate={customEnd}
-          onClose={() => setIsCustomRangeOpen(false)}
-          onApply={(startDate, endDate) => {
-            setCustomStart(startDate);
-            setCustomEnd(endDate);
+      <div className="toolbar">
+        <PeriodPicker
+          options={FILTER_TABS}
+          value={filterPeriod}
+          onChange={period => { setFilterPeriod(period); setCurrentPage(1); }}
+          start={customStart}
+          end={customEnd}
+          onDates={(start, end) => {
+            setCustomStart(start);
+            setCustomEnd(end);
             setFilterPeriod('CUSTOM');
             setCurrentPage(1);
-            setIsCustomRangeOpen(false);
           }}
         />
-      )}
-
-      {/* ENTRIES GRID */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(285px, 1fr))', gap: '20px' }}>
-        {paginatedEntries.length === 0 ? (
-          <p className="text-on-surface-variant text-body-md" style={{ textAlign: 'center', padding: '60px 40px', gridColumn: '1 / -1', fontStyle: 'italic' }}>No entries found for this time period.</p>
-        ) : (
-          paginatedEntries.map(entry => (
-            <JournalEntryCard 
-              key={entry.id} 
-              entry={entry} 
-              category={category} 
-              onClick={(e) => setSelectedEntry(e)}
-            />
-          ))
-        )}
+        <div className="grow">
+          <SearchInput
+            placeholder="Search entries"
+            value={search}
+            onChange={(val) => { setSearch(val); setCurrentPage(1); }}
+            isClientSide
+          />
+        </div>
+        <button type="button" onClick={() => setIsAddOpen(true)} className="primary-btn">
+          <Plus size={18} /> Add entry
+        </button>
       </div>
 
-      {/* Pagination Controls */}
-      <JournalPagination 
-        activePage={activePage} 
-        totalPages={totalPages} 
-        setCurrentPage={setCurrentPage} 
-      />
+      <div className="entries two">
+        {paginatedEntries.map(entry => (
+          <JournalEntryCard key={entry.id} entry={entry} category={category} onClick={setSelectedEntry} />
+        ))}
+      </div>
+      {paginatedEntries.length === 0 && <p className="empty">No entries for this time.</p>}
+      <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
       {/* MODALS */}
       {mounted && (

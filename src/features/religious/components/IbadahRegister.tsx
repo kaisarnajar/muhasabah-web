@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { ScrollText, Calendar, Plus } from 'lucide-react';
-import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
+import { Plus } from 'lucide-react';
+import PeriodPicker, { PERIODS } from '@/components/ui/PeriodPicker';
 import IbadahDetailModal from './IbadahDetailModal';
+import DayMosaic from './DayMosaic';
 import TodayTrackerModal from './TodayTrackerModal';
 import { getSpiritualTodayData } from '@/features/religious/actions';
 import { formatQuranMemorization, type HistoryRecord } from '@/features/religious/stats';
@@ -19,7 +20,6 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
   const [registerFilter, setRegisterFilter] = useState<Period>('all');
   const [registerCustomStart, setRegisterCustomStart] = useState<string>('');
   const [registerCustomEnd, setRegisterCustomEnd] = useState<string>('');
-  const [isRegisterCustomRangeOpen, setIsRegisterCustomRangeOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedHistoryIndex, setSelectedHistoryIndex] = useState<number | null>(null);
   const [selectedYear, setSelectedYear] = useState<string>('all');
@@ -76,332 +76,93 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
 
   return (
     <>
-      <div className="card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <ScrollText color="var(--c-primary)" size={24} />
-            <h2 className="text-headline-md" style={{ margin: 0, fontWeight: 700 }}>Ibadah Register</h2>
-          </div>
+      <div className="section-head">
+        <h2>Past days</h2>
+        <span style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+          {initialHistory.length > 0 && (
+            <PeriodPicker
+              options={PERIODS}
+              value={registerFilter}
+              onChange={period => { setRegisterFilter(period as Period); setCurrentPage(1); }}
+              start={registerCustomStart}
+              end={registerCustomEnd}
+              onDates={(start, end) => {
+                setRegisterCustomStart(start);
+                setRegisterCustomEnd(end);
+                setRegisterFilter('custom');
+                setCurrentPage(1);
+              }}
+              years={availableYears}
+              year={selectedYear}
+              onYear={year => {
+                setSelectedYear(year);
+                if (year !== 'all') setRegisterFilter('all');
+                setCurrentPage(1);
+              }}
+            />
+          )}
           <button
+            type="button"
+            className="secondary-btn"
             onClick={() => {
               setIsAddingPastDay(true);
               const yesterday = new Date();
               yesterday.setDate(yesterday.getDate() - 1);
               setPastDayDate(getLocalDateString(yesterday));
             }}
-            className="secondary-btn"
           >
-            <Plus size={18} /> Add Past Day
+            <Plus size={18} /> Fill in a day
+          </button>
+        </span>
+      </div>
+
+      {isAddingPastDay && (
+        <div className="toolbar">
+          <label style={{ fontWeight: 600 }}>
+            Which day?{' '}
+            <input
+              type="date"
+              className="search-input"
+              style={{ width: 'auto', marginLeft: '8px' }}
+              value={pastDayDate}
+              onChange={e => setPastDayDate(e.target.value)}
+              max={getTodayDateString()}
+            />
+          </label>
+          <button type="button" className="primary-btn" onClick={handleStartAddingPastDay} disabled={!pastDayDate || isLoadingNew}>
+            {isLoadingNew ? 'Opening…' : 'Continue'}
+          </button>
+          <button type="button" className="text-btn" onClick={() => { setIsAddingPastDay(false); setPastDayDate(''); }}>
+            Cancel
           </button>
         </div>
+      )}
 
-        {isAddingPastDay && (
-          <div 
-            style={{ 
-              marginBottom: '24px', 
-              padding: '20px 24px', 
-              borderRadius: '16px', 
-              border: '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)', 
-              background: 'linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 8%, transparent) 0%, color-mix(in srgb, var(--c-primary) 2%, transparent) 100%)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div 
-                style={{ 
-                  width: '36px', height: '36px', borderRadius: '10px', 
-                  backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)', 
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  color: 'var(--c-primary)' 
-                }}
-              >
-                <Calendar size={18} />
-              </div>
-              <div>
-                <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: 'var(--c-on-surface)' }}>Log a Past Day</h3>
-                <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Select a previous date to enter missing ibadah records.</p>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
-              <div style={{ position: 'relative', flex: 1, minWidth: '200px', maxWidth: '300px' }}>
-                <input 
-                  type="date" 
-                  value={pastDayDate}
-                  onChange={(e) => setPastDayDate(e.target.value)}
-                  max={getTodayDateString()}
-                  style={{ 
-                    width: '100%',
-                    padding: '10px 14px', 
-                    borderRadius: '12px', 
-                    border: '1px solid var(--c-outline-variant)', 
-                    backgroundColor: 'var(--c-surface)', 
-                    color: 'var(--c-on-surface)',
-                    fontSize: '14px',
-                    fontWeight: 500,
-                    outline: 'none',
-                    boxShadow: 'var(--shadow-sm)'
-                  }}
-                />
-              </div>
-              <button 
-                onClick={handleStartAddingPastDay} 
-                disabled={!pastDayDate || isLoadingNew}
-                className="primary-btn" style={{
-                  cursor: (!pastDayDate || isLoadingNew) ? 'not-allowed' : 'pointer',
-                  opacity: (!pastDayDate || isLoadingNew) ? 0.7 : 1,
-                }}
-              >
-                {isLoadingNew ? 'Loading...' : 'Continue'}
-              </button>
-              <button 
-                onClick={() => { setIsAddingPastDay(false); setPastDayDate(''); }}
-                style={{ 
-                  padding: '10px 16px', 
-                  borderRadius: '12px', 
-                  border: '1px solid var(--c-outline-variant)', 
-                  backgroundColor: 'var(--c-surface-container-high)', 
-                  cursor: 'pointer', 
-                  color: 'var(--c-on-surface)', 
-                  fontWeight: 650,
-                  fontSize: '14px',
-                  transition: 'all 0.2s'
-                }}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        )}
-
-        {initialHistory.length === 0 ? (
-          <p className="text-on-surface-variant" style={{ margin: 0 }}>No ibadah records saved yet. Start tracking today&apos;s worship to build your register.</p>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {/* Filter Tabs */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-              {[
-                { id: 'day', label: 'Today' },
-                { id: 'week', label: 'This Week' },
-                { id: 'month', label: 'This Month' },
-                { id: 'year', label: 'This Year' },
-                { id: 'all', label: 'All Time' },
-                { id: 'custom', label: 'Custom Range' },
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => {
-                    if (tab.id === 'custom') {
-                      setIsRegisterCustomRangeOpen(true);
-                      return;
-                    }
-                    setRegisterFilter(tab.id as typeof registerFilter);
-                    setCurrentPage(1);
-                  }}
-                  style={{
-                    padding: '6px 14px',
-                    borderRadius: '20px',
-                    fontWeight: 600,
-                    fontSize: '13px',
-                    backgroundColor: registerFilter === tab.id ? 'var(--c-primary)' : 'var(--c-surface-container-high)',
-                    color: registerFilter === tab.id ? 'var(--c-on-primary)' : 'var(--c-on-surface-variant)',
-                    border: 'none',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                  }}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Year Selector */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', marginBottom: '8px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>YEAR WISE</span>
-                <select
-                  value={selectedYear}
-                  onChange={(e) => {
-                    setSelectedYear(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  className="search-input"
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: '8px',
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    border: '1px solid var(--c-outline-variant)',
-                    backgroundColor: 'var(--c-surface)',
-                    color: 'var(--c-on-surface)',
-                    outline: 'none',
-                    minWidth: '120px'
-                  }}
-                >
-                  <option value="all">All Years</option>
-                  {availableYears.map(yr => (
-                    <option key={yr} value={yr}>{yr}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {isRegisterCustomRangeOpen && (
-              <CustomDateRangeDialog
-                initialStartDate={registerCustomStart}
-                initialEndDate={registerCustomEnd}
-                onClose={() => setIsRegisterCustomRangeOpen(false)}
-                onApply={(startDate, endDate) => {
-                  setRegisterCustomStart(startDate);
-                  setRegisterCustomEnd(endDate);
-                  setRegisterFilter('custom');
-                  setCurrentPage(1);
-                  setIsRegisterCustomRangeOpen(false);
-                }}
-              />
-            )}
-
-            {filteredHistory.length === 0 ? (
-              <p className="text-on-surface-variant" style={{ margin: '20px 0', textAlign: 'center' }}>No records found for this filter.</p>
-            ) : (
-              <div className="spiritual-history-grid">
-                {paginatedHistory.map((record, index) => {
-                  const globalIndex = (activePage - 1) * PAGE_SIZE + index;
-                  const recordDate = new Date(record.date);
-                  const dateStrLocal = getLocalDateString(record.date, 'UTC');
-                  const todayStrLocal = getTodayDateString();
-                  const isToday = dateStrLocal === todayStrLocal;
-                  const shortDate = recordDate.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-                  const completionRate = record.totalCount > 0 ? (record.completedCount / record.totalCount) * 100 : 0;
-
-                  return (
-                    <div
-                      key={globalIndex}
-                      className="card"
-                      style={{
-                        padding: 0,
-                        overflow: 'hidden',
-                        border: isToday ? '1px solid var(--c-primary)' : '1px solid var(--c-outline-variant)',
-                        boxShadow: isToday ? 'var(--shadow-sm)' : 'var(--shadow-sm)',
-                      }}
-                    >
-                      <div
-                        onClick={() => setSelectedHistoryIndex(globalIndex)}
-                        style={{
-                          padding: '20px',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '14px',
-                          backgroundColor: isToday ? 'var(--c-surface-container-high)' : 'var(--c-surface)',
-                          userSelect: 'none',
-                          transition: 'background-color 0.2s ease',
-                          height: '100%',
-                          justifyContent: 'space-between',
-                        }}
-                        className="accordion-header"
-                      >
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <Calendar size={16} color={isToday ? 'var(--c-primary)' : 'var(--c-on-surface-variant)'} />
-                            <span className="text-label-sm" style={{ fontWeight: 700, color: 'var(--c-on-surface)', whiteSpace: 'nowrap' }}>
-                              {isToday ? `Today (${shortDate})` : shortDate}
-                            </span>
-                          </div>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span className="text-label-sm text-on-surface-variant" style={{ fontWeight: 600 }}>
-                              {record.completedCount} / {record.totalCount}
-                            </span>
-                            <span
-                              className="text-label-sm"
-                              style={{
-                                backgroundColor: completionRate === 100 ? 'var(--c-primary-container)' : 'var(--c-primary-container)',
-                                color: completionRate === 100 ? 'var(--c-on-primary-container)' : 'var(--c-primary)',
-                                padding: '2px 8px',
-                                borderRadius: '12px',
-                                fontWeight: 700,
-                              }}
-                            >
-                              {Math.round(completionRate)}%
-                            </span>
-                          </div>
-                          {record.quranMemorization && (
-                            <div style={{ 
-                              fontSize: '13px', 
-                              color: 'var(--c-primary)', 
-                              fontWeight: 600, 
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              gap: '4px',
-                              marginTop: '2px',
-                              textOverflow: 'ellipsis',
-                              overflow: 'hidden',
-                              whiteSpace: 'nowrap'
-                            }}>
-                              <ScrollText size={12} />
-                              <span>{formatQuranMemorization(record.quranMemorization)}</span>
-                            </div>
-                          )}
-                          {record.otherActivities && (
-                            <div style={{ 
-                              fontSize: '13px', 
-                              color: 'var(--c-on-surface-variant)', 
-                              fontWeight: 600, 
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              gap: '4px',
-                              marginTop: '2px',
-                              textOverflow: 'ellipsis',
-                              overflow: 'hidden',
-                              whiteSpace: 'nowrap'
-                            }}>
-                              <Plus size={12} color="var(--c-primary)" />
-                              <span>{record.otherActivities}</span>
-                            </div>
-                          )}
-                          {record.shortcomings && (
-                            <div style={{ 
-                              fontSize: '13px', 
-                              color: 'var(--c-error)', 
-                              fontWeight: 600, 
-                              display: 'flex', 
-                              alignItems: 'center', 
-                              gap: '4px',
-                              marginTop: '2px',
-                              textOverflow: 'ellipsis',
-                              overflow: 'hidden',
-                              whiteSpace: 'nowrap'
-                            }}>
-                              <span className="material-symbols-outlined" style={{ fontSize: '13px' }}>error</span>
-                              <span>{record.shortcomings}</span>
-                            </div>
-                          )}
-                        </div>
-
-                        <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--c-surface-container-highest)', borderRadius: '3px', overflow: 'hidden' }}>
-                          <div
-                            style={{
-                              width: `${completionRate}%`,
-                              height: '100%',
-                              backgroundColor: completionRate === 100 ? 'var(--c-primary)' : 'var(--c-primary)',
-                              transition: 'width 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                            }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            {/* Pagination Controls */}
-            <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
-          </div>
-        )}
+      <div className="entries two">
+        {paginatedHistory.map((record, index) => {
+          const notes = [formatQuranMemorization(record.quranMemorization), record.otherActivities, record.shortcomings].filter(Boolean);
+          const isToday = getLocalDateString(record.date, 'UTC') === getTodayDateString();
+          return (
+            <button
+              key={String(record.date)}
+              type="button"
+              className="entry"
+              onClick={() => setSelectedHistoryIndex((activePage - 1) * PAGE_SIZE + index)}
+            >
+              <span className="entry-main">
+                <span className="entry-title">
+                  {isToday ? 'Today' : new Date(record.date).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}
+                </span>
+                {notes.length > 0 && <span className="entry-sub clamp" style={{ WebkitLineClamp: 1 }}>{notes.join(', ')}</span>}
+              </span>
+              <DayMosaic habits={record.habits} />
+              <span className="entry-end" style={{ minWidth: '44px' }}>{record.completedCount}/{record.totalCount}</span>
+            </button>
+          );
+        })}
       </div>
+      {filteredHistory.length === 0 && <p className="empty">No days saved for this time.</p>}
+      <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
 
       <IbadahDetailModal
         selectedRecord={selectedRecord}

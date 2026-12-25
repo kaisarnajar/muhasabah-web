@@ -19,9 +19,9 @@ export function AddGoalForm({ activeCategory }: { activeCategory: GoalCategory |
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="primary-btn" style={{ marginBottom: '24px' }}
+        className="primary-btn"
       >
-        <Plus size={20} /> Create New Goal
+        <Plus size={20} /> Add goal
       </button>
 
       {isOpen && mounted && createPortal(

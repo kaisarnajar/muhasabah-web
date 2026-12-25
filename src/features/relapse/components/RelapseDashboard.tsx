@@ -5,24 +5,15 @@ import { RelapseLog } from '@prisma/client';
 import { addRelapseLog, updateRelapseLog, deleteRelapseLog } from '@/features/relapse/actions';
 import { useToast } from '@/context/ToastContext';
 import { matchesFilterTab } from '@/lib/period';
-import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
+import PeriodPicker, { FILTER_TABS } from '@/components/ui/PeriodPicker';
 
 // Subcomponents
 import RelapseHeatmap from './RelapseHeatmap';
 import StreakAndActionBlock from './StreakAndActionBlock';
-import FilterSection from './FilterSection';
 import LogList from './LogList';
 import LogFormModal from './LogFormModal';
 import ViewLogModal from './ViewLogModal';
 
-const FILTER_TABS = [
-  { id: 'TODAY', label: 'Today' },
-  { id: 'WEEK', label: 'This Week' },
-  { id: 'MONTH', label: 'This Month' },
-  { id: 'YEAR', label: 'This Year' },
-  { id: 'ALL', label: 'All Time' },
-  { id: 'CUSTOM', label: 'Custom Range' },
-];
 
 export default function RelapseDashboard({ initialLogs }: { initialLogs: RelapseLog[] }) {
   const { showToast } = useToast();
@@ -31,7 +22,6 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
   const [customEnd, setCustomEnd] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [mounted, setMounted] = useState(false);
-  const [isCustomRangeOpen, setIsCustomRangeOpen] = useState(false);
 
   // Modals state
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -109,15 +99,6 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
     }
   };
 
-  const handleFilterChange = (newPeriod: string) => {
-    if (newPeriod === 'CUSTOM') {
-      setIsCustomRangeOpen(true);
-      return;
-    }
-    setFilterPeriod(newPeriod);
-    setCurrentPage(1);
-  };
-
   // Filter logs by period
   const filteredLogs = initialLogs.filter(log => {
     const d = new Date(log.date);
@@ -145,28 +126,22 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
       {/* Heatmap calendar */}
       <RelapseHeatmap initialLogs={initialLogs} />
 
-      {/* Filter and Count Section */}
-      <FilterSection 
-        filterTabs={FILTER_TABS}
-        filterPeriod={filterPeriod} 
-        handleFilterChange={handleFilterChange} 
-        filteredLogsCount={filteredLogs.length} 
-      />
-
-      {isCustomRangeOpen && (
-        <CustomDateRangeDialog
-          initialStartDate={customStart}
-          initialEndDate={customEnd}
-          onClose={() => setIsCustomRangeOpen(false)}
-          onApply={(startDate, endDate) => {
-            setCustomStart(startDate);
-            setCustomEnd(endDate);
+      <div className="toolbar" style={{ marginBottom: '8px' }}>
+        <PeriodPicker
+          options={FILTER_TABS}
+          value={filterPeriod}
+          onChange={period => { setFilterPeriod(period); setCurrentPage(1); }}
+          start={customStart}
+          end={customEnd}
+          onDates={(start, end) => {
+            setCustomStart(start);
+            setCustomEnd(end);
             setFilterPeriod('CUSTOM');
             setCurrentPage(1);
-            setIsCustomRangeOpen(false);
           }}
         />
-      )}
+        <span className="text-on-surface-variant num">{filteredLogs.length} logged</span>
+      </div>
 
       {/* List of logs */}
       <LogList 
