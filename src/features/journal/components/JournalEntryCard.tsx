@@ -5,6 +5,7 @@ import { JournalEntry, JournalCategory } from '@prisma/client';
 import { Calendar, GraduationCap, MapPin, Pin, BookOpenText } from 'lucide-react';
 import { getWorkTypeStyle, getSubjectColor, getMiscActivityStyle } from './utils';
 import { togglePinJournalEntry } from '@/features/journal/actions';
+import { clampLines } from '@/components/ui/clampLines';
 import { useToast } from '@/context/ToastContext';
 
 interface Props {
@@ -29,6 +30,26 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
       setIsPinning(false);
     }
   };
+
+  const text = (lines: number, style: React.CSSProperties) => (
+    <p
+      className="text-body-md"
+      style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6, margin: 0, ...clampLines(lines), wordBreak: 'break-word', ...style }}
+    >
+      {entry.content}
+    </p>
+  );
+  const shortText = text(3, { color: 'var(--c-on-surface-variant)', fontSize: '13px' });
+  const longText = text(4, { color: 'var(--c-on-surface)', fontWeight: 500 });
+
+  const footer = (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
+      <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
+      <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
+        {new Date(entry.date || entry.createdAt).toLocaleDateString()}
+      </span>
+    </div>
+  );
 
   const renderCardContent = () => {
     if (category === 'OFFICE') {
@@ -61,29 +82,13 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
             </div>
           )}
 
-          <p className="text-body-md" style={{ 
-            whiteSpace: 'pre-wrap', 
-            lineHeight: 1.6, 
-            margin: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            display: '-webkit-box',
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: 'vertical',
-            wordBreak: 'break-word',
-            color: 'var(--c-on-surface-variant)',
-            fontSize: '13px'
-          }}>{entry.content}</p>
+          {shortText}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
-            <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-            <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
-              {new Date(entry.date || entry.createdAt).toLocaleDateString()}
-            </span>
-          </div>
+          {footer}
         </div>
       );
-    } else if (category === 'LEARNING') {
+    } else if (category === 'LEARNING' || category === 'RELIGIOUS') {
+      const TopicIcon = category === 'LEARNING' ? GraduationCap : BookOpenText;
       const colors = entry.subject ? getSubjectColor(entry.subject) : null;
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
@@ -117,88 +122,12 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
                 General
               </span>
             )}
-            <GraduationCap size={16} color="var(--c-primary)" style={{ opacity: 0.8 }} />
+            <TopicIcon size={16} color="var(--c-primary)" style={{ opacity: 0.8 }} />
           </div>
 
-          <p className="text-body-md" style={{ 
-            whiteSpace: 'pre-wrap', 
-            lineHeight: 1.6, 
-            margin: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            display: '-webkit-box',
-            WebkitLineClamp: 4,
-            WebkitBoxOrient: 'vertical',
-            wordBreak: 'break-word',
-            color: 'var(--c-on-surface)',
-            fontWeight: 500
-          }}>{entry.content}</p>
+          {longText}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
-            <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-            <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
-              {new Date(entry.date || entry.createdAt).toLocaleDateString()}
-            </span>
-          </div>
-        </div>
-      );
-    } else if (category === 'RELIGIOUS') {
-      const colors = entry.subject ? getSubjectColor(entry.subject) : null;
-      return (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingRight: '20px' }}>
-            {entry.subject ? (
-              <span style={{ 
-                fontSize: '11px', 
-                fontWeight: 700, 
-                padding: '4px 10px', 
-                borderRadius: '20px', 
-                backgroundColor: colors?.bg,
-                color: colors?.text,
-                border: `1.5px solid ${colors?.border}`,
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em'
-              }}>
-                {entry.subject}
-              </span>
-            ) : (
-              <span style={{ 
-                fontSize: '11px', 
-                fontWeight: 600, 
-                padding: '4px 10px', 
-                borderRadius: '20px', 
-                backgroundColor: 'var(--c-surface-container-highest)',
-                color: 'var(--c-on-surface-variant)',
-                border: '1px solid var(--c-outline-variant)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em'
-              }}>
-                General
-              </span>
-            )}
-            <BookOpenText size={16} color="var(--c-primary)" style={{ opacity: 0.8 }} />
-          </div>
-
-          <p className="text-body-md" style={{ 
-            whiteSpace: 'pre-wrap', 
-            lineHeight: 1.6, 
-            margin: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            display: '-webkit-box',
-            WebkitLineClamp: 4,
-            WebkitBoxOrient: 'vertical',
-            wordBreak: 'break-word',
-            color: 'var(--c-on-surface)',
-            fontWeight: 500
-          }}>{entry.content}</p>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
-            <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-            <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
-              {new Date(entry.date || entry.createdAt).toLocaleDateString()}
-            </span>
-          </div>
+          {footer}
         </div>
       );
     } else if (category === 'MISC') {
@@ -246,53 +175,17 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
             </div>
           )}
 
-          {/* Description */}
-          <p className="text-body-md" style={{ 
-            whiteSpace: 'pre-wrap', 
-            lineHeight: 1.6, 
-            margin: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            display: '-webkit-box',
-            WebkitLineClamp: 3,
-            WebkitBoxOrient: 'vertical',
-            wordBreak: 'break-word',
-            color: 'var(--c-on-surface-variant)',
-            fontSize: '13px'
-          }}>{entry.content}</p>
+          {shortText}
 
-          {/* Footer */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
-            <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-            <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
-              {new Date(entry.date || entry.createdAt).toLocaleDateString()}
-            </span>
-          </div>
+          {footer}
         </div>
       );
     } else {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', height: '100%' }}>
-          <p className="text-body-md" style={{ 
-            whiteSpace: 'pre-wrap', 
-            lineHeight: 1.6, 
-            margin: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            display: '-webkit-box',
-            WebkitLineClamp: 4,
-            WebkitBoxOrient: 'vertical',
-            wordBreak: 'break-word',
-            color: 'var(--c-on-surface)',
-            fontWeight: 500
-          }}>{entry.content}</p>
+          {longText}
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '10px', marginTop: 'auto' }}>
-            <Calendar size={12} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-            <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
-              {new Date(entry.date || entry.createdAt).toLocaleDateString()}
-            </span>
-          </div>
+          {footer}
         </div>
       );
     }
