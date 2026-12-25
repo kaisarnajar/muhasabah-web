@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Sun, Sunrise, Briefcase, Dumbbell, BookOpen, Moon, Clock, BedDouble, Home } from 'lucide-react';
+import { formatClockTime } from '@/lib/dateUtils';
 
 interface TimetableData {
   wakeUpTime: string;
@@ -13,14 +14,6 @@ interface TimetableData {
   maghribToIsha: string;
   ishaTillSleep: string;
   sleepTime: string;
-}
-
-function formatTime(t: string) {
-  if (!t) return '';
-  const [h, m] = t.split(':').map(Number);
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  const hour = h % 12 || 12;
-  return `${hour}:${String(m).padStart(2, '0')} ${ampm}`;
 }
 
 function timeToMinutes(t: string) {
@@ -52,7 +45,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
 
   // Extract prayer times safely (Aladhan API sometimes returns "05:12 (IST)", so we substring)
   const getPT = (name: string) => prayerTimes?.[name] ? timeToMinutes(prayerTimes[name].substring(0, 5)) : null;
-  const getPTFmt = (name: string) => prayerTimes?.[name] ? formatTime(prayerTimes[name].substring(0, 5)) : null;
+  const getPTFmt = (name: string) => prayerTimes?.[name] ? formatClockTime(prayerTimes[name].substring(0, 5)) : null;
 
   const fajrMin = getPT('Fajr') || wakeMin + 45;
   const sunriseMin = getPT('Sunrise') || depMin - 90;
@@ -101,7 +94,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       key: 'wakeup',
       icon: <Sun size={16} />,
       label: 'Wake Up',
-      time: formatTime(timetable.wakeUpTime),
+      time: formatClockTime(timetable.wakeUpTime),
       desc: 'Wake up and prepare for the day',
       color: '#f59e0b',
       startMin: wakeMin,
@@ -125,7 +118,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       key: 'wakeup',
       icon: <Sun size={16} />,
       label: 'Wake Up',
-      time: formatTime(timetable.wakeUpTime),
+      time: formatClockTime(timetable.wakeUpTime),
       desc: 'Wake up and prepare for Fajr',
       color: '#f59e0b',
       startMin: wakeMin,
@@ -169,7 +162,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       key: 'morning-routine',
       icon: <BookOpen size={16} />,
       label: 'Morning Routine',
-      time: getPTFmt('Sunrise') ? `${getPTFmt('Sunrise')} – ${formatTime(timetable.officeDeparture)}` : `Sunrise – ${formatTime(timetable.officeDeparture)}`,
+      time: getPTFmt('Sunrise') ? `${getPTFmt('Sunrise')} – ${formatClockTime(timetable.officeDeparture)}` : `Sunrise – ${formatClockTime(timetable.officeDeparture)}`,
       desc: timetable.sunriseTillOffice,
       color: '#10b981',
       startMin: gym === 'AFTER_FAJR' ? sunriseMin + 60 : sunriseMin,
@@ -189,7 +182,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       key: 'office',
       icon: <Briefcase size={16} />,
       label: 'Office',
-      time: `${formatTime(timetable.officeDeparture)} – ${formatTime(timetable.officeReturn)}`,
+      time: `${formatClockTime(timetable.officeDeparture)} – ${formatClockTime(timetable.officeReturn)}`,
       desc: 'Professional work commitments',
       color: '#6366f1',
       startMin: depMin,
@@ -199,7 +192,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       key: 'return',
       icon: <Home size={16} />,
       label: 'Back Home',
-      time: formatTime(timetable.officeReturn),
+      time: formatClockTime(timetable.officeReturn),
       desc: 'Arrived back home',
       color: '#0ea5e9',
       startMin: retMin,
@@ -269,7 +262,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       key: 'isha-end-time',
       icon: <Moon size={16} />,
       label: 'Isha End Time',
-      time: formatTime(ishaEndStr),
+      time: formatClockTime(ishaEndStr),
       desc: 'End of Isha time (Exact half of Sunset to Fajr)',
       color: '#ec4899',
       startMin: ishaEndMin - 10,
@@ -299,7 +292,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
       key: 'sleep',
       icon: <BedDouble size={16} />,
       label: 'Sleep',
-      time: formatTime(timetable.sleepTime),
+      time: formatClockTime(timetable.sleepTime),
       desc: 'Rest & recovery',
       color: '#0ea5e9',
       startMin: sleepMin,
@@ -321,7 +314,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           {prayerTimes && (
             <span style={{ fontSize: '12px', fontWeight: 700, color: '#ec4899', backgroundColor: 'rgba(236,72,153,0.1)', padding: '4px 12px', borderRadius: '20px', border: '1px solid rgba(236,72,153,0.3)' }}>
-              🌙 Isha Ends: {formatTime(ishaEndStr)}
+              🌙 Isha Ends: {formatClockTime(ishaEndStr)}
             </span>
           )}
           {activeSlot && (
@@ -332,7 +325,7 @@ export default function TimetableDashboardCard({ timetable, prayerTimes }: { tim
           {currentTime && (
             <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-primary)', display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: 'var(--c-primary-container)', padding: '4px 12px', borderRadius: '20px' }}>
               <span style={{ width: '6px', height: '6px', backgroundColor: 'var(--c-primary)', borderRadius: '50%', display: 'inline-block' }} />
-              {formatTime(currentTime)}
+              {formatClockTime(currentTime)}
             </span>
           )}
         </div>

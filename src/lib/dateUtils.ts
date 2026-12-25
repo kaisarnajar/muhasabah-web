@@ -69,3 +69,12 @@ export function formatDateForDisplay(
 
   return new Intl.DateTimeFormat('en-US', { ...options, timeZone: tz }).format(date);
 }
+
+/** Shows a 24-hour HH:MM time as 5:30 AM. */
+export function formatClockTime(t: string): string {
+  if (!t) return '';
+  const [h, m] = t.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const hour = h % 12 || 12;
+  return `${hour}:${String(m).padStart(2, '0')} ${ampm}`;
+}

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { updateTimeTable, updateUserLocation, updateCalculationMethod, updateAsrTiming } from '@/features/timetable/actions';
 import { useToast } from '@/context/ToastContext';
 import { Sun, Briefcase, Home, Dumbbell, BookOpen, Moon, Clock, Sunrise, MapPin, X } from 'lucide-react';
+import { formatClockTime } from '@/lib/dateUtils';
 
 interface TimetableFormProps {
   initialData: {
@@ -64,14 +65,6 @@ const gymOptions = [
     badge: 'Evening',
   },
 ];
-
-function formatTime(t: string) {
-  if (!t) return '';
-  const [h, m] = t.split(':').map(Number);
-  const ampm = h >= 12 ? 'PM' : 'AM';
-  const hour = h % 12 || 12;
-  return `${hour}:${String(m).padStart(2, '0')} ${ampm}`;
-}
 
 function TimeInput({ name, label, icon, defaultValue, required = true }: {
   name: string; label: string; icon: React.ReactNode; defaultValue: string; required?: boolean;
@@ -456,7 +449,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
                   {item.label}
                 </span>
                 <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--c-on-surface)' }}>
-                  {(item.key === 'asrTiming' || item.key === 'gymPreference') ? item.val : formatTime(item.val)}
+                  {(item.key === 'asrTiming' || item.key === 'gymPreference') ? item.val : formatClockTime(item.val)}
                 </span>
               </div>
             </div>

@@ -181,6 +181,53 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
     });
   };
 
+  const pagination = (
+    <>
+      <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
+        Showing {((currentPage - 1) * PAGE_SIZE) + 1} to {Math.min(currentPage * PAGE_SIZE, filteredSessions.length)} of {filteredSessions.length} sessions
+      </span>
+
+      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <button
+          disabled={currentPage <= 1}
+          onClick={() => setCurrentPage((prev) => prev - 1)}
+          className="primary-btn"
+          style={{
+            padding: '8px 16px',
+            borderRadius: '8px',
+            backgroundColor: currentPage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
+            color: currentPage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
+            opacity: currentPage <= 1 ? 0.5 : 1,
+            cursor: currentPage <= 1 ? 'not-allowed' : 'pointer',
+            boxShadow: 'none',
+            fontSize: '13px',
+            fontWeight: 600
+          }}
+        >
+          Previous
+        </button>
+        <button
+          disabled={currentPage >= totalPages}
+          onClick={() => setCurrentPage((prev) => prev + 1)}
+          className="primary-btn"
+          style={{
+            padding: '8px 16px',
+            borderRadius: '8px',
+            backgroundColor: currentPage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
+            color: currentPage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
+            opacity: currentPage >= totalPages ? 0.5 : 1,
+            cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer',
+            boxShadow: 'none',
+            fontSize: '13px',
+            fontWeight: 600
+          }}
+        >
+          Next
+        </button>
+      </div>
+    </>
+  );
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', width: '100%' }}>
       
@@ -366,144 +413,142 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
             {paginatedSessions.length > 0 ? (
-              paginatedSessions.map((session) => {
-                return (
-                  <div
-                    key={session.id}
-                    className="card"
-                    style={{
-                      padding: '20px',
-                      borderRadius: '16px',
-                      border: '1.5px solid var(--c-outline-variant)',
-                      backgroundColor: 'var(--c-surface-container-low)',
-                      transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '16px',
-                      position: 'relative',
-                      overflow: 'hidden'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.transform = 'translateY(-4px)';
-                      e.currentTarget.style.borderColor = 'var(--c-primary)';
-                      e.currentTarget.style.boxShadow = '0 8px 24px rgba(191,145,41,0.14)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.transform = 'none';
-                      e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
-                      e.currentTarget.style.boxShadow = 'none';
-                    }}
-                  >
-                    {/* Header Row: Category Badge + Actions */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                      <span style={{
-                        fontSize: '10px',
-                        fontWeight: 700,
-                        padding: '4px 10px',
-                        borderRadius: '20px',
-                        backgroundColor: 'rgba(212, 175, 55, 0.15)',
-                        color: 'var(--c-primary)',
-                        border: '1.5px solid rgba(212, 175, 55, 0.35)',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em'
-                      }}>
-                        FOCUS SESSION
-                      </span>
-
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <button
-                          onClick={() => handleOpenEditModal(session)}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            color: 'var(--c-on-surface-variant)',
-                            cursor: 'pointer',
-                            padding: '4px',
-                            borderRadius: '6px',
-                            opacity: 0.7,
-                            transition: 'all 0.2s'
-                          }}
-                          onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--c-primary)'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = 'var(--c-on-surface-variant)'; }}
-                          title="Edit session label"
-                        >
-                          <Pencil size={15} />
-                        </button>
-                        <button
-                          onClick={() => handleDelete(session.id)}
-                          disabled={deletingId === session.id}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            color: 'var(--c-on-surface-variant)',
-                            cursor: 'pointer',
-                            padding: '4px',
-                            borderRadius: '6px',
-                            opacity: deletingId === session.id ? 0.3 : 0.7,
-                            transition: 'all 0.2s'
-                          }}
-                          onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--c-error)'; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = 'var(--c-on-surface-variant)'; }}
-                          title="Delete session"
-                        >
-                          <Trash2 size={15} />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Main Task Title & Duration */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                      <h4 style={{
-                        margin: 0,
-                        fontSize: '15px',
-                        fontWeight: 700,
-                        color: 'var(--c-on-surface)',
-                        lineHeight: 1.4,
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        wordBreak: 'break-word'
-                      }}>
-                        {session.label || 'General Focus Session'}
-                      </h4>
-
-                      <div>
-                        <span style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '6px',
-                          padding: '4px 10px',
-                          borderRadius: '12px',
-                          backgroundColor: 'var(--c-primary-container)',
-                          color: 'var(--c-on-primary-container)',
-                          fontWeight: 700,
-                          fontSize: '12px'
-                        }}>
-                          ⏱️ {session.duration} mins
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Footer Row: Date & Time */}
-                    <div style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      borderTop: '1px solid var(--c-outline-variant)',
-                      paddingTop: '12px',
-                      marginTop: 'auto'
+              paginatedSessions.map((session) => (
+                <div
+                  key={session.id}
+                  className="card"
+                  style={{
+                    padding: '20px',
+                    borderRadius: '16px',
+                    border: '1.5px solid var(--c-outline-variant)',
+                    backgroundColor: 'var(--c-surface-container-low)',
+                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '16px',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-4px)';
+                    e.currentTarget.style.borderColor = 'var(--c-primary)';
+                    e.currentTarget.style.boxShadow = '0 8px 24px rgba(191,145,41,0.14)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'none';
+                    e.currentTarget.style.borderColor = 'var(--c-outline-variant)';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  {/* Header Row: Category Badge + Actions */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                    <span style={{
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      padding: '4px 10px',
+                      borderRadius: '20px',
+                      backgroundColor: 'rgba(212, 175, 55, 0.15)',
+                      color: 'var(--c-primary)',
+                      border: '1.5px solid rgba(212, 175, 55, 0.35)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em'
                     }}>
-                      <Calendar size={13} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
-                      <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
-                        {formatDate(session.completedAt)}
+                      FOCUS SESSION
+                    </span>
+
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <button
+                        onClick={() => handleOpenEditModal(session)}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'var(--c-on-surface-variant)',
+                          cursor: 'pointer',
+                          padding: '4px',
+                          borderRadius: '6px',
+                          opacity: 0.7,
+                          transition: 'all 0.2s'
+                        }}
+                        onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--c-primary)'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = 'var(--c-on-surface-variant)'; }}
+                        title="Edit session label"
+                      >
+                        <Pencil size={15} />
+                      </button>
+                      <button
+                        onClick={() => handleDelete(session.id)}
+                        disabled={deletingId === session.id}
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: 'var(--c-on-surface-variant)',
+                          cursor: 'pointer',
+                          padding: '4px',
+                          borderRadius: '6px',
+                          opacity: deletingId === session.id ? 0.3 : 0.7,
+                          transition: 'all 0.2s'
+                        }}
+                        onMouseEnter={(e) => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--c-error)'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.opacity = '0.7'; e.currentTarget.style.color = 'var(--c-on-surface-variant)'; }}
+                        title="Delete session"
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Main Task Title & Duration */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    <h4 style={{
+                      margin: 0,
+                      fontSize: '15px',
+                      fontWeight: 700,
+                      color: 'var(--c-on-surface)',
+                      lineHeight: 1.4,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      wordBreak: 'break-word'
+                    }}>
+                      {session.label || 'General Focus Session'}
+                    </h4>
+
+                    <div>
+                      <span style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '4px 10px',
+                        borderRadius: '12px',
+                        backgroundColor: 'var(--c-primary-container)',
+                        color: 'var(--c-on-primary-container)',
+                        fontWeight: 700,
+                        fontSize: '12px'
+                      }}>
+                        ⏱️ {session.duration} mins
                       </span>
                     </div>
                   </div>
-                );
-              })
+
+                  {/* Footer Row: Date & Time */}
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    borderTop: '1px solid var(--c-outline-variant)',
+                    paddingTop: '12px',
+                    marginTop: 'auto'
+                  }}>
+                    <Calendar size={13} color="var(--c-on-surface-variant)" style={{ opacity: 0.7 }} />
+                    <span className="text-label-sm text-on-surface-variant" style={{ textTransform: 'none', fontWeight: 600, fontSize: '11px' }}>
+                      {formatDate(session.completedAt)}
+                    </span>
+                  </div>
+                </div>
+              ))
             ) : (
               <div className="card" style={{ gridColumn: '1 / -1', padding: '50px 20px', textAlign: 'center', color: 'var(--c-on-surface-variant)', borderRadius: '20px' }}>
                 <Clock size={36} style={{ margin: '0 auto 12px auto', opacity: 0.4 }} />
@@ -516,48 +561,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
           {/* Pagination Controls for Cards */}
           {totalPages > 1 && (
             <div className="card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', borderRadius: '16px', flexWrap: 'wrap', gap: '12px' }}>
-              <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
-                Showing {((currentPage - 1) * PAGE_SIZE) + 1} to {Math.min(currentPage * PAGE_SIZE, filteredSessions.length)} of {filteredSessions.length} sessions
-              </span>
-
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                <button
-                  disabled={currentPage <= 1}
-                  onClick={() => setCurrentPage((prev) => prev - 1)}
-                  className="primary-btn"
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    backgroundColor: currentPage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
-                    color: currentPage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
-                    opacity: currentPage <= 1 ? 0.5 : 1,
-                    cursor: currentPage <= 1 ? 'not-allowed' : 'pointer',
-                    boxShadow: 'none',
-                    fontSize: '13px',
-                    fontWeight: 600
-                  }}
-                >
-                  Previous
-                </button>
-                <button
-                  disabled={currentPage >= totalPages}
-                  onClick={() => setCurrentPage((prev) => prev + 1)}
-                  className="primary-btn"
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    backgroundColor: currentPage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
-                    color: currentPage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
-                    opacity: currentPage >= totalPages ? 0.5 : 1,
-                    cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer',
-                    boxShadow: 'none',
-                    fontSize: '13px',
-                    fontWeight: 600
-                  }}
-                >
-                  Next
-                </button>
-              </div>
+              {pagination}
             </div>
           )}
         </div>
@@ -648,48 +652,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
           {/* Pagination Controls for Table */}
           {totalPages > 1 && (
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 20px', borderTop: '1px solid var(--c-outline-variant)', flexWrap: 'wrap', gap: '12px' }}>
-              <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>
-                Showing {((currentPage - 1) * PAGE_SIZE) + 1} to {Math.min(currentPage * PAGE_SIZE, filteredSessions.length)} of {filteredSessions.length} sessions
-              </span>
-
-              <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                <button
-                  disabled={currentPage <= 1}
-                  onClick={() => setCurrentPage((prev) => prev - 1)}
-                  className="primary-btn"
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    backgroundColor: currentPage <= 1 ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
-                    color: currentPage <= 1 ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
-                    opacity: currentPage <= 1 ? 0.5 : 1,
-                    cursor: currentPage <= 1 ? 'not-allowed' : 'pointer',
-                    boxShadow: 'none',
-                    fontSize: '13px',
-                    fontWeight: 600
-                  }}
-                >
-                  Previous
-                </button>
-                <button
-                  disabled={currentPage >= totalPages}
-                  onClick={() => setCurrentPage((prev) => prev + 1)}
-                  className="primary-btn"
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    backgroundColor: currentPage >= totalPages ? 'var(--c-surface-container-lowest)' : 'var(--c-surface-container-high)',
-                    color: currentPage >= totalPages ? 'var(--c-on-surface-variant)' : 'var(--c-on-surface)',
-                    opacity: currentPage >= totalPages ? 0.5 : 1,
-                    cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer',
-                    boxShadow: 'none',
-                    fontSize: '13px',
-                    fontWeight: 600
-                  }}
-                >
-                  Next
-                </button>
-              </div>
+              {pagination}
             </div>
           )}
         </div>
