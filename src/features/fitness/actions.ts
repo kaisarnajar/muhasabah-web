@@ -2,11 +2,10 @@
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 
 export async function getFitnessLogs() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.fitnessLog.findMany({
     where: { userId: user.id },
@@ -28,8 +27,7 @@ export async function addFitnessLog(
   setsCount: number | null = null,
   repsCount: number | null = null
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!activity) throw new Error('Activity type is required.');
   if (duration <= 0) throw new Error('Duration must be greater than 0.');
@@ -64,8 +62,7 @@ export async function editFitnessLog(
   setsCount: number | null = null,
   repsCount: number | null = null
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!activity) throw new Error('Activity type is required.');
   if (duration <= 0) throw new Error('Duration must be greater than 0.');
@@ -88,8 +85,7 @@ export async function editFitnessLog(
 }
 
 export async function deleteFitnessLog(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.fitnessLog.deleteMany({
     where: { id, userId: user.id },

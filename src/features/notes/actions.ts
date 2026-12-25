@@ -2,7 +2,7 @@
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 
 /** The folder must be the user's own: ids come from the client. */
 async function assertOwnFolder(userId: number, folderId: number | null | undefined) {
@@ -14,8 +14,7 @@ async function assertOwnFolder(userId: number, folderId: number | null | undefin
 // ── Folders ──────────────────────────────────────────────────────────────────
 
 export async function getNoteFolders() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.noteFolder.findMany({
     where: { userId: user.id },
@@ -24,8 +23,7 @@ export async function getNoteFolders() {
 }
 
 export async function addNoteFolder(name: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
@@ -37,8 +35,7 @@ export async function addNoteFolder(name: string) {
 }
 
 export async function renameNoteFolder(id: number, name: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
@@ -50,8 +47,7 @@ export async function renameNoteFolder(id: number, name: string) {
 }
 
 export async function deleteNoteFolder(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   // Notes inside become unfiled (folderId set to null via SetNull cascade)
   await prisma.noteFolder.deleteMany({ where: { id, userId: user.id } });
@@ -61,8 +57,7 @@ export async function deleteNoteFolder(id: number) {
 // ── Notes ─────────────────────────────────────────────────────────────────────
 
 export async function getNotes() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.note.findMany({
     where: { userId: user.id },
@@ -75,8 +70,7 @@ export async function addNote(
   content: string,
   folderId?: number | null,
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title.trim() || !content.trim()) {
     throw new Error('Title and content are required.');
@@ -102,8 +96,7 @@ export async function updateNote(
   content: string,
   folderId?: number | null,
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title.trim() || !content.trim()) {
     throw new Error('Title and content are required.');
@@ -123,8 +116,7 @@ export async function updateNote(
 }
 
 export async function deleteNote(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.note.deleteMany({
     where: { id, userId: user.id },
@@ -133,8 +125,7 @@ export async function deleteNote(id: number) {
 }
 
 export async function togglePinNote(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const note = await prisma.note.findFirst({
     where: { id, userId: user.id }

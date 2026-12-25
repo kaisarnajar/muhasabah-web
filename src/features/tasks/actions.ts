@@ -2,13 +2,12 @@
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 import { addDays, getTodayDateString, parseLocalDate } from '@/lib/dateUtils';
 
 // --- DAILY TASKS ---
 export async function getDailyTasks(dateStr: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const targetDate = new Date(dateStr);
   return await prisma.dailyTask.findMany({
@@ -18,8 +17,7 @@ export async function getDailyTasks(dateStr: string) {
 }
 
 export async function addDailyTask(formData: FormData) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const title = formData.get('title') as string;
   const dateStr = formData.get('date') as string;
@@ -50,8 +48,7 @@ export async function addDailyTask(formData: FormData) {
 }
 
 export async function toggleDailyTask(id: number, currentState: boolean) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.dailyTask.updateMany({
     where: { id, userId: user.id },
@@ -61,8 +58,7 @@ export async function toggleDailyTask(id: number, currentState: boolean) {
 }
 
 export async function deleteDailyTask(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.dailyTask.deleteMany({
     where: { id, userId: user.id },
@@ -72,8 +68,7 @@ export async function deleteDailyTask(id: number) {
 
 // --- WEEKEND TASKS ---
 export async function getWeekendTasks() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.weekendTask.findMany({
     where: { userId: user.id },
@@ -83,8 +78,7 @@ export async function getWeekendTasks() {
 }
 
 export async function addWeekendTask(title: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title) throw new Error('Title is required.');
   
@@ -96,8 +90,7 @@ export async function addWeekendTask(title: string) {
 }
 
 export async function deleteWeekendTask(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.weekendTask.deleteMany({
     where: { id, userId: user.id },
@@ -106,8 +99,7 @@ export async function deleteWeekendTask(id: number) {
 }
 
 export async function updateWeekendTaskStatus(id: number, status: string, weekStartDateStr: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const weekendTask = await prisma.weekendTask.findFirst({
     where: { id, userId: user.id }
@@ -147,8 +139,7 @@ export async function updateWeekendTaskStatus(id: number, status: string, weekSt
 
 // --- RECURRING TRACKERS ---
 export async function getRecurringTrackers() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.recurringTracker.findMany({
     where: { userId: user.id },
@@ -157,8 +148,7 @@ export async function getRecurringTrackers() {
 }
 
 export async function addRecurringTracker(title: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title.trim()) throw new Error('Title is required.');
   const created = await prisma.recurringTracker.create({
@@ -169,8 +159,7 @@ export async function addRecurringTracker(title: string) {
 }
 
 export async function updateRecurringLastDone(id: number, dateValueStr: string | null) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const lastDone = dateValueStr ? new Date(dateValueStr) : null;
   await prisma.recurringTracker.updateMany({
@@ -181,8 +170,7 @@ export async function updateRecurringLastDone(id: number, dateValueStr: string |
 }
 
 export async function deleteRecurringTracker(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.recurringTracker.deleteMany({
     where: { id, userId: user.id },

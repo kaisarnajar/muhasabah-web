@@ -373,6 +373,14 @@ export const MONTH_DETAILS: Record<number, IslamicMonthDetail> = {
   }
 };
 
+export type EventStatus = 'TODAY' | 'IN_1_DAY' | 'IN_2_DAYS';
+
+export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
+  TODAY: 'Today',
+  IN_1_DAY: 'Tomorrow',
+  IN_2_DAYS: 'In 2 Days',
+};
+
 /**
   * Calculate upcoming Islamic events within a target window of days (e.g. 2 days ahead, 1 day ahead, today)
   * taking into account the user's custom Hijri offset.
@@ -382,8 +390,8 @@ export function getUpcomingIslamicEvents(
   offsetDays: number = 0,
   maxWindowDays: number = 2,
   timeZone: string = 'Asia/Kolkata'
-): { event: IslamicEvent; status: 'TODAY' | 'IN_1_DAY' | 'IN_2_DAYS'; targetDate: Date }[] {
-  const results: { event: IslamicEvent; status: 'TODAY' | 'IN_1_DAY' | 'IN_2_DAYS'; targetDate: Date }[] = [];
+): { event: IslamicEvent; status: EventStatus; targetDate: Date }[] {
+  const results: { event: IslamicEvent; status: EventStatus; targetDate: Date }[] = [];
   const seenEventIds = new Set<string>();
 
   // Check offset for today (0 days ahead), tomorrow (1 day ahead), and 2 days ahead

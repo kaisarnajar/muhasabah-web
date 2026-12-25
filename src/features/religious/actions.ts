@@ -3,13 +3,12 @@
 import prisma from '@/lib/prisma';
 import { isDefaultSpiritualHabit, mergeHistoryHabits, PRAYER_HABIT_NAMES, sortSpiritualHabits, OPTIONAL_HABIT_NAMES } from '@/lib/spiritualHabits';
 import { revalidatePath } from 'next/cache';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 import { parseLocalDate, getLocalDateString } from '@/lib/dateUtils';
 import { ensureDefaultSpiritualHabits } from './queries';
 
 export async function getSpiritualHabits() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const habits = await prisma.spiritualHabit.findMany({
     where: { userId: user.id },
@@ -19,15 +18,13 @@ export async function getSpiritualHabits() {
 }
 
 export async function seedDefaultSpiritualHabits() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await ensureDefaultSpiritualHabits(user.id);
 }
 
 export async function addSpiritualHabit(name: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const trimmed = name.trim();
   if (!trimmed) throw new Error('Habit name cannot be empty.');
@@ -40,8 +37,7 @@ export async function addSpiritualHabit(name: string) {
 }
 
 export async function deleteSpiritualHabit(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const habit = await prisma.spiritualHabit.findUnique({
     where: { id },
@@ -63,8 +59,7 @@ export async function deleteSpiritualHabit(id: number) {
 }
 
 export async function getSpiritualTodayData(dateStr: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const date = parseLocalDate(dateStr);
 
@@ -100,8 +95,7 @@ export async function getSpiritualTodayData(dateStr: string) {
 }
 
 export async function toggleSpiritualHabit(dateStr: string, habitId: number, currentCompleted: boolean) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const habit = await prisma.spiritualHabit.findFirst({
     where: { id: habitId, userId: user.id }
@@ -132,8 +126,7 @@ export async function toggleSpiritualHabit(dateStr: string, habitId: number, cur
 }
 
 export async function setPrayerStatus(dateStr: string, habitId: number, status: 'NONE' | 'INDIVIDUAL' | 'JAMAAT') {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const habit = await prisma.spiritualHabit.findUnique({
     where: { id: habitId },
@@ -158,8 +151,7 @@ export async function setPrayerStatus(dateStr: string, habitId: number, status: 
 }
 
 export async function updateQuranMemorization(dateStr: string, notes: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const date = parseLocalDate(dateStr);
 
@@ -179,8 +171,7 @@ export async function updateQuranMemorization(dateStr: string, notes: string) {
 }
 
 export async function updateOtherActivities(dateStr: string, notes: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const date = parseLocalDate(dateStr);
 
@@ -205,8 +196,7 @@ export async function saveSpiritualDayData(
   otherActivities: string,
   shortcomings: string
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const date = parseLocalDate(dateStr);
 
@@ -255,8 +245,7 @@ export async function saveSpiritualDayData(
 }
 
 export async function updateShortcomings(dateStr: string, notes: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const date = parseLocalDate(dateStr);
 
@@ -276,8 +265,7 @@ export async function updateShortcomings(dateStr: string, notes: string) {
 }
 
 export async function getSpiritualHistory() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const logs = await prisma.spiritualHabitLog.findMany({
     where: { habit: { userId: user.id } },

@@ -2,11 +2,10 @@
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 
 export async function getFocusSessions() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.focusSession.findMany({
     where: { userId: user.id },
@@ -15,8 +14,7 @@ export async function getFocusSessions() {
 }
 
 export async function addFocusSession(duration: number, label?: string | null) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!duration || duration <= 0) {
     throw new Error('Focus duration must be greater than 0 minutes.');
@@ -36,8 +34,7 @@ export async function addFocusSession(duration: number, label?: string | null) {
 }
 
 export async function deleteFocusSession(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.focusSession.deleteMany({
     where: {
@@ -50,8 +47,7 @@ export async function deleteFocusSession(id: number) {
 }
 
 export async function updateFocusSessionLabel(id: number, label: string | null) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.focusSession.updateMany({
     where: {

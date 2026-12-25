@@ -3,11 +3,10 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { JournalCategory } from '@prisma/client';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 
 export async function getJournalEntries(category?: JournalCategory) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.journalEntry.findMany({
     where: {
@@ -19,8 +18,7 @@ export async function getJournalEntries(category?: JournalCategory) {
 }
 
 export async function addJournalEntry(formData: FormData) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const content = formData.get('content') as string;
   const categoryStr = formData.get('category') as string;
@@ -62,8 +60,7 @@ export async function addJournalEntry(formData: FormData) {
 }
 
 export async function deleteJournalEntry(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.journalEntry.deleteMany({
     where: { id, userId: user.id },
@@ -88,8 +85,7 @@ export async function editJournalEntry(
   tag?: string | null,
   dateStr?: string | null
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.journalEntry.updateMany({
     where: { id, userId: user.id },
@@ -114,8 +110,7 @@ export async function editJournalEntry(
 }
 
 export async function togglePinJournalEntry(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const entry = await prisma.journalEntry.findFirst({
     where: { id, userId: user.id }

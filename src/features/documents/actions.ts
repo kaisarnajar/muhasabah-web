@@ -2,7 +2,7 @@
 
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 
 /** The folder must be the user's own: ids come from the client. */
 async function assertOwnFolder(userId: number, folderId: number | null | undefined) {
@@ -14,8 +14,7 @@ async function assertOwnFolder(userId: number, folderId: number | null | undefin
 // ── Folders ──────────────────────────────────────────────────────────────────
 
 export async function getDocumentFolders() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.documentFolder.findMany({
     where: { userId: user.id },
@@ -24,8 +23,7 @@ export async function getDocumentFolders() {
 }
 
 export async function addDocumentFolder(name: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
@@ -37,8 +35,7 @@ export async function addDocumentFolder(name: string) {
 }
 
 export async function renameDocumentFolder(id: number, name: string) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
@@ -50,8 +47,7 @@ export async function renameDocumentFolder(id: number, name: string) {
 }
 
 export async function deleteDocumentFolder(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   // Documents inside become unfiled (folderId set to null via SetNull cascade)
   await prisma.documentFolder.deleteMany({ where: { id, userId: user.id } });
@@ -61,8 +57,7 @@ export async function deleteDocumentFolder(id: number) {
 // ── Documents ─────────────────────────────────────────────────────────────────
 
 export async function getDocuments() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.document.findMany({
     where: { userId: user.id },
@@ -76,8 +71,7 @@ export async function addDocument(
   notes: string | null,
   folderId?: number | null,
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title.trim()) throw new Error('Title is required.');
   if (!link.trim()) throw new Error('Link is required.');
@@ -106,8 +100,7 @@ export async function updateDocument(
   notes: string | null,
   folderId?: number | null,
 ) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title.trim()) throw new Error('Title is required.');
   if (!link.trim()) throw new Error('Link is required.');
@@ -128,8 +121,7 @@ export async function updateDocument(
 }
 
 export async function deleteDocument(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.document.deleteMany({ where: { id, userId: user.id } });
   revalidatePath('/documents');

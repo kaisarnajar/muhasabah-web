@@ -3,7 +3,7 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { GoalCategory, GoalPriority } from '@prisma/client';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 
 async function assertOwnGoal(userId: number, goalId: number) {
   const goal = await prisma.goal.findFirst({ where: { id: goalId, userId }, select: { id: true } });
@@ -11,8 +11,7 @@ async function assertOwnGoal(userId: number, goalId: number) {
 }
 
 export async function getGoals() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.goal.findMany({
     where: { userId: user.id },
@@ -21,8 +20,7 @@ export async function getGoals() {
 }
 
 export async function addGoal(formData: FormData) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const title = formData.get('title') as string;
   const targetDateStr = formData.get('targetDate') as string;
@@ -49,8 +47,7 @@ export async function addGoal(formData: FormData) {
 }
 
 export async function toggleGoal(id: number, currentState: boolean) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.goal.updateMany({
     where: { id, userId: user.id },
@@ -64,8 +61,7 @@ export async function toggleGoal(id: number, currentState: boolean) {
 }
 
 export async function updateGoalProgress(id: number, progress: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.goal.updateMany({
     where: { id, userId: user.id },
@@ -79,8 +75,7 @@ export async function updateGoalProgress(id: number, progress: number) {
 }
 
 export async function editGoal(id: number, formData: FormData) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const title = formData.get('title') as string;
   const targetDateStr = formData.get('targetDate') as string;
@@ -107,8 +102,7 @@ export async function editGoal(id: number, formData: FormData) {
 }
 
 export async function deleteGoal(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.goal.deleteMany({
     where: { id, userId: user.id },
@@ -118,8 +112,7 @@ export async function deleteGoal(id: number) {
 }
 
 export async function setTopGoalNote(title: string, description: string | null, goalId?: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (goalId && goalId > 0) await assertOwnGoal(user.id, goalId);
 
@@ -156,8 +149,7 @@ export async function setTopGoalNote(title: string, description: string | null, 
 }
 
 export async function selectExistingTopGoal(goalId: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (goalId > 0) await assertOwnGoal(user.id, goalId);
 

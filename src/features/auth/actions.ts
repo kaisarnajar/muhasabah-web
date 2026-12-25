@@ -1,5 +1,6 @@
 'use server';
 
+import { cache } from 'react';
 import prisma from '@/lib/prisma';
 import { hashPassword, createSession, destroySession, getSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
@@ -73,10 +74,13 @@ export async function logoutAction() {
   redirect('/login');
 }
 
+/** The layout, the page and its queries all ask for the user: one page load reads it once. */
+const findUser = cache((id: number) => prisma.user.findUnique({ where: { id } }));
+
 export async function getAuthenticatedUser() {
   const session = await getSession();
   if (!session) return null;
-  const user = await prisma.user.findUnique({ where: { id: session.userId } });
+  const user = await findUser(session.userId);
   // Mobile tokens live for 30 days, so removing an email from the allow-list must end them at once.
   if (user && session.source === 'mobile' && !isEmailAuthorized(user.email)) return null;
   return user;

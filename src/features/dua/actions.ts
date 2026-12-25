@@ -3,11 +3,10 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { DuaCategory } from '@prisma/client';
-import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 
 export async function getDuas() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   return await prisma.dua.findMany({
     where: { userId: user.id },
@@ -16,8 +15,7 @@ export async function getDuas() {
 }
 
 export async function addDua(title: string, content: string, translation: string | null, category: DuaCategory) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title.trim() || !content.trim()) {
     throw new Error('Title and content are required.');
@@ -37,8 +35,7 @@ export async function addDua(title: string, content: string, translation: string
 }
 
 export async function updateDua(id: number, title: string, content: string, translation: string | null, category: DuaCategory) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   if (!title.trim() || !content.trim()) {
     throw new Error('Title and content are required.');
@@ -57,8 +54,7 @@ export async function updateDua(id: number, title: string, content: string, tran
 }
 
 export async function deleteDua(id: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.dua.deleteMany({
     where: { id, userId: user.id },

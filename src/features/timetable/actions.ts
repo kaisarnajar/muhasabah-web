@@ -3,12 +3,12 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
+import { requireUser } from '@/features/auth/requireUser';
 import { getTodayDateString } from '@/lib/dateUtils';
 import { fetchPrayerDays } from './queries';
 
 export async function updateTimeTable(formData: FormData) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   const updateData: Record<string, string> = {};
   const fields = [
@@ -48,8 +48,7 @@ export async function updateTimeTable(formData: FormData) {
 }
 
 export async function updateUserLocation(latitude: number, longitude: number, locationName: string | null) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.user.update({
     where: { id: user.id },
@@ -63,8 +62,7 @@ export async function updateUserLocation(latitude: number, longitude: number, lo
 }
 
 export async function updateCalculationMethod(methodId: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.user.update({
     where: { id: user.id },
@@ -78,8 +76,7 @@ export async function updateCalculationMethod(methodId: number) {
 }
 
 export async function updateAsrTiming(school: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.user.update({
     where: { id: user.id },
@@ -93,8 +90,7 @@ export async function updateAsrTiming(school: number) {
 }
 
 export async function updateHijriOffset(offset: number) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
+  const user = await requireUser();
 
   await prisma.user.update({
     where: { id: user.id },
