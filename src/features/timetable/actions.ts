@@ -4,24 +4,13 @@ import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 import { getTodayDateString } from '@/lib/dateUtils';
+import { fetchPrayerDays, getOrCreateTimeTable } from './queries';
 
 export async function getTimeTable() {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
 
-  let timetable = await prisma.timeTable.findUnique({
-    where: { userId: user.id }
-  });
-
-  if (!timetable) {
-    timetable = await prisma.timeTable.create({
-      data: {
-        userId: user.id
-      }
-    });
-  }
-
-  return timetable;
+  return await getOrCreateTimeTable(user.id);
 }
 
 export async function updateTimeTable(formData: FormData) {
@@ -127,27 +116,8 @@ export async function updateHijriOffset(offset: number) {
 
 export async function getPrayerTimesAndMaghribStatus() {
   const user = await getAuthenticatedUser();
-  if (!user || !user.latitude || !user.longitude) {
-    return { prayerTimes: null, timezone: null };
-  }
+  const days = user && await fetchPrayerDays(user, getTodayDateString());
+  if (!days?.length) return { prayerTimes: null, timezone: null };
 
-  const todayStr = getTodayDateString();
-  let prayerTimes = null;
-  let timezone = null;
-
-  try {
-    const method = user.calculationMethod ?? 1;
-    const school = user.asrTiming ?? 0;
-    const res = await fetch(`https://api.aladhan.com/v1/timings/${todayStr}?latitude=${user.latitude}&longitude=${user.longitude}&method=${method}&school=${school}`, { next: { revalidate: 3600 } });
-    const data = await res.json();
-    if (data && data.data && data.data.timings) {
-      prayerTimes = data.data.timings;
-      timezone = data.data.meta?.timezone;
-    }
-  } catch (e) {
-    console.error('Failed to fetch prayer times', e);
-  }
-
-  return { prayerTimes, timezone };
+  return { prayerTimes: days[0].timings, timezone: days[0].timezone };
 }
-
