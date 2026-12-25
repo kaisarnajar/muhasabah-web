@@ -1,11 +1,11 @@
 import { getAuthenticatedUser } from '@/features/auth/actions';
-import prisma from '@/lib/prisma';
 import TimetableForm from "@/features/timetable/components/TimetableForm";
 import TimetableDashboardCard from '@/components/dashboard/TimetableDashboardCard';
 import HijriDateDisplay from '@/components/ui/HijriDateDisplay';
 import { CalendarRange } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import { getPrayerTimesAndMaghribStatus } from '@/features/timetable/actions';
+import { getOrCreateTimeTable } from '@/features/timetable/queries';
 
 export default async function TimetablePage() {
   const sessionUser = await getAuthenticatedUser();
@@ -13,31 +13,22 @@ export default async function TimetablePage() {
     redirect('/login');
   }
 
-  const [timetable, user, prayerTimesData] = await Promise.all([
-    prisma.timeTable.findUnique({
-      where: { userId: sessionUser.id }
-    }).then(async (t) => {
-      if (!t) {
-        return await prisma.timeTable.create({
-          data: { userId: sessionUser.id }
-        });
-      }
-      return t;
-    }),
-    prisma.user.findUnique({ where: { id: sessionUser.id } }),
+  const user = sessionUser;
+  const [timetable, prayerTimesData] = await Promise.all([
+    getOrCreateTimeTable(user.id),
     getPrayerTimesAndMaghribStatus()
   ]);
 
   const { prayerTimes } = prayerTimesData;
-  const baseOffset = user?.hijriOffset ?? 0;
+  const baseOffset = user.hijriOffset ?? 0;
 
   const initialData = {
     ...timetable,
-    latitude: user?.latitude || null,
-    longitude: user?.longitude || null,
-    locationName: user?.locationName || null,
-    calculationMethod: user?.calculationMethod ?? 1,
-    asrTiming: user?.asrTiming ?? 0,
+    latitude: user.latitude || null,
+    longitude: user.longitude || null,
+    locationName: user.locationName || null,
+    calculationMethod: user.calculationMethod ?? 1,
+    asrTiming: user.asrTiming ?? 0,
   };
 
   return (

@@ -3,6 +3,7 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
+import { addDays, getTodayDateString, parseLocalDate } from '@/lib/dateUtils';
 
 // --- DAILY TASKS ---
 export async function getDailyTasks(dateStr: string) {
@@ -20,10 +21,7 @@ export async function getFlexibleTasks() {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
+  const tomorrow = parseLocalDate(addDays(getTodayDateString(), 1));
 
   return await prisma.dailyTask.findMany({
     where: {
@@ -52,14 +50,9 @@ export async function addDailyTask(formData: FormData) {
   if (dateStr && dateStr.trim() !== '') {
     targetDate = new Date(dateStr);
   } else if (category === 'TODAY') {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    targetDate = today;
+    targetDate = parseLocalDate(getTodayDateString());
   } else if (category === 'TOMORROW') {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    tomorrow.setHours(0, 0, 0, 0);
-    targetDate = tomorrow;
+    targetDate = parseLocalDate(addDays(getTodayDateString(), 1));
   }
 
   const created = await prisma.dailyTask.create({
