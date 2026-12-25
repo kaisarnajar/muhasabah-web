@@ -2,12 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import { Plus, Search, Edit2, Calendar, Clock, X, FolderOpen, ChevronRight, FolderPlus, Pin } from 'lucide-react';
-import { addNote, updateNote, deleteNote, deleteNoteFolder, togglePinNote } from '@/features/notes/actions';
+import { addNote, updateNote, deleteNote, addNoteFolder, deleteNoteFolder, renameNoteFolder, togglePinNote } from '@/features/notes/actions';
 import DeleteConfirmButton from '@/components/ui/DeleteConfirmButton';
 import { useToast } from '@/context/ToastContext';
 import { Note, NoteFolder } from '@prisma/client';
-import NoteFolderCard from './NoteFolderCard';
-import NoteFolderModal from './NoteFolderModal';
+import FolderCard from '@/components/ui/FolderCard';
+import FolderModal from '@/components/ui/FolderModal';
 
 export default function NotesDashboard({ initialNotes, initialFolders }: { initialNotes: Note[], initialFolders: NoteFolder[] }) {
   const [search, setSearch] = useState('');
@@ -217,7 +217,8 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
       {activeFolderId === null && initialFolders.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', marginBottom: '28px' }}>
           {initialFolders.map(folder => (
-            <NoteFolderCard
+            <FolderCard
+              itemLabel="note"
               key={folder.id}
               folder={folder}
               count={countInFolder(folder.id)}
@@ -529,7 +530,9 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
       )}
 
       {/* FOLDER CREATION / RENAME MODAL */}
-      <NoteFolderModal
+      <FolderModal
+        onAdd={addNoteFolder}
+        onRename={renameNoteFolder}
         isOpen={isFolderModalOpen}
         onClose={() => {
           setIsFolderModalOpen(false);

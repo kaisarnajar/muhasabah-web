@@ -3,17 +3,18 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
-import { NoteFolder } from '@prisma/client';
-import { addNoteFolder, renameNoteFolder } from '@/features/notes/actions';
 import { useToast } from '@/context/ToastContext';
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  editingFolder: NoteFolder | null;
+  editingFolder: { id: number; name: string } | null;
+  onAdd: (name: string) => Promise<unknown>;
+  onRename: (id: number, name: string) => Promise<unknown>;
 }
 
-export default function NoteFolderModal({ isOpen, onClose, editingFolder }: Props) {
+/** Creates or renames a folder of notes, books or documents. */
+export default function FolderModal({ isOpen, onClose, editingFolder, onAdd, onRename }: Props) {
   const { showToast } = useToast();
   const [folderName, setFolderName] = useState('');
   const [loading, setLoading] = useState(false);
@@ -38,10 +39,10 @@ export default function NoteFolderModal({ isOpen, onClose, editingFolder }: Prop
     setLoading(true);
     try {
       if (editingFolder) {
-        await renameNoteFolder(editingFolder.id, folderName);
+        await onRename(editingFolder.id, folderName);
         showToast('Folder renamed.', 'success');
       } else {
-        await addNoteFolder(folderName);
+        await onAdd(folderName);
         showToast('Folder created.', 'success');
       }
       onClose();

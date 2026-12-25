@@ -2,15 +2,15 @@
 
 import { useState } from 'react';
 import { Plus, Search, FolderOpen, ChevronRight, FolderPlus } from 'lucide-react';
-import { deleteBook, deleteBookFolder } from '@/features/books/actions';
+import { deleteBook, addBookFolder, deleteBookFolder, renameBookFolder } from '@/features/books/actions';
 import { useToast } from '@/context/ToastContext';
 import { Book, BookFolder } from '@prisma/client';
 
-import BookFolderModal from './BookFolderModal';
+import FolderModal from '@/components/ui/FolderModal';
 import BookFormModal from './BookFormModal';
 import BookViewerModal from './BookViewerModal';
 import BookCard from './BookCard';
-import BookFolderCard from './BookFolderCard';
+import FolderCard from '@/components/ui/FolderCard';
 
 interface Props {
   initialBooks: Book[];
@@ -150,7 +150,7 @@ export default function BooksDashboard({ initialBooks, initialFolders }: Props) 
       {activeFolderId === null && initialFolders.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', marginBottom: '28px' }}>
           {initialFolders.map(folder => (
-            <BookFolderCard
+            <FolderCard
               key={folder.id}
               folder={folder}
               count={countInFolder(folder.id)}
@@ -220,7 +220,9 @@ export default function BooksDashboard({ initialBooks, initialFolders }: Props) 
         onSuccess={handleBookFormSuccess}
       />
 
-      <BookFolderModal
+      <FolderModal
+        onAdd={addBookFolder}
+        onRename={renameBookFolder}
         isOpen={isFolderFormOpen}
         onClose={() => setIsFolderFormOpen(false)}
         editingFolder={editingFolder}

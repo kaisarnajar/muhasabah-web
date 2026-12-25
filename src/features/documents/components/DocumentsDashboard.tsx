@@ -2,15 +2,15 @@
 
 import { useState } from 'react';
 import { Plus, Search, FolderOpen, ChevronRight, FolderPlus } from 'lucide-react';
-import { deleteDocument, deleteDocumentFolder } from '@/features/documents/actions';
+import { deleteDocument, addDocumentFolder, deleteDocumentFolder, renameDocumentFolder } from '@/features/documents/actions';
 import { useToast } from '@/context/ToastContext';
 import { Document, DocumentFolder } from '@prisma/client';
 
-import DocumentFolderModal from './DocumentFolderModal';
+import FolderModal from '@/components/ui/FolderModal';
 import DocumentFormModal from './DocumentFormModal';
 import DocumentViewerModal from './DocumentViewerModal';
 import DocumentCard from './DocumentCard';
-import DocumentFolderCard from './DocumentFolderCard';
+import FolderCard from '@/components/ui/FolderCard';
 
 interface Props {
   initialDocuments: Document[];
@@ -155,7 +155,7 @@ export default function DocumentsDashboard({ initialDocuments, initialFolders }:
       {activeFolderId === null && initialFolders.length > 0 && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', marginBottom: '28px' }}>
           {initialFolders.map(folder => (
-            <DocumentFolderCard
+            <FolderCard
               key={folder.id}
               folder={folder}
               count={countInFolder(folder.id)}
@@ -210,7 +210,9 @@ export default function DocumentsDashboard({ initialDocuments, initialFolders }:
       )}
 
       {/* ── Modals ── */}
-      <DocumentFolderModal
+      <FolderModal
+        onAdd={addDocumentFolder}
+        onRename={renameDocumentFolder}
         isOpen={isFolderFormOpen}
         onClose={() => setIsFolderFormOpen(false)}
         editingFolder={editingFolder}
