@@ -7,7 +7,7 @@
  * Returns a list of authorized emails parsed from the environment.
  */
 function getAuthorizedEmails(): string[] {
-  const emailsEnv = process.env.AUTHORIZED_EMAILS || process.env.ALLOWED_REGISTRATION_EMAILS || '';
+  const emailsEnv = process.env.AUTHORIZED_EMAILS || '';
   if (!emailsEnv) {
     return [];
   }
@@ -18,29 +18,10 @@ function getAuthorizedEmails(): string[] {
 }
 
 /**
- * Checks if registration mode is set to public (unrestricted).
- */
-export function isPublicRegistrationEnabled(): boolean {
-  const allowPublic = process.env.ALLOW_PUBLIC_REGISTRATION;
-  if (allowPublic === 'true') {
-    return true;
-  }
-  const regMode = process.env.REGISTRATION_MODE;
-  if (regMode === 'public') {
-    return true;
-  }
-  return false;
-}
-
-/**
  * Check if the given email is authorized to access the system.
- * If public registration is enabled, all emails are considered authorized.
+ * Without AUTHORIZED_EMAILS, nobody is.
  */
 export function isEmailAuthorized(email: string): boolean {
-  if (isPublicRegistrationEnabled()) {
-    return true;
-  }
-  
   if (!email) {
     return false;
   }

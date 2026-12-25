@@ -109,7 +109,7 @@ A comprehensive personal dashboard and self-accountability app to help you track
 
 ### 🔐 Auth & User Settings
 - Email/password authentication via `jose` JWT session cookies and `bcryptjs` password hashing
-- **Registration restrictions**: Optional email whitelist configuration via `ALLOWED_REGISTRATION_EMAILS` environment variable
+- **Registration restrictions**: Only emails listed in the `AUTHORIZED_EMAILS` environment variable can register or log in
 - Profile preferences: Edit location coordinates, Aladhan prayer calculation method, Asr shadow timing preference, and Hijri date offset
 
 ---
@@ -205,7 +205,7 @@ npm install
 
 # 2. Configure environment variables
 cp .env.example .env
-# Set DATABASE_URL and ALLOWED_REGISTRATION_EMAILS in .env
+# Set DATABASE_URL and AUTHORIZED_EMAILS in .env
 
 # 3. Push database schema
 npx prisma db push
