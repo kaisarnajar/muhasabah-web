@@ -62,7 +62,7 @@ The seed makes `test1@example.com` with a full set of data and `test2@example.co
 ## Look
 
 - Colours, fonts and shared classes are at the top of `src/app/globals.css`. Light and dark follow the device.
-- Marcellus for titles and large numbers, Hanken Grotesk for the rest, an IndoPak font for Arabic.
+- Marcellus for titles, Hanken Grotesk for numbers and the rest, an IndoPak font for Arabic.
 - Lists are plain rows with a line between them. A row opens a dialog, and editing and deleting are in there.
 - Every dialog is `Dialog`, and every form in one is `DialogForm`, which saves the fields by their names.
 - Amounts are always shown with `formatMoney`, in rupees.

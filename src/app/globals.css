@@ -91,13 +91,15 @@ button { background: none; border: none; cursor: pointer; color: inherit; font-f
 input, textarea, select { font-family: inherit; }
 :focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
 
-/* Type: Marcellus for titles and big numbers, Hanken Grotesk for the rest. */
+/* Type: Marcellus for titles, Hanken Grotesk for the rest. */
 h1, h2, h3, .display {
   font-family: var(--font-display);
   font-weight: 400 !important; /* Marcellus has one weight */
   font-synthesis: none;
 }
 h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
+/* Numbers are never in Marcellus: its zero looks like the letter O. */
+.display.num, .figures .value { font-family: var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .text-on-surface-variant { color: var(--c-on-surface-variant); }
 
 /* Header: a strip of wall with the groups, then the group's own pages */
@@ -412,7 +414,7 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
 
 /* Totals: a label over a large number, no box */
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px 40px; margin-bottom: 36px; }
-.figures .value { font-family: var(--font-display); font-size: 40px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.figures .value { font-size: 38px; line-height: 1.2; }
 .figures .note { font-size: 14px; color: var(--c-on-surface-variant); }
 @media (max-width: 640px) {
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
