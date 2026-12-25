@@ -4,6 +4,13 @@ import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 
+/** The folder must be the user's own: ids come from the client. */
+async function assertOwnFolder(userId: number, folderId: number | null | undefined) {
+  if (folderId == null) return;
+  const folder = await prisma.documentFolder.findFirst({ where: { id: folderId, userId }, select: { id: true } });
+  if (!folder) throw new Error('Folder not found.');
+}
+
 // ── Folders ──────────────────────────────────────────────────────────────────
 
 export async function getDocumentFolders() {
@@ -74,6 +81,8 @@ export async function addDocument(
   if (!title.trim()) throw new Error('Title is required.');
   if (!link.trim()) throw new Error('Link is required.');
 
+  await assertOwnFolder(user.id, folderId);
+
   await prisma.document.create({
     data: {
       title: title.trim(),
@@ -100,6 +109,8 @@ export async function updateDocument(
 
   if (!title.trim()) throw new Error('Title is required.');
   if (!link.trim()) throw new Error('Link is required.');
+
+  await assertOwnFolder(user.id, folderId);
 
   await prisma.document.updateMany({
     where: { id, userId: user.id },
