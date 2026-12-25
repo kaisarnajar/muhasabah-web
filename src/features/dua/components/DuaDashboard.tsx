@@ -6,18 +6,14 @@ import { Plus, X, Edit, Trash2, Search } from 'lucide-react';
 import { addDua, updateDua, deleteDua } from '@/features/dua/actions';
 import { useToast } from '@/context/ToastContext';
 import { Dua, DuaCategory } from '@prisma/client';
+import { isArabicText } from '@/lib/text';
+import DuaFormModal from './DuaFormModal';
 
 const CATEGORY_DETAILS: Record<DuaCategory, { label: string; bg: string; color: string }> = {
   PERSONAL: { label: 'Personal', bg: 'rgba(195, 150, 38, 0.12)', color: 'var(--c-primary)' },
   FAMILY: { label: 'Family', bg: 'rgba(54, 162, 235, 0.12)', color: '#1a73e8' },
   CAREER: { label: 'Career', bg: 'rgba(75, 192, 192, 0.12)', color: '#0f9d58' },
   GENERAL: { label: 'General', bg: 'rgba(153, 102, 255, 0.12)', color: '#8e24aa' },
-};
-
-// Helper function to check if text contains Arabic characters
-const isArabicText = (text: string) => {
-  const arabicPattern = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-  return arabicPattern.test(text);
 };
 
 export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
@@ -112,6 +108,8 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
   const totalPages = Math.ceil(filteredDuas.length / PAGE_SIZE) || 1;
   const activePage = currentPage > totalPages ? totalPages : currentPage;
   const paginatedDuas = filteredDuas.slice((activePage - 1) * PAGE_SIZE, activePage * PAGE_SIZE);
+
+  const formProps = { title, setTitle, category, setCategory, content, setContent, translation, setTranslation, loading };
 
   return (
     <div>
@@ -293,80 +291,8 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
         </div>
       )}
 
-      {/* ADD DUA MODAL */}
-      {isFormOpen && mounted && createPortal(
-        <div
-          style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '16px', backdropFilter: 'blur(4px)' }}
-          onClick={() => setIsFormOpen(false)}
-        >
-          <div className="card" style={{ width: '100%', maxWidth: '500px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', boxShadow: 'var(--shadow-lg)' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700 }}>Add Supplication / Dua</h3>
-              <button onClick={() => setIsFormOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--c-on-surface-variant)' }}><X size={20} /></button>
-            </div>
-            
-            <form onSubmit={handleAdd} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 600 }}>Title / Subject</label>
-                <input 
-                  type="text" 
-                  placeholder="e.g., Dua for Rizq, Dua for parents"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="search-input"
-                  style={{ width: '100%', borderRadius: '8px' }}
-                  required
-                />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '16px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label className="text-label-md" style={{ fontWeight: 600 }}>Category</label>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value as DuaCategory)}
-                    className="search-input"
-                    style={{ borderRadius: '8px', padding: '8px 12px' }}
-                  >
-                    <option value="PERSONAL">Personal</option>
-                    <option value="FAMILY">Family</option>
-                    <option value="CAREER">Career</option>
-                    <option value="GENERAL">General</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 600 }}>Dua Content (Arabic / Local language)</label>
-                <textarea 
-                  placeholder="Paste or write your Dua here..."
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  className="search-input"
-                  style={{ width: '100%', minHeight: '100px', borderRadius: '8px', resize: 'vertical' }}
-                  required
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 600 }}>Translation / Meaning / Notes (Optional)</label>
-                <textarea 
-                  placeholder="Write the translation or notes..."
-                  value={translation}
-                  onChange={(e) => setTranslation(e.target.value)}
-                  className="search-input"
-                  style={{ width: '100%', minHeight: '70px', borderRadius: '8px', resize: 'vertical' }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px', marginTop: '8px' }}>
-                <button type="button" onClick={() => setIsFormOpen(false)} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" className="primary-btn" disabled={loading} style={{ padding: '10px 24px', borderRadius: '8px' }}>{loading ? 'Saving...' : 'Save Dua'}</button>
-              </div>
-            </form>
-          </div>
-        </div>,
-        document.body
+      {isFormOpen && mounted && (
+        <DuaFormModal mode="add" onClose={() => setIsFormOpen(false)} onSubmit={handleAdd} {...formProps} />
       )}
 
       {/* DUA DETAILS MODAL */}
@@ -466,77 +392,8 @@ export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
         document.body
       )}
 
-      {/* EDIT DUA MODAL */}
-      {isEditOpen && selectedDua && mounted && createPortal(
-        <div
-          style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1010, padding: '16px', backdropFilter: 'blur(4px)' }}
-          onClick={() => setIsEditOpen(false)}
-        >
-          <div className="card" style={{ width: '100%', maxWidth: '500px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', boxShadow: 'var(--shadow-lg)' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700 }}>Edit Dua</h3>
-              <button onClick={() => setIsEditOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--c-on-surface-variant)' }}><X size={20} /></button>
-            </div>
-            
-            <form onSubmit={handleUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 600 }}>Title / Subject</label>
-                <input 
-                  type="text" 
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  className="search-input"
-                  style={{ width: '100%', borderRadius: '8px' }}
-                  required
-                />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '16px' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <label className="text-label-md" style={{ fontWeight: 600 }}>Category</label>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value as DuaCategory)}
-                    className="search-input"
-                    style={{ borderRadius: '8px', padding: '8px 12px' }}
-                  >
-                    <option value="PERSONAL">Personal</option>
-                    <option value="FAMILY">Family</option>
-                    <option value="CAREER">Career</option>
-                    <option value="GENERAL">General</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 600 }}>Dua Content (Arabic / Local language)</label>
-                <textarea 
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  className="search-input"
-                  style={{ width: '100%', minHeight: '100px', borderRadius: '8px', resize: 'vertical' }}
-                  required
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-md" style={{ fontWeight: 600 }}>Translation / Meaning / Notes (Optional)</label>
-                <textarea 
-                  value={translation}
-                  onChange={(e) => setTranslation(e.target.value)}
-                  className="search-input"
-                  style={{ width: '100%', minHeight: '70px', borderRadius: '8px', resize: 'vertical' }}
-                />
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '16px', marginTop: '8px' }}>
-                <button type="button" onClick={() => setIsEditOpen(false)} style={{ padding: '10px 20px', borderRadius: '8px', backgroundColor: 'transparent', color: 'var(--c-on-surface-variant)', border: '1px solid var(--c-outline-variant)', fontWeight: 600, cursor: 'pointer' }}>Cancel</button>
-                <button type="submit" className="primary-btn" disabled={loading} style={{ padding: '10px 24px', borderRadius: '8px' }}>{loading ? 'Saving...' : 'Save Changes'}</button>
-              </div>
-            </form>
-          </div>
-        </div>,
-        document.body
+      {isEditOpen && selectedDua && mounted && (
+        <DuaFormModal mode="edit" onClose={() => setIsEditOpen(false)} onSubmit={handleUpdate} {...formProps} />
       )}
     </div>
   );
