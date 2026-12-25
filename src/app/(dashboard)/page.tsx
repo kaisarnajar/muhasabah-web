@@ -6,6 +6,13 @@ import DashboardFinancialOverview from '@/components/dashboard/DashboardFinancia
 import DashboardSpiritualOverview from '@/components/dashboard/DashboardSpiritualOverview';
 import DashboardRecoveryStreakCard from '@/components/dashboard/DashboardRecoveryStreakCard';
 import DashboardLedgerOverview from '@/components/dashboard/DashboardLedgerOverview';
+import AlertBanner from '@/components/dashboard/AlertBanner';
+import {
+  SummaryBody, SummaryCard, SummaryEmpty, SummaryNote, SummaryText, SummaryTitle,
+} from '@/components/dashboard/SummaryCard';
+import { clampLines } from '@/components/ui/clampLines';
+import { EVENT_STATUS_LABELS } from '@/lib/islamicEvents';
+import { isArabicText } from '@/lib/text';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getDashboardData } from '@/features/dashboard/queries';
@@ -29,6 +36,8 @@ export default async function Dashboard() {
   } else if (recovery.streakDays) {
     streakText = `${streakDays} ${streakDays === 1 ? 'day' : 'days'} clean recovery streak. Keep going!`;
   }
+
+  const isArabicDua = isArabicText(latestDua?.content ?? '');
 
   return (
     <>
@@ -59,143 +68,33 @@ export default async function Dashboard() {
         </div>
       </div>
 
-      {/* UPCOMING ISLAMIC EVENT ALERT BANNER */}
       {upcomingIslamicEvents.length > 0 && (
-        <div 
-          className="card"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-            padding: '16px 20px',
-            borderRadius: '16px',
-            backgroundColor: 'rgba(220, 174, 46, 0.05)',
-            border: '1.5px solid rgba(220, 174, 46, 0.3)',
-            marginBottom: '24px',
-            boxShadow: 'var(--shadow-sm)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <div 
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(220, 174, 46, 0.15)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--c-primary)',
-                flexShrink: 0
-              }}
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: '20px', fontWeight: 'bold' }}>brightness_3</span>
-            </div>
-            <div style={{ flex: 1, minWidth: '200px' }}>
-              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--c-on-surface)' }}>
-                Upcoming Islamic (Hijri) Event Alert
-              </h3>
-              <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 550 }}>
-                You have {upcomingIslamicEvents.length} event{upcomingIslamicEvents.length !== 1 ? 's' : ''} upcoming within 2 days:
-              </p>
-            </div>
-
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingLeft: '48px' }}>
-            {upcomingIslamicEvents.map((item, idx) => (
-              <span 
-                key={idx}
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  backgroundColor: 'rgba(220, 174, 46, 0.15)',
-                  color: 'var(--c-primary)',
-                  padding: '4px 12px',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(220, 174, 46, 0.3)'
-                }}
-              >
-                🌙 {item.event.title} ({item.event.dayLabel} — {item.status === 'TODAY' ? 'Today' : item.status === 'IN_1_DAY' ? 'Tomorrow' : 'In 2 Days'})
-              </span>
-            ))}
-          </div>
-        </div>
+        <AlertBanner
+          tone="gold"
+          icon="brightness_3"
+          title="Upcoming Islamic (Hijri) Event Alert"
+          message={`You have ${upcomingIslamicEvents.length} event${upcomingIslamicEvents.length !== 1 ? 's' : ''} upcoming within 2 days:`}
+          items={upcomingIslamicEvents.map(({ event, status }) => `🌙 ${event.title} (${event.dayLabel} — ${EVENT_STATUS_LABELS[status]})`)}
+        />
       )}
 
-      {/* OVERDUE PERIODIC TRACKER WARNING */}
       {overdueTrackers.length > 0 && (
-        <div 
-          className="card"
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-            padding: '16px 20px',
-            borderRadius: '16px',
-            backgroundColor: 'rgba(239, 68, 68, 0.04)',
-            border: '1.5px solid rgba(239, 68, 68, 0.2)',
-            marginBottom: '24px',
-            boxShadow: 'var(--shadow-sm)'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-            <div 
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '50%',
-                backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--c-error)',
-                flexShrink: 0
-              }}
-            >
-              <span className="material-symbols-outlined" style={{ fontSize: '20px', fontWeight: 'bold' }}>warning</span>
-            </div>
-            <div style={{ flex: 1, minWidth: '200px' }}>
-              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--c-on-surface)' }}>
-                Periodic Tracker Alert
-              </h3>
-              <p style={{ margin: '2px 0 0 0', fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 550 }}>
-                You have {overdueTrackers.length} hygiene/personal care tracker{overdueTrackers.length !== 1 ? 's' : ''} that crossed the 35-day limit:
-              </p>
-            </div>
-            <Link 
-              href="/tasks" 
+        <AlertBanner
+          tone="red"
+          icon="warning"
+          title="Periodic Tracker Alert"
+          message={`You have ${overdueTrackers.length} hygiene/personal care tracker${overdueTrackers.length !== 1 ? 's' : ''} that crossed the 35-day limit:`}
+          items={overdueTrackers.map(tracker => `⚠️ ${tracker.title} (${tracker.days} days ago)`)}
+          action={
+            <Link
+              href="/tasks"
               className="primary-btn"
-              style={{ 
-                padding: '8px 16px', 
-                borderRadius: '8px', 
-                fontSize: '12px', 
-                fontWeight: 700,
-                textDecoration: 'none',
-                boxShadow: 'none'
-              }}
+              style={{ padding: '8px 16px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, textDecoration: 'none', boxShadow: 'none' }}
             >
               Update Now
             </Link>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingLeft: '48px' }}>
-            {overdueTrackers.map((tracker, idx) => (
-              <span 
-                key={idx}
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                  color: '#ef4444',
-                  padding: '4px 12px',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(239, 68, 68, 0.2)'
-                }}
-              >
-                ⚠️ {tracker.title} ({tracker.days} days ago)
-              </span>
-            ))}
-          </div>
-        </div>
+          }
+        />
       )}
 
       {/* HIJRI DATE DISPLAY */}
@@ -234,327 +133,87 @@ export default async function Dashboard() {
           recentShortcomings={recentShortcomings}
         />
 
-        {/* GOALS SUMMARY */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h4 className="text-title-sm" style={{ fontWeight: 700, color: 'var(--c-on-surface-variant)', margin: 0 }}>Latest Goal</h4>
-          <Link 
-            href="/goals"
-            className="card" 
-            style={{ 
-              padding: '16px', 
-              borderRadius: '12px', 
-              backgroundColor: 'var(--c-surface-container-high)',
-              border: '1px solid var(--c-outline-variant)',
-              textDecoration: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              flexGrow: 1,
-              justifyContent: 'center',
-              transition: 'transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease'
-            }}
-          >
-            {latestGoal ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                    {latestGoal.category} OBJECTIVE
-                  </span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px', color: 'var(--c-on-surface-variant)' }}>arrow_forward</span>
-                </div>
-                <h3 
-                  className="text-title-md" 
-                  style={{ 
-                    margin: 0, 
-                    fontWeight: 700, 
-                    color: 'var(--c-on-surface)',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap'
-                  }}
-                >
-                  {latestGoal.title}
-                </h3>
-                {latestGoal.description && (
-                  <p 
-                    style={{ 
-                      margin: 0, 
-                      lineHeight: 1.6, 
-                      fontSize: '13px',
-                      color: 'var(--c-on-surface-variant)',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 3,
-                      WebkitBoxOrient: 'vertical',
-                    }}
-                  >
-                    {latestGoal.description}
-                  </p>
-                )}
-                {latestGoal.targetDate && (
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--c-primary)', fontWeight: 700, marginTop: '4px' }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>event</span> 
-                    Deadline: {new Date(latestGoal.targetDate).toLocaleDateString()}
-                  </span>
-                )}
-              </div>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '120px' }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '32px', color: 'var(--c-on-surface-variant)' }}>target</span>
-                <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontStyle: 'italic' }}>
-                  No goals defined yet. Click to add!
-                </span>
-              </div>
-            )}
-          </Link>
-        </div>
+        <SummaryCard title="Latest Goal" href="/goals">
+          {latestGoal ? (
+            <SummaryBody label={`${latestGoal.category} OBJECTIVE`}>
+              <SummaryTitle>{latestGoal.title}</SummaryTitle>
+              {latestGoal.description && <SummaryText>{latestGoal.description}</SummaryText>}
+              {latestGoal.targetDate && (
+                <SummaryNote icon="event">Deadline: {new Date(latestGoal.targetDate).toLocaleDateString()}</SummaryNote>
+              )}
+            </SummaryBody>
+          ) : (
+            <SummaryEmpty icon="target">No goals defined yet. Click to add!</SummaryEmpty>
+          )}
+        </SummaryCard>
 
-        {/* DUA SUMMARY */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h4 className="text-title-sm" style={{ fontWeight: 700, color: 'var(--c-on-surface-variant)', margin: 0 }}>Latest Supplication</h4>
-          <Link 
-            href="/dua"
-            className="card" 
-            style={{ 
-              padding: '16px', 
-              borderRadius: '12px', 
-              backgroundColor: 'var(--c-surface-container-high)',
-              border: '1px solid var(--c-outline-variant)',
-              textDecoration: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              flexGrow: 1,
-              justifyContent: 'center',
-              transition: 'transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease'
-            }}
-          >
-            {latestDua ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                    {latestDua.category} DUA
-                  </span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px', color: 'var(--c-on-surface-variant)' }}>arrow_forward</span>
-                </div>
-                <h3 
-                  className="text-title-md" 
-                  style={{ 
-                    margin: 0, 
-                    fontWeight: 700, 
-                    color: 'var(--c-on-surface)',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap'
-                  }}
+        <SummaryCard title="Latest Supplication" href="/dua">
+          {latestDua ? (
+            <SummaryBody label={`${latestDua.category} DUA`}>
+              <SummaryTitle>{latestDua.title}</SummaryTitle>
+              <p
+                className={isArabicDua ? 'arabic-text' : ''}
+                style={{
+                  margin: 0,
+                  lineHeight: isArabicDua ? 2.3 : 1.6,
+                  whiteSpace: 'pre-wrap',
+                  wordBreak: 'break-word',
+                  direction: isArabicDua ? 'rtl' : 'ltr',
+                  textAlign: isArabicDua ? 'right' : 'left',
+                  fontFamily: isArabicDua ? 'var(--font-arabic)' : 'inherit',
+                  fontSize: isArabicDua ? '22px' : '13px',
+                  color: 'var(--c-on-surface-variant)',
+                  ...clampLines(3),
+                }}
+              >
+                {latestDua.content}
+              </p>
+              {latestDua.translation && (
+                <p
+                  className="text-label-sm"
+                  style={{ margin: 0, fontStyle: 'italic', color: 'var(--c-on-surface-variant)', opacity: 0.8, ...clampLines(1) }}
                 >
-                  {latestDua.title}
-                </h3>
-                <p 
-                  className={/[\u0600-\u06FF]/.test(latestDua.content) ? "arabic-text" : ""}
-                  style={{ 
-                    margin: 0, 
-                    lineHeight: /[\u0600-\u06FF]/.test(latestDua.content) ? 2.3 : 1.6, 
-                    whiteSpace: 'pre-wrap', 
-                    wordBreak: 'break-word',
-                    direction: /[\u0600-\u06FF]/.test(latestDua.content) ? 'rtl' : 'ltr',
-                    textAlign: /[\u0600-\u06FF]/.test(latestDua.content) ? 'right' : 'left',
-                    fontFamily: /[\u0600-\u06FF]/.test(latestDua.content) ? 'var(--font-arabic)' : 'inherit',
-                    fontSize: /[\u0600-\u06FF]/.test(latestDua.content) ? '22px' : '13px',
-                    color: 'var(--c-on-surface-variant)',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    display: '-webkit-box',
-                    WebkitLineClamp: 3,
-                    WebkitBoxOrient: 'vertical',
-                  }}
-                >
-                  {latestDua.content}
+                  {latestDua.translation}
                 </p>
-                {latestDua.translation && (
-                  <p 
-                    className="text-label-sm"
-                    style={{ 
-                      margin: 0, 
-                      fontStyle: 'italic', 
-                      color: 'var(--c-on-surface-variant)',
-                      opacity: 0.8,
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 1,
-                      WebkitBoxOrient: 'vertical',
-                    }}
-                  >
-                    {latestDua.translation}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '120px' }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '32px', color: 'var(--c-on-surface-variant)' }}>favorite</span>
-                <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontStyle: 'italic' }}>
-                  No supplications added yet. Click to add!
-                </span>
-              </div>
-            )}
-          </Link>
-        </div>
+              )}
+            </SummaryBody>
+          ) : (
+            <SummaryEmpty icon="favorite">No supplications added yet. Click to add!</SummaryEmpty>
+          )}
+        </SummaryCard>
 
-        {/* BOOK SUMMARY */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h4 className="text-title-sm" style={{ fontWeight: 700, color: 'var(--c-on-surface-variant)', margin: 0 }}>Latest Book</h4>
-          <Link 
-            href="/books"
-            className="card" 
-            style={{ 
-              padding: '16px', 
-              borderRadius: '12px', 
-              backgroundColor: 'var(--c-surface-container-high)',
-              border: '1px solid var(--c-outline-variant)',
-              textDecoration: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              flexGrow: 1,
-              justifyContent: 'center',
-              transition: 'transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease'
-            }}
-          >
-            {latestBook ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                    READING REFERENCE
-                  </span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px', color: 'var(--c-on-surface-variant)' }}>arrow_forward</span>
-                </div>
-                <h3 
-                  className="text-title-md" 
-                  style={{ 
-                    margin: 0, 
-                    fontWeight: 700, 
-                    color: 'var(--c-on-surface)',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap'
-                  }}
-                >
-                  {latestBook.title}
-                </h3>
-                {latestBook.author && (
-                  <p style={{ margin: 0, fontSize: '12px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
-                    by {latestBook.author}
-                  </p>
-                )}
-                {latestBook.notes && (
-                  <p 
-                    style={{ 
-                      margin: 0, 
-                      lineHeight: 1.6, 
-                      fontSize: '13px',
-                      color: 'var(--c-on-surface-variant)',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 3,
-                      WebkitBoxOrient: 'vertical',
-                    }}
-                  >
-                    {latestBook.notes}
-                  </p>
-                )}
-                {latestBook.driveLink && (
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--c-primary)', fontWeight: 700, marginTop: '4px' }}>
-                    <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>link</span> Google Drive Link Available
-                  </span>
-                )}
-              </div>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '120px' }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '32px', color: 'var(--c-on-surface-variant)' }}>menu_book</span>
-                <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontStyle: 'italic' }}>
-                  No books added yet. Click to add!
-                </span>
-              </div>
-            )}
-          </Link>
-        </div>
+        <SummaryCard title="Latest Book" href="/books">
+          {latestBook ? (
+            <SummaryBody label="READING REFERENCE">
+              <SummaryTitle>{latestBook.title}</SummaryTitle>
+              {latestBook.author && (
+                <p style={{ margin: 0, fontSize: '12px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
+                  by {latestBook.author}
+                </p>
+              )}
+              {latestBook.notes && <SummaryText>{latestBook.notes}</SummaryText>}
+              {latestBook.driveLink && <SummaryNote icon="link">Google Drive Link Available</SummaryNote>}
+            </SummaryBody>
+          ) : (
+            <SummaryEmpty icon="menu_book">No books added yet. Click to add!</SummaryEmpty>
+          )}
+        </SummaryCard>
 
-        {/* FITNESS SUMMARY */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h4 className="text-title-sm" style={{ fontWeight: 700, color: 'var(--c-on-surface-variant)', margin: 0 }}>Latest Fitness Activity</h4>
-          <Link 
-            href="/fitness"
-            className="card" 
-            style={{ 
-              padding: '16px', 
-              borderRadius: '12px', 
-              backgroundColor: 'var(--c-surface-container-high)',
-              border: '1px solid var(--c-outline-variant)',
-              textDecoration: 'none',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px',
-              flexGrow: 1,
-              justifyContent: 'center',
-              transition: 'transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease'
-            }}
-          >
-            {latestFitnessLog ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                    {latestFitnessLog.activity.toUpperCase()}
-                  </span>
-                  <span className="material-symbols-outlined" style={{ fontSize: '16px', color: 'var(--c-on-surface-variant)' }}>arrow_forward</span>
-                </div>
-                <h3 
-                  className="text-title-md" 
-                  style={{ 
-                    margin: 0, 
-                    fontWeight: 700, 
-                    color: 'var(--c-on-surface)',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap'
-                  }}
-                >
-                  {latestFitnessLog.duration} mins {latestFitnessLog.distance ? `• ${latestFitnessLog.distance}km` : ''}
-                </h3>
-                {latestFitnessLog.notes && (
-                  <p 
-                    style={{ 
-                      margin: 0, 
-                      lineHeight: 1.6, 
-                      fontSize: '13px',
-                      color: 'var(--c-on-surface-variant)',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: 'vertical',
-                    }}
-                  >
-                    {latestFitnessLog.notes}
-                  </p>
-                )}
-                <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--c-primary)', fontWeight: 700, marginTop: '4px' }}>
-                  <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>event</span> 
-                  {new Date(latestFitnessLog.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
-                </span>
-              </div>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '120px' }}>
-                <span className="material-symbols-outlined" style={{ fontSize: '32px', color: 'var(--c-on-surface-variant)' }}>fitness_center</span>
-                <span style={{ fontSize: '11px', color: 'var(--c-on-surface-variant)', fontStyle: 'italic' }}>
-                  No fitness activities logged. Click to add!
-                </span>
-              </div>
-            )}
-          </Link>
-        </div>
+        <SummaryCard title="Latest Fitness Activity" href="/fitness">
+          {latestFitnessLog ? (
+            <SummaryBody label={latestFitnessLog.activity.toUpperCase()}>
+              <SummaryTitle>
+                {latestFitnessLog.duration} mins {latestFitnessLog.distance ? `• ${latestFitnessLog.distance}km` : ''}
+              </SummaryTitle>
+              {latestFitnessLog.notes && <SummaryText lines={2}>{latestFitnessLog.notes}</SummaryText>}
+              <SummaryNote icon="event">
+                {new Date(latestFitnessLog.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
+              </SummaryNote>
+            </SummaryBody>
+          ) : (
+            <SummaryEmpty icon="fitness_center">No fitness activities logged. Click to add!</SummaryEmpty>
+          )}
+        </SummaryCard>
 
         {/* HABIT TRACKER SUMMARY */}
         <DashboardRecoveryStreakCard
