@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { ArrowUpCircle, ArrowDownCircle, X, Edit, Trash2, Calendar, Tag, Info } from 'lucide-react';
 import { updateTransaction, deleteTransaction } from '@/actions/index';
 import { useToast } from '@/context/ToastContext';
+import { formatMoney } from '@/lib/money';
 
 interface Transaction {
   id: number;
@@ -131,72 +132,21 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
 
   return (
     <>
-      <div className="task-history-grid">
-        {transactions.map(t => {
-          const txDate = t.date instanceof Date ? t.date : new Date(t.date);
-          return (
-            <div
-              key={t.id}
-              className="card"
-              onClick={() => handleCardClick(t)}
-              style={{
-                backgroundColor: 'var(--c-surface-container-low)',
-                padding: '20px',
-                borderRadius: '12px',
-                border: '1px solid var(--c-outline-variant)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '16px',
-                height: '100%',
-                margin: 0,
-                cursor: 'pointer',
-                transition: 'transform 0.2s, box-shadow 0.2s, border-color 0.2s',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                {t.type === 'INCOME' ? (
-                  <ArrowUpCircle color="var(--c-primary)" size={28} />
-                ) : (
-                  <ArrowDownCircle color="var(--c-error)" size={28} />
-                )}
-                <span
-                  style={{
-                    fontWeight: 600,
-                    color: t.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)',
-                    fontSize: '1.15rem'
-                  }}
-                >
-                  {t.type === 'INCOME' ? '+' : '-'}₹{Number(t.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                </span>
-              </div>
-
-              <div>
-                <p className="text-body-md" style={{ fontWeight: 600, margin: 0, color: 'var(--c-on-surface)' }}>
-                  {t.description}
-                </p>
-                <p className="text-label-sm text-on-surface-variant" style={{ marginTop: '4px', margin: 0 }}>
-                  {t.category} • {txDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-
-        {transactions.length === 0 && (
-          <div
-            style={{
-              gridColumn: '1 / -1',
-              padding: '32px',
-              textAlign: 'center',
-              backgroundColor: 'var(--c-surface-container-low)',
-              borderRadius: '12px',
-              border: '1px dashed var(--c-outline)'
-            }}
-          >
-            <p className="text-on-surface-variant" style={{ margin: 0 }}>No records found.</p>
-          </div>
-        )}
+      <div className="entries">
+        {transactions.map(t => (
+          <button key={t.id} type="button" className="entry" onClick={() => handleCardClick(t)}>
+            <span className="entry-main">
+              <span className="entry-title">{t.description}</span>
+              <span className="entry-sub">
+                {t.category}, {new Date(t.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+              </span>
+            </span>
+            <span className="entry-end" style={{ color: t.type === 'INCOME' ? 'var(--c-primary)' : undefined }}>
+              {t.type === 'INCOME' ? '+' : '−'}{formatMoney(t.amount)}
+            </span>
+          </button>
+        ))}
+        {transactions.length === 0 && <p className="empty">No transactions here yet.</p>}
       </div>
 
       {/* Transaction Detail & Edit Modal */}
@@ -439,7 +389,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     <div>
                       <p className="text-label-sm" style={{ margin: '0 0 2px 0', color: 'var(--c-on-surface-variant)' }}>Amount</p>
                       <p style={{ margin: 0, fontWeight: 700, fontSize: '1.5rem', color: selectedTx.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)' }}>
-                        {selectedTx.type === 'INCOME' ? '+' : '-'}₹{Number(selectedTx.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        {selectedTx.type === 'INCOME' ? '+' : '-'}{formatMoney(selectedTx.amount)}
                       </p>
                     </div>
                   </div>

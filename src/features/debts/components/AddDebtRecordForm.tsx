@@ -98,7 +98,7 @@ export default function AddDebtRecordForm({ personId }: { personId: number }) {
               <input type="hidden" name="personId" value={personId} />
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-sm text-on-surface" style={{ fontWeight: 600 }}>Amount ($)</label>
+                <label className="text-label-sm text-on-surface" style={{ fontWeight: 600 }}>Amount (₹)</label>
                 <input 
                   type="number" 
                   step="0.01"

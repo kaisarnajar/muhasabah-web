@@ -41,11 +41,11 @@ export default function SearchInput({
   };
 
   return (
-    <div style={{ position: 'relative', flex: 1, minWidth: '240px' }}>
+    <div style={{ position: 'relative', flex: 1, minWidth: '200px' }}>
       <div style={{ 
         position: 'absolute', 
         top: '50%', 
-        left: '14px', 
+        left: '18px', 
         transform: 'translateY(-50%)', 
         display: 'flex', 
         alignItems: 'center', 
@@ -64,8 +64,8 @@ export default function SearchInput({
         className="search-input"
         style={{ 
           width: '100%', 
-          paddingLeft: '42px', 
-          borderRadius: '8px',
+          paddingLeft: '44px', 
+          borderRadius: '24px',
           opacity: isPending ? 0.8 : 1
         }}
       />

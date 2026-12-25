@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { PlusCircle, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { addTransaction } from '@/actions/index';
 
 export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE' }) {
@@ -21,7 +21,7 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
         onClick={() => setIsOpen(true)}
         className="primary-btn"
       >
-        <PlusCircle size={20} /> Add {type === 'INCOME' ? 'Income' : 'Expense'}
+        <Plus size={18} /> Add {type === 'INCOME' ? 'income' : 'expense'}
       </button>
 
       {isOpen && mounted && createPortal(
@@ -97,7 +97,7 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
               <input type="hidden" name="type" value={type} />
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <label className="text-label-sm text-on-surface" style={{ fontWeight: 600 }}>Amount ($)</label>
+                <label className="text-label-sm text-on-surface" style={{ fontWeight: 600 }}>Amount (₹)</label>
                 <input 
                   type="number" 
                   name="amount"

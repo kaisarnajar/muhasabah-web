@@ -1,5 +1,5 @@
 import { getTransactions } from '@/actions/index';
-import { Receipt, ArrowUpCircle, ArrowDownCircle, Tag } from 'lucide-react';
+import { formatMoney } from '@/lib/money';
 import AddTransactionForm from "@/features/transactions/components/AddTransactionForm";
 import TransactionFilter from "@/features/transactions/components/TransactionFilter";
 import ExportButton from "@/features/transactions/components/ExportButton";
@@ -145,158 +145,71 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
     return `?${params.toString()}`;
   };
 
+  const byCategory = Object.entries(
+    transactionsInPeriod
+      .filter(t => t.type === activeTab)
+      .reduce<Record<string, number>>((sums, t) => ({ ...sums, [t.category]: (sums[t.category] ?? 0) + Number(t.amount) }), {}),
+  ).sort((a, b) => b[1] - a[1]);
+  const typeTotal = activeTab === 'INCOME' ? totalIncome : totalExpense;
+
   return (
     <div className="container-max">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
-        
+      <div className="toolbar">
+        <TransactionFilter categories={allCategories} />
+        <div className="grow"><SearchInput placeholder="Search transactions" /></div>
         <ExportButton transactions={transactionsInPeriod} />
       </div>
 
-      <TransactionFilter />
-
-      <div style={{ display: 'flex', gap: '16px', marginBottom: '24px', flexWrap: 'wrap', alignItems: 'center' }}>
-        <SearchInput placeholder="Search transactions by title, description or category..." />
+      <div className="figures">
+        <div><p>In</p><p className="value">{formatMoney(totalIncome)}</p></div>
+        <div><p>Out</p><p className="value">{formatMoney(totalExpense)}</p></div>
+        <div><p>Left</p><p className="value">{formatMoney(totalIncome - totalExpense)}</p></div>
       </div>
 
-      {/* Dynamic Summaries */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '32px' }}>
-        <div style={{ backgroundColor: 'var(--c-surface-container-low)', padding: '20px', borderRadius: '16px', border: '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: 'var(--shadow-sm)' }}>
-          <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', flexShrink: 0 }}>
-            <ArrowUpCircle size={24} color="var(--c-primary)" />
+      <div className="with-side">
+        <section>
+          <div className="section-head">
+            <div className="segments">
+              <Link href={buildUrl({ tab: 'expense', category: 'all', page: '1' })} className={activeTab === 'EXPENSE' ? 'active' : ''}>
+                Expenses
+              </Link>
+              <Link href={buildUrl({ tab: 'income', category: 'all', page: '1' })} className={activeTab === 'INCOME' ? 'active' : ''}>
+                Income
+              </Link>
+            </div>
+            <AddTransactionForm type={activeTab} />
           </div>
-          <div>
-            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Total Income</p>
-            <p className="text-title-md" style={{ margin: 0, color: 'var(--c-primary)', fontWeight: 700, fontSize: '1.25rem' }}>+₹{totalIncome.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-          </div>
-        </div>
-
-        <div style={{ backgroundColor: 'var(--c-surface-container-low)', padding: '20px', borderRadius: '16px', border: '1px solid color-mix(in srgb, var(--c-error) 30%, transparent)', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: 'var(--shadow-sm)' }}>
-          <div style={{ padding: '12px', borderRadius: '12px', backgroundColor: 'color-mix(in srgb, var(--c-error) 10%, transparent)', flexShrink: 0 }}>
-            <ArrowDownCircle size={24} color="var(--c-error)" />
-          </div>
-          <div>
-            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>Total Expense</p>
-            <p className="text-title-md" style={{ margin: 0, color: 'var(--c-error)', fontWeight: 700, fontSize: '1.25rem' }}>-₹{totalExpense.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-          </div>
-        </div>
-
-        <div style={{ 
-          backgroundColor: 'var(--c-surface-container-low)', 
-          padding: '20px', 
-          borderRadius: '16px', 
-          border: activeTab === 'INCOME' ? '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)' : '1px solid color-mix(in srgb, var(--c-error) 30%, transparent)', 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: '16px', 
-          boxShadow: 'var(--shadow-sm)' 
-        }}>
-          <div style={{ 
-            padding: '12px', 
-            borderRadius: '12px', 
-            backgroundColor: activeTab === 'INCOME' ? 'color-mix(in srgb, var(--c-primary) 10%, transparent)' : 'color-mix(in srgb, var(--c-error) 10%, transparent)', 
-            flexShrink: 0 
-          }}>
-            <Tag size={24} color={activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)'} />
-          </div>
-          <div>
-            <p className="text-label-sm" style={{ margin: '0 0 4px 0', fontWeight: 700, fontSize: '13px', color: 'var(--c-on-surface-variant)' }}>
-              {activeCategory === 'all' ? 'Category Total (All)' : `Total ${activeCategory}`}
+          {(activeCategory !== 'all' || search) && (
+            <p className="text-on-surface-variant num">
+              {displayTransactions.length} found, {formatMoney(categoryTotal)} in total
             </p>
-            <p className="text-title-md" style={{ margin: 0, color: activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)', fontWeight: 700, fontSize: '1.25rem' }}>
-              {activeTab === 'INCOME' ? '+' : '-'}₹{categoryTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-            </p>
-          </div>
-        </div>
+          )}
+          <TransactionGrid transactions={paginatedTransactions} />
+          <Pager page={currentPage} totalPages={totalPages} href={page => buildUrl({ page: String(page) })} />
+        </section>
+
+        {byCategory.length > 0 && (
+          <section>
+            <div className="section-head"><h2>{activeTab === 'INCOME' ? 'Where it came from' : 'Where it went'}</h2></div>
+            {byCategory.map(([name, amount]) => (
+              <Link
+                key={name}
+                href={buildUrl({ category: activeCategory === name ? 'all' : name, page: '1' })}
+                aria-current={activeCategory === name || undefined}
+                style={{ display: 'block', padding: '9px 0', opacity: activeCategory === 'all' || activeCategory === name ? 1 : 0.5 }}
+              >
+                <span style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginBottom: '6px' }}>
+                  <span>{name}</span>
+                  <span className="num">{formatMoney(amount)}</span>
+                </span>
+                <span className="meter" style={{ display: 'block' }}>
+                  <i style={{ width: `${(amount / typeTotal) * 100}%` }} />
+                </span>
+              </Link>
+            ))}
+          </section>
+        )}
       </div>
-
-      {/* Tabs */}
-      <div style={{ display: 'flex', gap: '16px', marginBottom: '20px', borderBottom: '1px solid var(--c-outline-variant)', paddingBottom: '12px' }}>
-        <Link href={buildUrl({ tab: 'expense', category: 'all', page: '1' })} 
-          style={{ 
-            fontWeight: activeTab === 'EXPENSE' ? 'bold' : 'normal',
-            color: activeTab === 'EXPENSE' ? 'var(--c-on-surface)' : 'var(--c-on-surface-variant)',
-            borderBottom: activeTab === 'EXPENSE' ? '2px solid var(--c-error)' : 'none',
-            paddingBottom: '4px',
-            textDecoration: 'none'
-          }}>
-          Expenses
-        </Link>
-        <Link href={buildUrl({ tab: 'income', category: 'all', page: '1' })} 
-          style={{ 
-            fontWeight: activeTab === 'INCOME' ? 'bold' : 'normal',
-            color: activeTab === 'INCOME' ? 'var(--c-on-surface)' : 'var(--c-on-surface-variant)',
-            borderBottom: activeTab === 'INCOME' ? '2px solid var(--c-primary)' : 'none',
-            paddingBottom: '4px',
-            textDecoration: 'none'
-          }}>
-          Income
-        </Link>
-      </div>
-
-      {/* Category Filter Row */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '24px', overflowX: 'auto', paddingBottom: '8px', scrollbarWidth: 'none' }}>
-        <Link
-          href={buildUrl({ category: 'all', page: '1' })}
-          style={{
-            padding: '6px 16px',
-            borderRadius: '20px',
-            fontSize: '13px',
-            fontWeight: 600,
-            textDecoration: 'none',
-            whiteSpace: 'nowrap',
-            backgroundColor: activeCategory === 'all' 
-              ? (activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)') 
-              : 'var(--c-surface-container-high)',
-            color: activeCategory === 'all'
-              ? (activeTab === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)')
-              : 'var(--c-on-surface-variant)',
-            border: activeCategory === 'all' ? 'none' : '1px solid var(--c-outline-variant)',
-            transition: 'background-color 0.2s, color 0.2s'
-          }}
-        >
-          All
-        </Link>
-        {allCategories.map(cat => (
-          <Link
-            key={cat}
-            href={buildUrl({ category: cat, page: '1' })}
-            style={{
-              padding: '6px 16px',
-              borderRadius: '20px',
-              fontSize: '13px',
-              fontWeight: 600,
-              textDecoration: 'none',
-              whiteSpace: 'nowrap',
-              backgroundColor: activeCategory === cat 
-                ? (activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)') 
-                : 'var(--c-surface-container-high)',
-              color: activeCategory === cat
-                ? (activeTab === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)')
-                : 'var(--c-on-surface-variant)',
-              border: activeCategory === cat ? 'none' : '1px solid var(--c-outline-variant)',
-              transition: 'background-color 0.2s, color 0.2s'
-            }}
-          >
-            {cat}
-          </Link>
-        ))}
-      </div>
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <h3 className="text-body-md text-on-surface-variant" style={{ fontWeight: 600, margin: 0 }}>
-          {activeTab === 'INCOME' ? 'Income Transactions' : 'Expense Transactions'}
-          {activeCategory !== 'all' && ` • ${activeCategory}`}
-        </h3>
-        
-        {/* The new simplified Add button */}
-        <AddTransactionForm type={activeTab} />
-      </div>
-
-      <TransactionGrid transactions={paginatedTransactions} />
-
-
-      {/* Pagination Controls */}
-      <Pager page={currentPage} totalPages={totalPages} href={page => buildUrl({ page: String(page) })} />
     </div>
   );
 }

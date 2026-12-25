@@ -1,6 +1,6 @@
 'use client';
 
-import { FileSpreadsheet } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useToast } from '@/context/ToastContext';
 
 interface Transaction {
@@ -75,8 +75,7 @@ export default function ExportButton({ transactions }: { transactions: Transacti
       onClick={handleExport}
       className="secondary-btn"
     >
-      <FileSpreadsheet size={18} style={{ color: 'var(--c-primary)' }} />
-      Export to Excel
+      <Download size={18} /> Export
     </button>
   );
 }

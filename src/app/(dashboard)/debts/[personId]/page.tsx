@@ -1,7 +1,8 @@
 import { getPersonById, deleteDebtRecord, deletePerson } from '@/features/debts/actions';
 import AddDebtRecordForm from "@/features/debts/components/AddDebtRecordForm";
 import Link from 'next/link';
-import { ArrowLeft, Wallet } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
+import { formatMoney } from '@/lib/money';
 import { redirect } from 'next/navigation';
 import DeleteConfirmButton from '@/components/ui/DeleteConfirmButton';
 import Pager from '@/components/ui/Pager';
@@ -43,91 +44,55 @@ export default async function PersonDebtPage(props: {
 
   return (
     <div className="container-max">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
-        <Link href="/debts" className="secondary-btn">
-          <ArrowLeft size={20} />
-        </Link>
-        <h2 className="text-headline-md" style={{ margin: 0 }}>{person.name}</h2>
-        
-        <div style={{ marginLeft: 'auto' }}>
-          <DeleteConfirmButton 
-            action={deletePersonAction} 
-            iconSize={20} 
-            title="Delete Person"
-            message={`Are you sure you want to delete ${person.name}? This will permanently delete all associated credit and debit records.`}
-          />
-        </div>
+      <Link href="/debts" className="text-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+        <ArrowLeft size={18} /> Everyone
+      </Link>
+      <div className="section-head" style={{ marginTop: '8px' }}>
+        <h2 style={{ fontSize: '32px' }}>{person.name}</h2>
+        <DeleteConfirmButton
+          action={deletePersonAction}
+          iconSize={20}
+          title="Delete Person"
+          message={`Are you sure you want to delete ${person.name}? This will permanently delete all associated credit and debit records.`}
+        />
       </div>
 
-      <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '32px' }}>
-        <div style={{ padding: '16px', backgroundColor: netBalance > 0 ? 'var(--c-primary-container)' : netBalance < 0 ? 'var(--c-error-container)' : 'var(--c-surface-variant)', color: netBalance > 0 ? 'var(--c-primary)' : netBalance < 0 ? 'var(--c-error)' : 'var(--c-on-surface)', borderRadius: '16px' }}>
-          <Wallet size={32} />
-        </div>
+      <div className="figures">
         <div>
-          <span className="text-label-md text-on-surface-variant">
-            {netBalance > 0 ? 'THEY OWE YOU' : netBalance < 0 ? 'YOU OWE THEM' : 'SETTLED'}
-          </span>
-          <h3 className="text-title-md" style={{ color: netBalance > 0 ? 'var(--c-primary)' : netBalance < 0 ? 'var(--c-error)' : 'var(--c-on-surface)', margin: 0 }}>
-            ${Math.abs(netBalance).toFixed(2)}
-          </h3>
+          <p>{netBalance > 0 ? 'They owe you' : netBalance < 0 ? 'You owe them' : 'Settled'}</p>
+          <p className="value">{formatMoney(Math.abs(netBalance))}</p>
         </div>
       </div>
 
       <AddDebtRecordForm personId={person.id} />
 
-      <div>
-        <h3 className="text-title-md" style={{ marginBottom: '16px' }}>Transaction History</h3>
-        {person.debts.length === 0 ? (
-          <p className="text-on-surface-variant">No records found with {person.name}.</p>
-        ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '16px' }}>
-            {paginatedDebts.map(debt => {
-              const amt = Number(debt.amount);
-              const isCredit = debt.type === 'CREDIT';
-              const delAction = deleteDebtRecord.bind(null, debt.id, person.id);
-
-              return (
-                <div key={debt.id} className="card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', borderRadius: '16px', border: `1px solid ${isCredit ? 'color-mix(in srgb, var(--c-primary) 25%, transparent)' : 'color-mix(in srgb, var(--c-error) 20%, transparent)'}`, backgroundColor: 'var(--c-surface-container-low)', boxShadow: 'var(--shadow-sm)' }}>
-                  {/* Top row: badge + date */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 700, padding: '3px 10px', borderRadius: '20px', backgroundColor: isCredit ? 'color-mix(in srgb, var(--c-primary) 12%, transparent)' : 'color-mix(in srgb, var(--c-error) 10%, transparent)', color: isCredit ? 'var(--c-primary)' : 'var(--c-error)' }}>
-                      {isCredit ? 'They Owe' : 'You Owe'}
-                    </span>
-                    <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>
-                      {new Date(debt.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                    </span>
-                  </div>
-
-                  {/* Amount */}
-                  <p className="text-headline-sm" style={{ margin: 0, fontWeight: 700, color: isCredit ? 'var(--c-primary)' : 'var(--c-error)', lineHeight: 1 }}>
-                    {isCredit ? '+' : '-'}${amt.toFixed(2)}
-                  </p>
-
-                  {/* Notes */}
-                  {debt.notes && (
-                    <p className="text-body-sm text-on-surface-variant" style={{ margin: 0, lineHeight: 1.5, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
-                      {debt.notes}
-                    </p>
-                  )}
-
-                  {/* Footer: delete button */}
-                  <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '12px', marginTop: 'auto' }}>
-                    <DeleteConfirmButton
-                      action={delAction}
-                      iconSize={16}
-                      title="Delete Record"
-                      message="Are you sure you want to delete this debt record?"
-                    />
-                  </div>
-                </div>
-              );
-            })}
-
-            {/* Pagination Controls */}
-            <Pager page={currentPage} totalPages={totalPages} href={page => `?page=${page}`} />
-          </div>
-        )}
+      <div className="section-head"><h2>Records</h2></div>
+      <div className="entries two">
+        {paginatedDebts.map(debt => {
+          const isCredit = debt.type === 'CREDIT';
+          return (
+            <div key={debt.id} className="entry">
+              <span className="entry-main">
+                <span className="entry-title">{isCredit ? 'They owe you' : 'You owe them'}</span>
+                <span className="entry-sub">
+                  {new Date(debt.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  {debt.notes && `, ${debt.notes}`}
+                </span>
+              </span>
+              <span className="entry-end" style={{ color: isCredit ? 'var(--c-primary)' : 'var(--c-error)' }}>
+                {isCredit ? '+' : '−'}{formatMoney(debt.amount)}
+              </span>
+              <DeleteConfirmButton
+                action={deleteDebtRecord.bind(null, debt.id, person.id)}
+                title="Delete Record"
+                message="Are you sure you want to delete this debt record?"
+              />
+            </div>
+          );
+        })}
       </div>
+      {person.debts.length === 0 && <p className="empty">Nothing between you and {person.name} yet.</p>}
+      <Pager page={currentPage} totalPages={totalPages} href={page => `?page=${page}`} />
     </div>
   );
 }

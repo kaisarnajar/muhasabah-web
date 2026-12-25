@@ -1,6 +1,6 @@
 import { getPersons } from '@/features/debts/actions';
 import Link from 'next/link';
-import { UserPlus, ArrowRight, Wallet } from 'lucide-react';
+import { formatMoney } from '@/lib/money';
 import AddPersonDialog from "@/features/debts/components/AddPersonDialog";
 import SearchInput from "@/components/ui/SearchInput";
 import Pager from '@/components/ui/Pager';
@@ -45,133 +45,38 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
 
   return (
     <div className="container-max">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
-        <div>
-          <h2 className="text-headline-md">Ledger</h2>
-          <p className="text-body-md text-on-surface-variant">Manage your contacts and financial relationships</p>
-        </div>
+      <div className="toolbar">
+        <div className="grow"><SearchInput placeholder="Search people" /></div>
         <AddPersonDialog />
       </div>
 
-      <div style={{ display: 'flex', gap: '16px', marginBottom: '32px', flexWrap: 'wrap', alignItems: 'center' }}>
-        <SearchInput placeholder="Search contacts by name..." />
+      <div className="figures">
+        <div><p>They owe you</p><p className="value">{formatMoney(totalTheyOweMe)}</p></div>
+        <div><p>You owe them</p><p className="value">{formatMoney(totalIOweThem)}</p></div>
       </div>
 
-      {/* TWO SUMMARY CARDS FOR LEDGER */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px', marginBottom: '36px' }}>
-        {/* Card 1: They Owe You */}
-        <div 
-          className="card" 
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '16px', 
-            padding: '20px',
-            borderRadius: '16px',
-            backgroundColor: 'var(--c-surface-container-low)',
-            border: '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)',
-            boxShadow: 'var(--shadow-sm)'
-          }}
-        >
-          <div 
-            style={{ 
-              padding: '14px', 
-              backgroundColor: 'var(--c-primary-container)', 
-              color: 'var(--c-primary)', 
-              borderRadius: '14px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            <Wallet size={26} />
-          </div>
-          <div>
-            <span className="text-label-sm text-on-surface-variant" style={{ fontWeight: 700 }}>
-              They Owe You
+      <div className="entries two">
+        {paginatedPersons.map(({ id, name, netBalance, debts }) => (
+          <Link key={id} href={`/debts/${id}`} className="entry">
+            <span className="entry-main">
+              <span className="entry-title">{name}</span>
+              <span className="entry-sub">{debts.length} {debts.length === 1 ? 'record' : 'records'}</span>
             </span>
-            <h3 className="text-title-lg" style={{ color: 'var(--c-primary)', margin: '2px 0 0 0', fontWeight: 700, fontSize: '24px' }}>
-              ${totalTheyOweMe.toFixed(2)}
-            </h3>
-          </div>
-        </div>
-
-        {/* Card 2: You Owe Them */}
-        <div 
-          className="card" 
-          style={{ 
-            display: 'flex', 
-            alignItems: 'center', 
-            gap: '16px', 
-            padding: '20px',
-            borderRadius: '16px',
-            backgroundColor: 'var(--c-surface-container-low)',
-            border: '1px solid color-mix(in srgb, var(--c-error) 30%, transparent)',
-            boxShadow: 'var(--shadow-sm)'
-          }}
-        >
-          <div 
-            style={{ 
-              padding: '14px', 
-              backgroundColor: 'var(--c-error-container)', 
-              color: 'var(--c-error)', 
-              borderRadius: '14px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            <Wallet size={26} />
-          </div>
-          <div>
-            <span className="text-label-sm text-on-surface-variant" style={{ fontWeight: 700 }}>
-              You Owe Them
-            </span>
-            <h3 className="text-title-lg" style={{ color: 'var(--c-error)', margin: '2px 0 0 0', fontWeight: 700, fontSize: '24px' }}>
-              ${totalIOweThem.toFixed(2)}
-            </h3>
-          </div>
-        </div>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
-        {paginatedPersons.map(person => (
-          <Link key={person.id} href={`/debts/${person.id}`} className="card" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 className="text-title-md" style={{ fontWeight: 600 }}>{person.name}</h3>
-              <ArrowRight size={20} className="text-on-surface-variant" />
-            </div>
-            
-            <div style={{ marginTop: 'auto', paddingTop: '16px', borderTop: '1px solid var(--c-outline-variant)' }}>
-              {person.netBalance > 0 ? (
-                <div style={{ color: 'var(--c-primary)' }}>
-                  <span className="text-label-sm">THEY OWE YOU</span>
-                  <div className="text-title-md">${person.netBalance.toFixed(2)}</div>
-                </div>
-              ) : person.netBalance < 0 ? (
-                <div style={{ color: 'var(--c-error)' }}>
-                  <span className="text-label-sm">YOU OWE THEM</span>
-                  <div className="text-title-md">${Math.abs(person.netBalance).toFixed(2)}</div>
-                </div>
-              ) : (
-                <div className="text-on-surface-variant">
-                  <span className="text-label-sm">SETTLED</span>
-                  <div className="text-title-md">$0.00</div>
-                </div>
+            <span className="entry-end">
+              {netBalance === 0 ? 'Settled' : formatMoney(Math.abs(netBalance))}
+              {netBalance !== 0 && (
+                <span className="entry-sub" style={{ color: netBalance > 0 ? 'var(--c-primary)' : 'var(--c-error)' }}>
+                  {netBalance > 0 ? 'they owe you' : 'you owe them'}
+                </span>
               )}
-            </div>
+            </span>
           </Link>
         ))}
-        {enrichedPersons.length === 0 && (
-          <div className="col-span-12" style={{ textAlign: 'center', padding: '40px', color: 'var(--c-on-surface-variant)' }}>
-            <UserPlus size={48} style={{ margin: '0 auto 16px', opacity: 0.5 }} />
-            <p>No people in your list yet. Add someone to start tracking credits and debits.</p>
-          </div>
-        )}
-
-        {/* Pagination Controls */}
-        <Pager page={currentPage} totalPages={totalPages} href={page => `?page=${page}`} />
       </div>
+      {paginatedPersons.length === 0 && (
+        <p className="empty">{search ? 'No one by that name.' : 'Add someone to start tracking what you lend and borrow.'}</p>
+      )}
+      <Pager page={currentPage} totalPages={totalPages} href={page => `?page=${page}${search ? `&search=${encodeURIComponent(search)}` : ''}`} />
     </div>
   );
 }
