@@ -26,8 +26,8 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
           gap: '8px', 
           padding: '12px 24px', 
           borderRadius: '8px', 
-          backgroundColor: type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)', 
-          color: type === 'INCOME' ? 'var(--c-on-secondary)' : 'var(--c-on-error)' 
+          backgroundColor: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)', 
+          color: type === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)' 
         }}
       >
         <PlusCircle size={20} /> Add {type === 'INCOME' ? 'Income' : 'Expense'}
@@ -60,7 +60,7 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
               gap: '24px',
               boxShadow: 'var(--shadow-lg)',
               backgroundColor: 'var(--c-surface)',
-              border: `1px solid ${type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)'}`
+              border: `1px solid ${type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)'}`
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -208,8 +208,8 @@ export default function AddTransactionForm({ type }: { type: 'INCOME' | 'EXPENSE
                   style={{ 
                     padding: '8px 16px', 
                     borderRadius: '8px', 
-                    backgroundColor: type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)', 
-                    color: type === 'INCOME' ? 'var(--c-on-secondary)' : 'var(--c-on-error)',
+                    backgroundColor: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)', 
+                    color: type === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)',
                     fontSize: '14px'
                   }}
                 >

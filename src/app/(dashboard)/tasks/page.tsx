@@ -17,7 +17,7 @@ export default async function TasksPage() {
   const uniqueTasks = Array.from(new Map(tasks.map(item => [item.title, item])).values());
 
   return (
-    <div style={{ padding: '0 24px 60px 24px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+    <div className="container-max" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
       <WeekendTasksClient initialTasks={uniqueTasks} />
       <RecurringTrackers initialTrackers={trackers} />
     </div>

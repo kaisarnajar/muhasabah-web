@@ -122,6 +122,7 @@ export async function toggleSpiritualHabit(dateStr: string, habitId: number, cur
     },
   });
 
+  revalidatePath('/');
   revalidatePath('/religious');
 }
 
@@ -147,6 +148,7 @@ export async function setPrayerStatus(dateStr: string, habitId: number, status: 
     create: { habitId, date, isCompleted, prayedWithJamaat },
   });
 
+  revalidatePath('/');
   revalidatePath('/religious');
 }
 
@@ -241,6 +243,7 @@ export async function saveSpiritualDayData(
     }),
   ]);
 
+  revalidatePath('/');
   revalidatePath('/religious');
 }
 

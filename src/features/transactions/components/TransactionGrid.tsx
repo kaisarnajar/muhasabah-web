@@ -166,14 +166,14 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 {t.type === 'INCOME' ? (
-                  <ArrowUpCircle color="var(--c-secondary)" size={28} />
+                  <ArrowUpCircle color="var(--c-primary)" size={28} />
                 ) : (
                   <ArrowDownCircle color="var(--c-error)" size={28} />
                 )}
                 <span
                   style={{
                     fontWeight: 600,
-                    color: t.type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)',
+                    color: t.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)',
                     fontSize: '1.15rem'
                   }}
                 >
@@ -237,7 +237,7 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
               gap: '24px',
               boxShadow: 'var(--shadow-lg)',
               backgroundColor: 'var(--c-surface)',
-              border: `1.5px solid ${selectedTx.type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)'}`
+              border: `1.5px solid ${selectedTx.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)'}`
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -361,9 +361,9 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                       flex: 1,
                       padding: '10px',
                       borderRadius: '8px',
-                      border: type === 'INCOME' ? '1.5px solid var(--c-secondary)' : '1px solid var(--c-outline-variant)',
+                      border: type === 'INCOME' ? '1.5px solid var(--c-primary)' : '1px solid var(--c-outline-variant)',
                       backgroundColor: type === 'INCOME' ? 'rgba(34,197,94,0.1)' : 'transparent',
-                      color: type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-on-surface)',
+                      color: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-on-surface)',
                       fontWeight: 600,
                       cursor: 'pointer'
                     }}
@@ -454,8 +454,8 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                     style={{
                       padding: '8px 16px',
                       borderRadius: '8px',
-                      backgroundColor: type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)',
-                      color: type === 'INCOME' ? 'var(--c-on-secondary)' : 'var(--c-on-error)'
+                      backgroundColor: type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)',
+                      color: type === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)'
                     }}
                   >
                     {loading ? 'Saving...' : 'Save Changes'}
@@ -472,13 +472,13 @@ export default function TransactionGrid({ transactions }: TransactionGridProps) 
                   {/* Amount Display */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px', backgroundColor: 'var(--c-surface-container-low)', borderRadius: '12px', border: '1px solid var(--c-outline-variant)' }}>
                     {selectedTx.type === 'INCOME' ? (
-                      <ArrowUpCircle color="var(--c-secondary)" size={36} />
+                      <ArrowUpCircle color="var(--c-primary)" size={36} />
                     ) : (
                       <ArrowDownCircle color="var(--c-error)" size={36} />
                     )}
                     <div>
                       <p className="text-label-sm" style={{ margin: '0 0 2px 0', color: 'var(--c-on-surface-variant)' }}>Amount</p>
-                      <p style={{ margin: 0, fontWeight: 800, fontSize: '1.5rem', color: selectedTx.type === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)' }}>
+                      <p style={{ margin: 0, fontWeight: 800, fontSize: '1.5rem', color: selectedTx.type === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)' }}>
                         {selectedTx.type === 'INCOME' ? '+' : '-'}₹{Number(selectedTx.amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </p>
                     </div>

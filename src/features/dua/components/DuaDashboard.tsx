@@ -10,7 +10,7 @@ import { isArabicText } from '@/lib/text';
 import DuaFormModal from './DuaFormModal';
 
 const CATEGORY_DETAILS: Record<DuaCategory, { label: string; bg: string; color: string }> = {
-  PERSONAL: { label: 'Personal', bg: 'rgba(195, 150, 38, 0.12)', color: 'var(--c-primary)' },
+  PERSONAL: { label: 'Personal', bg: 'color-mix(in srgb, var(--c-primary) 12%, transparent)', color: 'var(--c-primary)' },
   FAMILY: { label: 'Family', bg: 'rgba(54, 162, 235, 0.12)', color: '#1a73e8' },
   CAREER: { label: 'Career', bg: 'rgba(75, 192, 192, 0.12)', color: '#0f9d58' },
   GENERAL: { label: 'General', bg: 'rgba(153, 102, 255, 0.12)', color: '#8e24aa' },

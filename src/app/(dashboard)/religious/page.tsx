@@ -15,7 +15,7 @@ export default async function ReligiousPage() {
   ]);
 
   return (
-    <div style={{ padding: '0 24px 60px 24px' }}>
+    <div className="container-max">
       <SpiritualDashboard
         dateStr={dateStr}
         initialTodayData={todayData}

@@ -137,7 +137,7 @@ export default function PrayerStats({
                   fontWeight: 700,
                   padding: '4px 8px',
                   borderRadius: '8px',
-                  backgroundColor: rate === 100 ? 'rgba(40, 167, 69, 0.1)' : 'rgba(195, 150, 38, 0.1)',
+                  backgroundColor: rate === 100 ? 'rgba(40, 167, 69, 0.1)' : 'color-mix(in srgb, var(--c-primary) 10%, transparent)',
                   color: rate === 100 ? '#28a745' : 'var(--c-primary)',
                 }}>
                   {rate}%
@@ -153,7 +153,7 @@ export default function PrayerStats({
                 {!isTahajjud && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
                     <span style={{ color: 'var(--c-on-surface-variant)', fontWeight: 500 }}>In Jamaat</span>
-                    <span style={{ fontWeight: 600, color: 'var(--c-secondary)' }}>{data.jamaat} times</span>
+                    <span style={{ fontWeight: 600, color: 'var(--c-primary)' }}>{data.jamaat} times</span>
                   </div>
                 )}
               </div>
@@ -164,7 +164,7 @@ export default function PrayerStats({
                   style={{
                     width: `${rate}%`,
                     height: '100%',
-                    backgroundColor: rate === 100 ? 'var(--c-secondary)' : 'var(--c-primary)',
+                    backgroundColor: rate === 100 ? 'var(--c-primary)' : 'var(--c-primary)',
                     transition: 'width 0.4s ease',
                   }}
                 />

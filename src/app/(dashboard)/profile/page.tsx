@@ -7,12 +7,7 @@ export default async function Profile() {
   if (!user) return null; // Middleware will handle redirect
 
   return (
-    <div style={{ padding: '0 24px 60px 24px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px' }}>
-        <User color="var(--c-primary)" size={28} />
-        <h2 className="text-headline-md" style={{ margin: 0 }}>User Profile</h2>
-      </div>
-
+    <div className="container-max">
       <div className="grid-container">
         <div className="card col-span-12" style={{ padding: '24px' }}>
           <h2 className="text-title-lg" style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--c-primary)' }}>

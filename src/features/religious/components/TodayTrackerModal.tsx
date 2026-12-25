@@ -101,7 +101,7 @@ export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTod
                     gap: '12px',
                     padding: '16px',
                     borderRadius: '12px',
-                    backgroundColor: habit.isCompleted ? 'rgba(195, 150, 38, 0.06)' : 'var(--c-surface-container-low)',
+                    backgroundColor: habit.isCompleted ? 'color-mix(in srgb, var(--c-primary) 6%, transparent)' : 'var(--c-surface-container-low)',
                     border: `1px solid ${habit.isCompleted ? 'var(--c-primary)' : 'var(--c-outline-variant)'}`,
                     opacity: savingAll ? 0.7 : 1,
                     transition: 'all 0.18s ease',

@@ -550,8 +550,8 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.transform = 'scale(1.01)';
-            e.currentTarget.style.borderColor = 'rgba(191,145,41,0.4)';
-            e.currentTarget.style.boxShadow = '0 10px 30px rgba(191,145,41,0.08)';
+            e.currentTarget.style.borderColor = 'color-mix(in srgb, var(--c-primary) 40%, transparent)';
+            e.currentTarget.style.boxShadow = '0 10px 30px color-mix(in srgb, var(--c-primary) 8%, transparent)';
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.transform = 'none';
@@ -560,7 +560,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ padding: '12px', backgroundColor: 'rgba(191,145,41,0.1)', color: 'var(--c-primary)', borderRadius: '16px', display: 'flex' }}>
+            <div style={{ padding: '12px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', color: 'var(--c-primary)', borderRadius: '16px', display: 'flex' }}>
               <Clock size={24} />
             </div>
             <div>
@@ -617,7 +617,7 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = 'translateY(-4px)';
                 e.currentTarget.style.borderColor = 'var(--c-primary)';
-                e.currentTarget.style.boxShadow = '0 8px 24px rgba(191,145,41,0.12)';
+                e.currentTarget.style.boxShadow = '0 8px 24px color-mix(in srgb, var(--c-primary) 12%, transparent)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'none';

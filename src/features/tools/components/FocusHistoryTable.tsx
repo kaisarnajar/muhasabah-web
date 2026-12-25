@@ -244,7 +244,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
         {/* Right: Stats Cards */}
         <div style={{ flex: '1 1 320px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '16px', alignContent: 'start' }}>
           <div className="card" style={{ padding: '16px', borderRadius: '20px', display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div style={{ padding: '10px', borderRadius: '12px', backgroundColor: 'rgba(212, 175, 55, 0.15)', color: 'var(--c-primary)', flexShrink: 0 }}>
+            <div style={{ padding: '10px', borderRadius: '12px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)', color: 'var(--c-primary)', flexShrink: 0 }}>
               <Clock size={22} />
             </div>
             <div style={{ minWidth: 0 }}>
@@ -433,7 +433,7 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-4px)';
                     e.currentTarget.style.borderColor = 'var(--c-primary)';
-                    e.currentTarget.style.boxShadow = '0 8px 24px rgba(191,145,41,0.14)';
+                    e.currentTarget.style.boxShadow = '0 8px 24px color-mix(in srgb, var(--c-primary) 14%, transparent)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.transform = 'none';
@@ -448,9 +448,9 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
                       fontWeight: 700,
                       padding: '4px 10px',
                       borderRadius: '20px',
-                      backgroundColor: 'rgba(212, 175, 55, 0.15)',
+                      backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)',
                       color: 'var(--c-primary)',
-                      border: '1.5px solid rgba(212, 175, 55, 0.35)',
+                      border: '1.5px solid color-mix(in srgb, var(--c-primary) 35%, transparent)',
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em'
                     }}>

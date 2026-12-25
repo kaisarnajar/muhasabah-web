@@ -263,7 +263,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
                 height: '260px', 
                 padding: '20px', 
                 border: note.isPinned ? '1.5px solid var(--c-primary)' : '1px solid var(--c-outline-variant)', 
-                backgroundColor: note.isPinned ? 'rgba(220, 174, 46, 0.04)' : 'var(--c-surface-container-low)',
+                backgroundColor: note.isPinned ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' : 'var(--c-surface-container-low)',
                 cursor: 'pointer',
                 position: 'relative',
                 overflow: 'hidden'
@@ -289,7 +289,7 @@ export default function NotesDashboard({ initialNotes, initialFolders }: { initi
                       }}
                       style={{ 
                         color: note.isPinned ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', 
-                        background: note.isPinned ? 'rgba(220, 174, 46, 0.15)' : 'none', 
+                        background: note.isPinned ? 'color-mix(in srgb, var(--c-primary) 15%, transparent)' : 'none', 
                         border: 'none', 
                         cursor: 'pointer', 
                         padding: 0,

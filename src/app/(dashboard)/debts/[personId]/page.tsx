@@ -41,7 +41,7 @@ export default async function PersonDebtPage(props: {
   const paginatedDebts = person.debts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
-    <div style={{ paddingBottom: '80px' }}>
+    <div className="container-max">
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
         <Link href="/debts" className="primary-btn" style={{ padding: '8px', borderRadius: '50%', background: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)' }}>
           <ArrowLeft size={20} />
@@ -86,10 +86,10 @@ export default async function PersonDebtPage(props: {
               const delAction = deleteDebtRecord.bind(null, debt.id, person.id);
 
               return (
-                <div key={debt.id} className="card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', borderRadius: '16px', border: `1.5px solid ${isCredit ? 'rgba(191,145,41,0.25)' : 'rgba(239,68,68,0.2)'}`, backgroundColor: 'var(--c-surface-container-low)', boxShadow: 'var(--shadow-sm)' }}>
+                <div key={debt.id} className="card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '12px', borderRadius: '16px', border: `1.5px solid ${isCredit ? 'color-mix(in srgb, var(--c-primary) 25%, transparent)' : 'rgba(239,68,68,0.2)'}`, backgroundColor: 'var(--c-surface-container-low)', boxShadow: 'var(--shadow-sm)' }}>
                   {/* Top row: badge + date */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                    <span style={{ fontSize: '10px', fontWeight: 700, padding: '3px 10px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.05em', backgroundColor: isCredit ? 'rgba(191,145,41,0.12)' : 'rgba(239,68,68,0.1)', color: isCredit ? 'var(--c-primary)' : '#ef4444' }}>
+                    <span style={{ fontSize: '10px', fontWeight: 700, padding: '3px 10px', borderRadius: '20px', textTransform: 'uppercase', letterSpacing: '0.05em', backgroundColor: isCredit ? 'color-mix(in srgb, var(--c-primary) 12%, transparent)' : 'rgba(239,68,68,0.1)', color: isCredit ? 'var(--c-primary)' : '#ef4444' }}>
                       {isCredit ? 'They Owe' : 'You Owe'}
                     </span>
                     <span style={{ fontSize: '10px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>

@@ -115,7 +115,7 @@ export default function SpiritualDashboard({
                 width: `${totalCount > 0 ? (completedCount / totalCount) * 100 : 0}%`,
                 height: '100%',
                 borderRadius: '4px',
-                backgroundColor: completedCount === totalCount ? 'var(--c-secondary)' : 'var(--c-primary)',
+                backgroundColor: completedCount === totalCount ? 'var(--c-primary)' : 'var(--c-primary)',
                 transition: 'width 0.4s ease',
               }} />
             </div>
@@ -128,7 +128,7 @@ export default function SpiritualDashboard({
             {initialTodayData.habits.map(habit => (
               <div key={habit.id} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {habit.isCompleted ? (
-                  <CheckCircle2 size={16} color="var(--c-secondary)" />
+                  <CheckCircle2 size={16} color="var(--c-primary)" />
                 ) : (
                   <Circle size={16} color="var(--c-on-surface-variant)" style={{ opacity: 0.5 }} />
                 )}
@@ -145,8 +145,8 @@ export default function SpiritualDashboard({
             marginTop: '8px',
             marginBottom: '20px',
             padding: '10px 14px',
-            backgroundColor: 'rgba(195, 150, 38, 0.05)',
-            border: '1px solid rgba(195, 150, 38, 0.15)',
+            backgroundColor: 'color-mix(in srgb, var(--c-primary) 5%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--c-primary) 15%, transparent)',
             borderRadius: '10px',
             display: 'flex',
             alignItems: 'center',
@@ -165,8 +165,8 @@ export default function SpiritualDashboard({
             marginTop: '8px',
             marginBottom: '20px',
             padding: '10px 14px',
-            backgroundColor: 'rgba(195, 150, 38, 0.05)',
-            border: '1px solid rgba(195, 150, 38, 0.15)',
+            backgroundColor: 'color-mix(in srgb, var(--c-primary) 5%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--c-primary) 15%, transparent)',
             borderRadius: '10px',
             display: 'flex',
             alignItems: 'center',
@@ -199,7 +199,7 @@ export default function SpiritualDashboard({
       {/* AZKAAR COLLECTION LINK */}
       <div className="card" style={{ padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'rgba(195, 150, 38, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-primary)' }}>
+          <div style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--c-primary)' }}>
             <ScrollText size={24} />
           </div>
           <div>
@@ -260,7 +260,7 @@ export default function SpiritualDashboard({
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
 
         <InsightCard
-          icon={<Plus color="var(--c-secondary)" size={22} />}
+          icon={<Plus color="var(--c-primary)" size={22} />}
           title="Good Deeds Log"
           accentColor="var(--c-primary)"
           historyLabel="Logged Deeds History"

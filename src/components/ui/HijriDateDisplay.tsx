@@ -88,7 +88,7 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
           <div 
             style={{
               padding: '10px',
-              backgroundColor: 'rgba(191, 145, 41, 0.1)',
+              backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)',
               color: 'var(--c-primary)',
               borderRadius: '12px',
               display: 'flex',
@@ -204,7 +204,7 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
                     borderRadius: '12px',
                     border: isCurrent ? '2px solid var(--c-primary)' : '1.5px solid var(--c-outline-variant)',
                     backgroundColor: isCurrent ? 'var(--c-primary-container)' : 'var(--c-surface-container-lowest)',
-                    boxShadow: isCurrent ? 'var(--shadow-glow-primary)' : 'none',
+                    boxShadow: isCurrent ? 'var(--shadow-sm)' : 'none',
                     textAlign: 'center',
                     position: 'relative',
                     transition: 'all 0.2s ease',
@@ -217,7 +217,7 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.transform = 'translateY(0)';
-                    e.currentTarget.style.boxShadow = isCurrent ? 'var(--shadow-glow-primary)' : 'none';
+                    e.currentTarget.style.boxShadow = isCurrent ? 'var(--shadow-sm)' : 'none';
                   }}
                 >
                   {isCurrent && (
@@ -233,7 +233,7 @@ export default function HijriDateDisplay({ baseOffset, showControls = false }: P
                         borderRadius: '10px',
                         textTransform: 'uppercase',
                         letterSpacing: '0.04em',
-                        boxShadow: 'var(--shadow-glow-primary)'
+                        boxShadow: 'var(--shadow-sm)'
                       }}
                     >
                       Current

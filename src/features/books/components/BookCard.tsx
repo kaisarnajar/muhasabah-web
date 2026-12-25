@@ -17,10 +17,10 @@ export default function BookCard({ book, onView, onEdit, onDelete }: Props) {
     <div className="card"
       onClick={() => onView(book)}
       style={{ display: 'flex', flexDirection: 'column', gap: '14px', padding: '24px', borderRadius: '16px', border: '1.5px solid var(--c-outline-variant)', backgroundColor: 'var(--c-surface-container-low)', transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)', position: 'relative', boxShadow: 'var(--shadow-sm)', cursor: 'pointer' }}
-      onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.borderColor = 'var(--c-primary)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(191,145,41,0.12)'; }}
+      onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.borderColor = 'var(--c-primary)'; e.currentTarget.style.boxShadow = '0 8px 24px color-mix(in srgb, var(--c-primary) 12%, transparent)'; }}
       onMouseLeave={(e) => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = 'var(--c-outline-variant)'; e.currentTarget.style.boxShadow = 'var(--shadow-sm)'; }}>
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-        <div style={{ padding: '10px', backgroundColor: 'rgba(191,145,41,0.1)', color: 'var(--c-primary)', borderRadius: '12px', display: 'flex', flexShrink: 0 }}><BookOpen size={20} /></div>
+        <div style={{ padding: '10px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', color: 'var(--c-primary)', borderRadius: '12px', display: 'flex', flexShrink: 0 }}><BookOpen size={20} /></div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h4 className="text-title-md" style={{ margin: 0, fontWeight: 700, color: 'var(--c-on-surface)', wordBreak: 'break-word', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 1, WebkitBoxOrient: 'vertical' }}>{book.title}</h4>
           {book.author && <p style={{ margin: '4px 0 0 0', fontSize: '12px', fontWeight: 600, color: 'var(--c-on-surface-variant)' }}>by {book.author}</p>}

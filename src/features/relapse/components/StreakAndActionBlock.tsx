@@ -16,7 +16,7 @@ export default function StreakAndActionBlock({ initialLogs, onOpenAddModal }: St
       {/* Streak card */}
       <div className="card highlight-card" style={{ padding: '24px', borderRadius: '16px', display: 'flex', flexDirection: 'column', gap: '16px', borderTop: '3px solid var(--c-primary)', justifyContent: 'center' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'rgba(195,150,38,0.12)', color: 'var(--c-primary)' }}>
+          <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '50%', backgroundColor: 'color-mix(in srgb, var(--c-primary) 12%, transparent)', color: 'var(--c-primary)' }}>
             <Flame size={22} />
           </span>
           <div>

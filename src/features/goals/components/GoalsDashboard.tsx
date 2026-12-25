@@ -148,8 +148,8 @@ export function GoalsDashboard({ goals }: { goals: Goal[] }) {
                   fontWeight: 700,
                   padding: '4px 10px',
                   borderRadius: '20px',
-                  backgroundColor: 'rgba(195, 150, 38, 0.08)',
-                  border: '1px solid rgba(195, 150, 38, 0.2)',
+                  backgroundColor: 'color-mix(in srgb, var(--c-primary) 8%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--c-primary) 20%, transparent)',
                   color: 'var(--c-primary)',
                   textTransform: 'uppercase'
                 }}
@@ -162,8 +162,8 @@ export function GoalsDashboard({ goals }: { goals: Goal[] }) {
                   fontWeight: 700,
                   padding: '4px 10px',
                   borderRadius: '20px',
-                  backgroundColor: selectedGoal.priority === 'HIGH' ? 'var(--c-error-container)' : selectedGoal.priority === 'MEDIUM' ? 'var(--c-secondary-container)' : 'var(--c-surface-variant)',
-                  color: selectedGoal.priority === 'HIGH' ? 'var(--c-on-error-container)' : selectedGoal.priority === 'MEDIUM' ? 'var(--c-on-secondary-container)' : 'var(--c-on-surface-variant)'
+                  backgroundColor: selectedGoal.priority === 'HIGH' ? 'var(--c-error-container)' : selectedGoal.priority === 'MEDIUM' ? 'var(--c-primary-container)' : 'var(--c-surface-variant)',
+                  color: selectedGoal.priority === 'HIGH' ? 'var(--c-on-error-container)' : selectedGoal.priority === 'MEDIUM' ? 'var(--c-on-primary-container)' : 'var(--c-on-surface-variant)'
                 }}
               >
                 {selectedGoal.priority} PRIORITY

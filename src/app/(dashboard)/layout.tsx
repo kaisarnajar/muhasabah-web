@@ -40,13 +40,9 @@ export default async function DashboardLayout({
   ];
 
   return (
-    <div className="app-layout">
+    <>
       <Navigation notifications={notifications} />
-      <main className="main-content" style={{ width: '100%' }}>
-        <div className="container-max">
-          {children}
-        </div>
-      </main>
-    </div>
+      <main className="main-content">{children}</main>
+    </>
   );
 }

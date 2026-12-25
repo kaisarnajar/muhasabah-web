@@ -299,7 +299,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             height: '450px',
             borderRadius: '50%',
             background: isRunning 
-              ? 'radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0) 70%)' 
+              ? 'radial-gradient(circle, color-mix(in srgb, var(--c-primary) 15%, transparent) 0%, color-mix(in srgb, var(--c-primary) 0%, transparent) 70%)' 
               : 'radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0) 70%)',
             pointerEvents: 'none',
             transition: 'all 1s ease'
@@ -313,8 +313,8 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               width: '42px',
               height: '42px',
               borderRadius: '14px',
-              backgroundColor: 'rgba(212, 175, 55, 0.15)',
-              border: '1px solid rgba(212, 175, 55, 0.3)',
+              backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -339,7 +339,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 padding: '10px 16px',
                 borderRadius: '24px',
                 border: '1px solid var(--c-outline)',
-                backgroundColor: soundEnabled ? 'rgba(212, 175, 55, 0.15)' : 'var(--c-surface-container-high)',
+                backgroundColor: soundEnabled ? 'color-mix(in srgb, var(--c-primary) 15%, transparent)' : 'var(--c-surface-container-high)',
                 color: soundEnabled ? 'var(--c-primary)' : 'var(--c-on-surface-variant)',
                 cursor: 'pointer',
                 fontSize: '13px',
@@ -395,7 +395,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                   border: selectedMinutes === mins ? '1px solid var(--c-primary)' : '1px solid var(--c-outline)',
                   cursor: 'pointer',
                   transition: 'all 0.2s',
-                  boxShadow: selectedMinutes === mins ? 'var(--shadow-glow-primary)' : 'none'
+                  boxShadow: selectedMinutes === mins ? 'var(--shadow-sm)' : 'none'
                 }}
               >
                 {mins} Mins
@@ -444,7 +444,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
           {/* Circular Progress & Clock Ring */}
           <div style={{ position: 'relative', width: '320px', height: '320px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '12px 0' }}>
-            <svg viewBox={`0 0 ${radius * 2} ${radius * 2}`} style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)', filter: 'drop-shadow(0 0 16px rgba(191, 145, 41, 0.2))' }}>
+            <svg viewBox={`0 0 ${radius * 2} ${radius * 2}`} style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)', filter: 'drop-shadow(0 0 16px color-mix(in srgb, var(--c-primary) 20%, transparent))' }}>
               <circle
                 stroke="var(--c-outline-variant)"
                 fill="transparent"
@@ -489,8 +489,8 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 gap: '6px',
                 padding: '4px 14px',
                 borderRadius: '20px',
-                backgroundColor: isRunning ? 'rgba(212, 175, 55, 0.15)' : 'var(--c-surface-container-high)',
-                border: isRunning ? '1px solid rgba(212, 175, 55, 0.3)' : '1px solid var(--c-outline)',
+                backgroundColor: isRunning ? 'color-mix(in srgb, var(--c-primary) 15%, transparent)' : 'var(--c-surface-container-high)',
+                border: isRunning ? '1px solid color-mix(in srgb, var(--c-primary) 30%, transparent)' : '1px solid var(--c-outline)',
                 marginTop: '4px'
               }}>
                 <span style={{ 
@@ -549,11 +549,11 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
                 minHeight: '52px',
                 background: isRunning 
                   ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' 
-                  : 'var(--c-primary-gradient)',
+                  : 'var(--c-primary)',
                 color: 'var(--c-on-primary)',
                 border: 'none',
                 cursor: 'pointer',
-                boxShadow: 'var(--shadow-glow-primary)',
+                boxShadow: 'var(--shadow-sm)',
                 transition: 'all 0.2s'
               }}
             >
@@ -651,7 +651,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             width: '40px',
             height: '40px',
             borderRadius: '12px',
-            backgroundColor: 'rgba(212, 175, 55, 0.15)',
+            backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -702,7 +702,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
               padding: '8px 14px',
               borderRadius: '20px',
               border: '1px solid var(--c-primary)',
-              backgroundColor: 'rgba(212, 175, 55, 0.1)',
+              backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)',
               color: 'var(--c-primary)',
               cursor: 'pointer',
               fontSize: '13px',
@@ -817,7 +817,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
             <defs>
               <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="var(--c-primary)" />
-                <stop offset="100%" stopColor="var(--c-secondary)" />
+                <stop offset="100%" stopColor="var(--c-primary)" />
               </linearGradient>
             </defs>
           </svg>

@@ -305,7 +305,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
   const sectionHeader = (icon: React.ReactNode, title: string, subtitle: string, rightElement?: React.ReactNode) => (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--c-primary-gradient)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', flexShrink: 0 }}>
+        <div style={{ width: '40px', height: '40px', borderRadius: '12px', background: 'var(--c-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', flexShrink: 0 }}>
           {icon}
         </div>
         <div>
@@ -432,7 +432,7 @@ export default function TimetableForm({ initialData, prayerTimes }: TimetableFor
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = 'var(--c-primary)';
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 6px 16px rgba(191,145,41,0.08)';
+                e.currentTarget.style.boxShadow = '0 6px 16px color-mix(in srgb, var(--c-primary) 8%, transparent)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = 'var(--c-outline-variant)';

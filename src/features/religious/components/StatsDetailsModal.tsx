@@ -42,7 +42,7 @@ function PrayerDays({ prayer, items }: { prayer: string; items: PrayerDay[] }) {
           {item.date.toLocaleDateString(undefined, LONG_DATE)}
         </span>
         {!['Tahajjud', 'Azkaar'].includes(prayer) && item.isCompleted && (
-          <span style={{ fontSize: '11px', color: item.prayedWithJamaat ? 'var(--c-secondary)' : 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+          <span style={{ fontSize: '11px', color: item.prayedWithJamaat ? 'var(--c-primary)' : 'var(--c-on-surface-variant)', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
             <Users size={12} /> {item.prayedWithJamaat ? 'Prayed in Congregation' : 'Prayed Individually'}
           </span>
         )}

@@ -89,7 +89,7 @@ export default function AzkaarList({ heading, azkaar, defaultReference, titlePad
             {/* Benefit & Reference */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {item.benefit && (
-                <div style={{ display: 'flex', alignItems: 'start', gap: '8px', color: 'var(--c-secondary)', fontSize: '14px' }}>
+                <div style={{ display: 'flex', alignItems: 'start', gap: '8px', color: 'var(--c-primary)', fontSize: '14px' }}>
                   <BookOpen size={16} style={{ marginTop: '2px', flexShrink: 0 }} />
                   <span><span style={{ fontWeight: 600 }}>Benefit:</span> {item.benefit}</span>
                 </div>

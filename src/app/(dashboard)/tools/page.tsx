@@ -5,7 +5,7 @@ export default async function ToolsPage() {
   const sessions = await getFocusSessions();
 
   return (
-    <div style={{ padding: '0 24px 60px 24px' }}>
+    <div className="container-max">
       <ToolsDashboard initialSessions={sessions} />
     </div>
   );

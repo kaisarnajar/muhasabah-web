@@ -74,7 +74,7 @@ export default function IbadahDetailModal({ selectedRecord, onClose }: IbadahDet
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', paddingRight: '28px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <ScrollText color="var(--c-secondary)" size={22} />
+            <ScrollText color="var(--c-primary)" size={22} />
             <h3 className="text-headline-sm" style={{ margin: 0, fontWeight: 700 }}>
               {new Date(selectedRecord.date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
             </h3>
@@ -109,8 +109,8 @@ export default function IbadahDetailModal({ selectedRecord, onClose }: IbadahDet
           <span
             className="text-label-sm"
             style={{
-              backgroundColor: selectedRecord.completedCount === selectedRecord.totalCount ? 'var(--c-secondary-container)' : 'var(--c-primary-container)',
-              color: selectedRecord.completedCount === selectedRecord.totalCount ? 'var(--c-on-secondary-container)' : 'var(--c-primary)',
+              backgroundColor: selectedRecord.completedCount === selectedRecord.totalCount ? 'var(--c-primary-container)' : 'var(--c-primary-container)',
+              color: selectedRecord.completedCount === selectedRecord.totalCount ? 'var(--c-on-primary-container)' : 'var(--c-primary)',
               padding: '4px 12px',
               borderRadius: '16px',
               fontWeight: 700,
@@ -134,13 +134,13 @@ export default function IbadahDetailModal({ selectedRecord, onClose }: IbadahDet
                     gap: '12px',
                     padding: '14px 16px',
                     borderRadius: '12px',
-                    backgroundColor: habit.isCompleted ? 'rgba(195, 150, 38, 0.06)' : 'var(--c-surface-container-low)',
+                    backgroundColor: habit.isCompleted ? 'color-mix(in srgb, var(--c-primary) 6%, transparent)' : 'var(--c-surface-container-low)',
                     border: `1px solid ${habit.isCompleted ? 'var(--c-primary)' : 'var(--c-outline-variant)'}`,
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
                     {habit.isCompleted ? (
-                      <CheckCircle2 size={18} color="var(--c-secondary)" />
+                      <CheckCircle2 size={18} color="var(--c-primary)" />
                     ) : (
                       <Circle size={18} color="var(--c-on-surface-variant)" style={{ opacity: 0.5 }} />
                     )}
@@ -168,12 +168,12 @@ export default function IbadahDetailModal({ selectedRecord, onClose }: IbadahDet
                         borderRadius: '999px',
                         whiteSpace: 'nowrap',
                         fontWeight: 600,
-                        border: `1px solid ${habit.isCompleted && habit.prayedWithJamaat ? 'var(--c-secondary)' : 'var(--c-outline-variant)'}`,
-                        background: habit.isCompleted && habit.prayedWithJamaat ? 'var(--c-secondary-container)' : 'transparent',
+                        border: `1px solid ${habit.isCompleted && habit.prayedWithJamaat ? 'var(--c-primary)' : 'var(--c-outline-variant)'}`,
+                        background: habit.isCompleted && habit.prayedWithJamaat ? 'var(--c-primary-container)' : 'transparent',
                         color: !habit.isCompleted
                           ? 'var(--c-on-surface-variant)'
                           : habit.prayedWithJamaat
-                            ? 'var(--c-on-secondary-container)'
+                            ? 'var(--c-on-primary-container)'
                             : 'var(--c-on-surface-variant)',
                       }}
                     >

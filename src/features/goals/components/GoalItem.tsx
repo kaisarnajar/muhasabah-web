@@ -36,8 +36,8 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
         height: '240px',
         padding: '20px',
         borderRadius: '16px',
-        border: goal.isTopGoal ? '1.5px solid var(--c-primary)' : '1.5px solid rgba(191, 145, 41, 0.25)', 
-        backgroundColor: goal.isTopGoal ? 'rgba(220, 174, 46, 0.04)' : 'var(--c-surface-container-low)',
+        border: goal.isTopGoal ? '1.5px solid var(--c-primary)' : '1.5px solid color-mix(in srgb, var(--c-primary) 25%, transparent)', 
+        backgroundColor: goal.isTopGoal ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' : 'var(--c-surface-container-low)',
         cursor: 'pointer',
         position: 'relative',
         overflow: 'hidden',
@@ -52,7 +52,7 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = 'translateY(0)';
         e.currentTarget.style.boxShadow = 'var(--shadow-sm)';
-        e.currentTarget.style.borderColor = goal.isTopGoal ? 'var(--c-primary)' : 'rgba(191, 145, 41, 0.25)';
+        e.currentTarget.style.borderColor = goal.isTopGoal ? 'var(--c-primary)' : 'color-mix(in srgb, var(--c-primary) 25%, transparent)';
       }}
     >
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minHeight: 0 }}>

@@ -145,12 +145,8 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
   };
 
   return (
-    <div className="card">
+    <div className="container-max">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <Receipt color="var(--c-primary)" size={28} />
-          <h2 className="text-headline-md" style={{ margin: 0 }}>Financial Tracker</h2>
-        </div>
         
         <ExportButton transactions={transactionsInPeriod} />
       </div>
@@ -228,7 +224,7 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
           style={{ 
             fontWeight: activeTab === 'INCOME' ? 'bold' : 'normal',
             color: activeTab === 'INCOME' ? 'var(--c-on-surface)' : 'var(--c-on-surface-variant)',
-            borderBottom: activeTab === 'INCOME' ? '2px solid var(--c-secondary)' : 'none',
+            borderBottom: activeTab === 'INCOME' ? '2px solid var(--c-primary)' : 'none',
             paddingBottom: '4px',
             textDecoration: 'none'
           }}>
@@ -248,10 +244,10 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
             textDecoration: 'none',
             whiteSpace: 'nowrap',
             backgroundColor: activeCategory === 'all' 
-              ? (activeTab === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)') 
+              ? (activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)') 
               : 'var(--c-surface-container-high)',
             color: activeCategory === 'all'
-              ? (activeTab === 'INCOME' ? 'var(--c-on-secondary)' : 'var(--c-on-error)')
+              ? (activeTab === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)')
               : 'var(--c-on-surface-variant)',
             border: activeCategory === 'all' ? 'none' : '1px solid var(--c-outline-variant)',
             transition: 'background-color 0.2s, color 0.2s'
@@ -271,10 +267,10 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
               textDecoration: 'none',
               whiteSpace: 'nowrap',
               backgroundColor: activeCategory === cat 
-                ? (activeTab === 'INCOME' ? 'var(--c-secondary)' : 'var(--c-error)') 
+                ? (activeTab === 'INCOME' ? 'var(--c-primary)' : 'var(--c-error)') 
                 : 'var(--c-surface-container-high)',
               color: activeCategory === cat
-                ? (activeTab === 'INCOME' ? 'var(--c-on-secondary)' : 'var(--c-on-error)')
+                ? (activeTab === 'INCOME' ? 'var(--c-on-primary)' : 'var(--c-on-error)')
                 : 'var(--c-on-surface-variant)',
               border: activeCategory === cat ? 'none' : '1px solid var(--c-outline-variant)',
               transition: 'background-color 0.2s, color 0.2s'

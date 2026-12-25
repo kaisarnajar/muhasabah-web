@@ -262,7 +262,7 @@ export function InstallPromptBanner() {
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
-              <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'rgba(212, 175, 55, 0.15)', color: '#d4af37' }}>
+              <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)', color: '#d4af37' }}>
                 <Smartphone size={24} />
               </div>
               <div>

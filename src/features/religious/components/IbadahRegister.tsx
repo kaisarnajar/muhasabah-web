@@ -78,7 +78,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
       <div className="card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <ScrollText color="var(--c-secondary)" size={24} />
+            <ScrollText color="var(--c-primary)" size={24} />
             <h2 className="text-headline-md" style={{ margin: 0, fontWeight: 700 }}>Ibadah Register</h2>
           </div>
           <button
@@ -114,8 +114,8 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
               marginBottom: '24px', 
               padding: '20px 24px', 
               borderRadius: '16px', 
-              border: '1.5px solid rgba(220, 174, 46, 0.3)', 
-              background: 'linear-gradient(135deg, rgba(220, 174, 46, 0.08) 0%, rgba(220, 174, 46, 0.02) 100%)',
+              border: '1.5px solid color-mix(in srgb, var(--c-primary) 30%, transparent)', 
+              background: 'linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 8%, transparent) 0%, color-mix(in srgb, var(--c-primary) 2%, transparent) 100%)',
               display: 'flex',
               flexDirection: 'column',
               gap: '16px'
@@ -125,7 +125,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
               <div 
                 style={{ 
                   width: '36px', height: '36px', borderRadius: '10px', 
-                  backgroundColor: 'rgba(220, 174, 46, 0.15)', 
+                  backgroundColor: 'color-mix(in srgb, var(--c-primary) 15%, transparent)', 
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   color: 'var(--c-primary)' 
                 }}
@@ -173,7 +173,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                   fontSize: '14px',
                   cursor: (!pastDayDate || isLoadingNew) ? 'not-allowed' : 'pointer',
                   opacity: (!pastDayDate || isLoadingNew) ? 0.7 : 1,
-                  boxShadow: '0 4px 12px rgba(220, 174, 46, 0.25)'
+                  boxShadow: '0 4px 12px color-mix(in srgb, var(--c-primary) 25%, transparent)'
                 }}
               >
                 {isLoadingNew ? 'Loading...' : 'Continue'}
@@ -306,7 +306,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                         padding: 0,
                         overflow: 'hidden',
                         border: isToday ? '1px solid var(--c-primary)' : '1px solid var(--c-outline-variant)',
-                        boxShadow: isToday ? 'var(--shadow-glow-primary)' : 'var(--shadow-sm)',
+                        boxShadow: isToday ? 'var(--shadow-sm)' : 'var(--shadow-sm)',
                       }}
                     >
                       <div
@@ -339,8 +339,8 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                             <span
                               className="text-label-sm"
                               style={{
-                                backgroundColor: completionRate === 100 ? 'var(--c-secondary-container)' : 'var(--c-primary-container)',
-                                color: completionRate === 100 ? 'var(--c-on-secondary-container)' : 'var(--c-primary)',
+                                backgroundColor: completionRate === 100 ? 'var(--c-primary-container)' : 'var(--c-primary-container)',
+                                color: completionRate === 100 ? 'var(--c-on-primary-container)' : 'var(--c-primary)',
                                 padding: '2px 8px',
                                 borderRadius: '12px',
                                 fontWeight: 700,
@@ -407,7 +407,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
                             style={{
                               width: `${completionRate}%`,
                               height: '100%',
-                              backgroundColor: completionRate === 100 ? 'var(--c-secondary)' : 'var(--c-primary)',
+                              backgroundColor: completionRate === 100 ? 'var(--c-primary)' : 'var(--c-primary)',
                               transition: 'width 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
                             }}
                           />

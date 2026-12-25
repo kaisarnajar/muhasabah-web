@@ -109,7 +109,7 @@ export default function EntryDetailsModal({ isOpen, onClose, selectedEntry, cate
           )}
 
           {category === 'MISC' && selectedEntry.tag && (
-            <div style={{ display: 'flex', gap: '16px', fontSize: '12px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'rgba(191,145,41,0.06)', padding: '8px 12px', borderRadius: '8px', border: '1px dashed rgba(191,145,41,0.2)', width: 'fit-content' }}>
+            <div style={{ display: 'flex', gap: '16px', fontSize: '12px', fontWeight: 700, color: 'var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 6%, transparent)', padding: '8px 12px', borderRadius: '8px', border: '1px dashed color-mix(in srgb, var(--c-primary) 20%, transparent)', width: 'fit-content' }}>
               <span>🏷️ Tag: {selectedEntry.tag}</span>
             </div>
           )}

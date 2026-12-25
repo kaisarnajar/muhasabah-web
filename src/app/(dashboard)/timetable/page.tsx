@@ -2,7 +2,6 @@ import { getAuthenticatedUser } from '@/features/auth/actions';
 import TimetableForm from "@/features/timetable/components/TimetableForm";
 import TimetableDashboardCard from '@/components/dashboard/TimetableDashboardCard';
 import HijriDateDisplay from '@/components/ui/HijriDateDisplay';
-import { CalendarRange } from 'lucide-react';
 import { redirect } from 'next/navigation';
 import { getPrayerTimesAndMaghribStatus } from '@/features/timetable/actions';
 import { getOrCreateTimeTable } from '@/features/timetable/queries';
@@ -32,12 +31,7 @@ export default async function TimetablePage() {
   };
 
   return (
-    <div style={{ padding: '0 24px 60px 24px', display: 'flex', flexDirection: 'column', gap: '24px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <CalendarRange color="var(--c-primary)" size={28} />
-        <h2 className="text-headline-md" style={{ margin: 0 }}>Daily Time Table</h2>
-      </div>
-
+    <div className="container-max" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       <HijriDateDisplay baseOffset={baseOffset} showControls={true} />
 
       <div className="w-full" style={{ marginBottom: '12px' }}>

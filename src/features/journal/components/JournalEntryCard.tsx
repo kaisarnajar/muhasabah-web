@@ -162,8 +162,8 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
                 fontSize: '11px', 
                 fontWeight: 600, 
                 color: 'var(--c-primary)', 
-                backgroundColor: 'rgba(191,145,41,0.06)', 
-                border: '1.5px dashed rgba(191,145,41,0.2)',
+                backgroundColor: 'color-mix(in srgb, var(--c-primary) 6%, transparent)', 
+                border: '1.5px dashed color-mix(in srgb, var(--c-primary) 20%, transparent)',
                 padding: '2px 8px', 
                 borderRadius: '6px',
                 display: 'inline-flex',
@@ -203,7 +203,7 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
           ? '1.5px solid var(--c-primary)' 
           : '1.5px solid var(--c-outline-variant)',
         backgroundColor: entry.isPinned 
-          ? 'rgba(220, 174, 46, 0.04)' 
+          ? 'color-mix(in srgb, var(--c-primary) 4%, transparent)' 
           : 'var(--c-surface-container-low)',
         transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         minWidth: 0,
@@ -213,7 +213,7 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
       onMouseEnter={(e) => {
         e.currentTarget.style.transform = 'translateY(-4px)';
         e.currentTarget.style.borderColor = 'var(--c-primary)';
-        e.currentTarget.style.boxShadow = '0 8px 24px rgba(191,145,41,0.14)';
+        e.currentTarget.style.boxShadow = '0 8px 24px color-mix(in srgb, var(--c-primary) 14%, transparent)';
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.transform = 'none';
@@ -230,8 +230,8 @@ export default function JournalEntryCard({ entry, category, onClick }: Props) {
           position: 'absolute',
           top: '12px',
           right: '12px',
-          background: entry.isPinned ? 'rgba(220, 174, 46, 0.15)' : 'none',
-          border: entry.isPinned ? '1px solid rgba(220, 174, 46, 0.4)' : 'none',
+          background: entry.isPinned ? 'color-mix(in srgb, var(--c-primary) 15%, transparent)' : 'none',
+          border: entry.isPinned ? '1px solid color-mix(in srgb, var(--c-primary) 40%, transparent)' : 'none',
           cursor: 'pointer',
           padding: '4px',
           borderRadius: '50%',

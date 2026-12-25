@@ -43,7 +43,7 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
   const paginatedPersons = filteredPersons.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   return (
-    <div style={{ paddingBottom: '60px' }}>
+    <div className="container-max">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <h2 className="text-headline-md">Ledger</h2>
@@ -68,7 +68,7 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
             padding: '20px',
             borderRadius: '16px',
             backgroundColor: 'var(--c-surface-container-low)',
-            border: '1.5px solid rgba(191, 145, 41, 0.3)',
+            border: '1.5px solid color-mix(in srgb, var(--c-primary) 30%, transparent)',
             boxShadow: 'var(--shadow-sm)'
           }}
         >

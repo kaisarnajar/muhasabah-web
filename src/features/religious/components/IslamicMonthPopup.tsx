@@ -34,7 +34,7 @@ export default function IslamicMonthPopup({ monthNum, onClose }: Props) {
       case 'HISTORICAL':
         return { label: 'Historical Event', bg: 'rgba(59, 130, 246, 0.12)', color: '#2563eb', border: 'rgba(59, 130, 246, 0.3)' };
       case 'SACRED_MONTH':
-        return { label: 'Sacred Month', bg: 'rgba(220, 174, 46, 0.15)', color: 'var(--c-primary)', border: 'rgba(220, 174, 46, 0.4)' };
+        return { label: 'Sacred Month', bg: 'color-mix(in srgb, var(--c-primary) 15%, transparent)', color: 'var(--c-primary)', border: 'color-mix(in srgb, var(--c-primary) 40%, transparent)' };
       default:
         return { label: category, bg: 'var(--c-surface-container-high)', color: 'var(--c-on-surface)', border: 'var(--c-outline)' };
     }
@@ -85,7 +85,7 @@ export default function IslamicMonthPopup({ monthNum, onClose }: Props) {
                 {selectedMonthDetail.name}
               </h2>
               {selectedMonthDetail.isSacred && (
-                <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--c-primary)', backgroundColor: 'rgba(220, 174, 46, 0.1)', padding: '2px 8px', borderRadius: '12px', display: 'inline-block', marginTop: '4px' }}>
+                <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)', padding: '2px 8px', borderRadius: '12px', display: 'inline-block', marginTop: '4px' }}>
                   Sacred Month
                 </span>
               )}
@@ -139,10 +139,10 @@ export default function IslamicMonthPopup({ monthNum, onClose }: Props) {
                             fontSize: '13px',
                             fontWeight: 800,
                             color: 'var(--c-primary)',
-                            backgroundColor: 'rgba(220, 174, 46, 0.1)',
+                            backgroundColor: 'color-mix(in srgb, var(--c-primary) 10%, transparent)',
                             padding: '4px 10px',
                             borderRadius: '8px',
-                            border: '1px solid rgba(220, 174, 46, 0.2)'
+                            border: '1px solid color-mix(in srgb, var(--c-primary) 20%, transparent)'
                           }}
                         >
                           {ev.dayLabel}
