@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Play, Pause, RotateCcw, CheckCircle2, Clock, Sparkles, Volume2, VolumeX, Maximize2, Minimize2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, CheckCircle2, Clock, Volume2, VolumeX, Maximize2, Minimize2 } from 'lucide-react';
 import { addFocusSession } from '@/features/tools/actions';
 import { useToast } from '@/context/ToastContext';
 import { FocusSession } from '@prisma/client';
@@ -210,6 +210,8 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
         timerRef.current = null;
       }
     }
+    // secondsLeft only matters when the timer starts: listing it would restart the interval on every tick.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isRunning, updateRemainingTime]);
 
   const toggleStartPause = () => {

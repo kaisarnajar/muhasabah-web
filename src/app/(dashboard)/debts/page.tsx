@@ -4,7 +4,6 @@ import { UserPlus, ArrowRight, Wallet } from 'lucide-react';
 import AddPersonDialog from "@/features/debts/components/AddPersonDialog";
 import SearchInput from "@/components/ui/SearchInput";
 
-
 export default async function DebtsPage(props: { searchParams?: Promise<{ [key: string]: string | undefined }> }) {
   const searchParams = await props.searchParams;
   const persons = await getPersons();
@@ -13,9 +12,6 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
   // Calculate Net Balances per person
   // Credit (+): They owe me money.
   // Debit (-): I owe them money.
-  let totalTheyOweMe = 0;
-  let totalIOweThem = 0;
-
   const enrichedPersons = persons.map(person => {
     let netBalance = 0;
     person.debts.forEach(debt => {
@@ -26,15 +22,11 @@ export default async function DebtsPage(props: { searchParams?: Promise<{ [key: 
         netBalance -= amt;
       }
     });
-    
-    if (netBalance > 0) {
-      totalTheyOweMe += netBalance;
-    } else if (netBalance < 0) {
-      totalIOweThem += Math.abs(netBalance);
-    }
 
     return { ...person, netBalance };
   });
+  const totalTheyOweMe = enrichedPersons.reduce((sum, p) => sum + Math.max(p.netBalance, 0), 0);
+  const totalIOweThem = enrichedPersons.reduce((sum, p) => sum + Math.max(-p.netBalance, 0), 0);
 
   const filteredPersons = enrichedPersons.filter(person => 
     person.name.toLowerCase().includes(search.toLowerCase())
