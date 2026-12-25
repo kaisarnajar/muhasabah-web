@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { RelapseLog } from '@prisma/client';
 import { addRelapseLog, updateRelapseLog, deleteRelapseLog } from '@/features/relapse/actions';
 import { useToast } from '@/context/ToastContext';
+import { matchesFilterTab } from '@/lib/period';
 import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
 
 // Subcomponents
@@ -123,32 +124,10 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
   // Filter logs by period
   const filteredLogs = initialLogs.filter(log => {
     const d = new Date(log.date);
-    const now = new Date();
-
-    if (filterPeriod === 'ALL') return true;
     if (filterPeriod === 'TODAY') {
-      return d.toDateString() === now.toDateString();
+      return d.toDateString() === new Date().toDateString();
     }
-    if (filterPeriod === 'WEEK') {
-      const weekStart = new Date(now);
-      weekStart.setHours(0, 0, 0, 0);
-      weekStart.setDate(weekStart.getDate() - weekStart.getDay());
-      return d >= weekStart;
-    }
-    if (filterPeriod === 'MONTH') {
-      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-    }
-    if (filterPeriod === 'YEAR') {
-      return d.getFullYear() === now.getFullYear();
-    }
-    if (filterPeriod === 'CUSTOM') {
-      if (!customStart || !customEnd) return true;
-      const start = new Date(customStart);
-      const end = new Date(customEnd);
-      end.setHours(23, 59, 59, 999);
-      return d >= start && d <= end;
-    }
-    return true;
+    return matchesFilterTab(d, filterPeriod, customStart, customEnd);
   });
 
   const PAGE_SIZE = 20;

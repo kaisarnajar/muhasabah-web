@@ -6,17 +6,7 @@ import { X, ScrollText, CheckCircle2, Circle, Users, Pencil } from 'lucide-react
 import { getSpiritualTodayData } from '@/features/religious/actions';
 import TodayTrackerModal from './TodayTrackerModal';
 import { PRAYER_HABIT_NAMES } from '@/lib/spiritualHabits';
-import { QURAN_SURAHS } from '@/lib/quranData';
-
-interface HistoryRecord {
-  date: Date;
-  completedCount: number;
-  totalCount: number;
-  quranMemorization: string | null;
-  otherActivities: string | null;
-  shortcomings: string | null;
-  habits: Array<{ name: string; isCompleted: boolean; prayedWithJamaat: boolean }>;
-}
+import { formatQuranMemorization, type HistoryRecord } from '@/features/religious/stats';
 
 interface IbadahDetailModalProps {
   selectedRecord: HistoryRecord | null;
@@ -64,20 +54,6 @@ export default function IbadahDetailModal({ selectedRecord, onClose }: IbadahDet
       />
     );
   }
-
-  const formatQuranMemorization = (val: string | null): string => {
-    if (!val) return '';
-    try {
-      const parsed = JSON.parse(val);
-      if (parsed && typeof parsed === 'object' && 'surahNumber' in parsed) {
-        const surah = QURAN_SURAHS.find(s => s.number === parsed.surahNumber);
-        if (surah) {
-          return `Surah ${surah.englishName} (${parsed.surahNumber}), Verses ${parsed.fromVerse} - ${parsed.toVerse}`;
-        }
-      }
-    } catch {}
-    return val;
-  };
 
   return createPortal(
     <div

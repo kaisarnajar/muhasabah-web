@@ -5,6 +5,7 @@ import { Plus, Calendar, Clock, X, Dumbbell, Flame, Activity, Sparkles, Trophy }
 import { addFitnessLog, deleteFitnessLog, editFitnessLog } from '@/features/fitness/actions';
 import { Edit } from 'lucide-react';
 import DeleteConfirmButton from '@/components/ui/DeleteConfirmButton';
+import { matchesFilterTab } from '@/lib/period';
 import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
 import { useToast } from '@/context/ToastContext';
 import { FitnessLog } from '@prisma/client';
@@ -222,38 +223,16 @@ export default function FitnessDashboard({ initialLogs }: { initialLogs: Fitness
   // Filter logs by period
   const filteredLogs = initialLogs.filter(log => {
     const d = new Date(log.date);
-    const now = new Date();
-
     if (selectedYear !== 'all') {
       if (d.getFullYear().toString() !== selectedYear) {
         return false;
       }
     }
 
-    if (filterPeriod === 'ALL') return true;
     if (filterPeriod === 'TODAY') {
       return getLocalDateString(d, 'UTC') === getTodayDateString();
     }
-    if (filterPeriod === 'WEEK') {
-      const weekStart = new Date(now);
-      weekStart.setHours(0, 0, 0, 0);
-      weekStart.setDate(weekStart.getDate() - (weekStart.getDay() === 0 ? 6 : weekStart.getDay() - 1)); // Monday
-      return d >= weekStart;
-    }
-    if (filterPeriod === 'MONTH') {
-      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-    }
-    if (filterPeriod === 'YEAR') {
-      return d.getFullYear() === now.getFullYear();
-    }
-    if (filterPeriod === 'CUSTOM') {
-      if (!customStart || !customEnd) return true;
-      const start = new Date(customStart);
-      const end = new Date(customEnd);
-      end.setHours(23, 59, 59, 999);
-      return d >= start && d <= end;
-    }
-    return true;
+    return matchesFilterTab(d, filterPeriod, customStart, customEnd, 'monday');
   });
 
   // pagination

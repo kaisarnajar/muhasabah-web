@@ -2,10 +2,12 @@
 
 import { Calendar } from 'lucide-react';
 import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
+import type { Period } from '@/lib/period';
+import type { StatsDetail } from '@/features/religious/stats';
 
 interface PrayerStatsProps {
-  statsFilter: 'day' | 'week' | 'month' | 'year' | 'all' | 'custom';
-  setStatsFilter: (filter: 'day' | 'week' | 'month' | 'year' | 'all' | 'custom') => void;
+  statsFilter: Period;
+  setStatsFilter: (filter: Period) => void;
   statsCustomStart: string;
   setStatsCustomStart: (start: string) => void;
   statsCustomEnd: string;
@@ -13,7 +15,7 @@ interface PrayerStatsProps {
   isStatsCustomRangeOpen: boolean;
   setIsStatsCustomRangeOpen: (isOpen: boolean) => void;
   monthlyStats: Record<string, { completed: number; jamaat: number; total: number }>;
-  setActiveStatsDetail: (detail: { type: 'prayer' | 'quran' | 'deeds'; title: string; prayerName?: string }) => void;
+  setActiveStatsDetail: (detail: StatsDetail) => void;
 }
 
 export default function PrayerStats({

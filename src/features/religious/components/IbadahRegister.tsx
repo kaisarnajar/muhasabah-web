@@ -6,25 +6,16 @@ import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
 import IbadahDetailModal from './IbadahDetailModal';
 import TodayTrackerModal from './TodayTrackerModal';
 import { getSpiritualTodayData } from '@/features/religious/actions';
-import { QURAN_SURAHS } from '@/lib/quranData';
+import { formatQuranMemorization, type HistoryRecord } from '@/features/religious/stats';
+import { getPeriodRange, isInRange, type Period } from '@/lib/period';
 import { getTodayDateString, getLocalDateString } from '@/lib/dateUtils';
-
-interface HistoryRecord {
-  date: Date;
-  completedCount: number;
-  totalCount: number;
-  quranMemorization: string | null;
-  otherActivities: string | null;
-  shortcomings: string | null;
-  habits: Array<{ name: string; isCompleted: boolean; prayedWithJamaat: boolean }>;
-}
 
 interface IbadahRegisterProps {
   initialHistory: HistoryRecord[];
 }
 
 export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) {
-  const [registerFilter, setRegisterFilter] = useState<'day' | 'week' | 'month' | 'year' | 'all' | 'custom'>('all');
+  const [registerFilter, setRegisterFilter] = useState<Period>('all');
   const [registerCustomStart, setRegisterCustomStart] = useState<string>('');
   const [registerCustomEnd, setRegisterCustomEnd] = useState<string>('');
   const [isRegisterCustomRangeOpen, setIsRegisterCustomRangeOpen] = useState(false);
@@ -53,20 +44,6 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
     }
   };
 
-  const formatQuranMemorization = (val: string | null): string => {
-    if (!val) return '';
-    try {
-      const parsed = JSON.parse(val);
-      if (parsed && typeof parsed === 'object' && 'surahNumber' in parsed) {
-        const surah = QURAN_SURAHS.find(s => s.number === parsed.surahNumber);
-        if (surah) {
-          return `Surah ${surah.englishName} (${parsed.surahNumber}), Verses ${parsed.fromVerse} - ${parsed.toVerse}`;
-        }
-      }
-    } catch {}
-    return val;
-  };
-
   const availableYears = Array.from(
     new Set([
       new Date().getFullYear(),
@@ -76,10 +53,10 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
     ])
   ).sort((a, b) => b - a);
 
+  const range = getPeriodRange(registerFilter, registerCustomStart, registerCustomEnd);
   const filteredHistory = initialHistory.filter(record => {
     const recDate = new Date(record.date);
-    const today = new Date();
-    
+
     // Apply Year Dropdown if selected
     if (selectedYear !== 'all') {
       if (recDate.getFullYear().toString() !== selectedYear) {
@@ -87,59 +64,7 @@ export default function IbadahRegister({ initialHistory }: IbadahRegisterProps) 
       }
     }
 
-    let startLimit: Date | null = null;
-    let endLimit: Date | null = null;
-
-    if (registerFilter === 'day') {
-      const start = new Date(today);
-      start.setHours(0, 0, 0, 0);
-      startLimit = start;
-      const end = new Date(today);
-      end.setHours(23, 59, 59, 999);
-      endLimit = end;
-    } else if (registerFilter === 'week') {
-      const day = today.getDay();
-      const diff = today.getDate() - day + (day === 0 ? -6 : 1);
-      const monday = new Date(today.setDate(diff));
-      monday.setHours(0, 0, 0, 0);
-      startLimit = monday;
-      
-      const sunday = new Date(monday);
-      sunday.setDate(monday.getDate() + 6);
-      sunday.setHours(23, 59, 59, 999);
-      endLimit = sunday;
-    } else if (registerFilter === 'month') {
-      const start = new Date(today.getFullYear(), today.getMonth(), 1);
-      start.setHours(0, 0, 0, 0);
-      startLimit = start;
-      
-      const end = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-      end.setHours(23, 59, 59, 999);
-      endLimit = end;
-    } else if (registerFilter === 'year') {
-      const start = new Date(today.getFullYear(), 0, 1);
-      start.setHours(0, 0, 0, 0);
-      startLimit = start;
-      
-      const end = new Date(today.getFullYear(), 11, 31);
-      end.setHours(23, 59, 59, 999);
-      endLimit = end;
-    } else if (registerFilter === 'custom') {
-      if (registerCustomStart) {
-        const start = new Date(registerCustomStart);
-        start.setHours(0, 0, 0, 0);
-        startLimit = start;
-      }
-      if (registerCustomEnd) {
-        const end = new Date(registerCustomEnd);
-        end.setHours(23, 59, 59, 999);
-        endLimit = end;
-      }
-    }
-
-    if (startLimit && recDate < startLimit) return false;
-    if (endLimit && recDate > endLimit) return false;
-    return true;
+    return isInRange(recDate, range);
   });
 
   const PAGE_SIZE = 20;

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Plus } from 'lucide-react';
 import { JournalEntry, JournalCategory } from '@prisma/client';
+import { matchesFilterTab } from '@/lib/period';
 import CustomDateRangeDialog from '@/components/ui/CustomDateRangeDialog';
 import SearchInput from '@/components/ui/SearchInput';
 
@@ -50,32 +51,10 @@ export default function JournalDashboard({ category, initialEntries }: Props) {
   // Filter entries by time period
   const filteredEntries = initialEntries.filter(entry => {
     const d = new Date(entry.date);
-    const now = new Date();
-
-    if (filterPeriod === 'ALL') return true;
     if (filterPeriod === 'TODAY') {
       return getLocalDateString(d, 'UTC') === getTodayDateString();
     }
-    if (filterPeriod === 'WEEK') {
-      const weekStart = new Date(now);
-      weekStart.setHours(0, 0, 0, 0);
-      weekStart.setDate(weekStart.getDate() - weekStart.getDay());
-      return d >= weekStart;
-    }
-    if (filterPeriod === 'MONTH') {
-      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-    }
-    if (filterPeriod === 'YEAR') {
-      return d.getFullYear() === now.getFullYear();
-    }
-    if (filterPeriod === 'CUSTOM') {
-      if (!customStart || !customEnd) return true;
-      const start = new Date(customStart);
-      const end = new Date(customEnd);
-      end.setHours(23, 59, 59, 999);
-      return d >= start && d <= end;
-    }
-    return true;
+    return matchesFilterTab(d, filterPeriod, customStart, customEnd);
   }).filter(entry => {
     if (!search) return true;
     const term = search.toLowerCase();

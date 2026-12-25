@@ -6,27 +6,15 @@ import { Moon, Plus, X, Users, User, CheckCircle2 } from 'lucide-react';
 import { saveSpiritualDayData } from '@/features/religious/actions';
 import { useToast } from '@/context/ToastContext';
 import { PRAYER_HABIT_NAMES } from '@/lib/spiritualHabits';
-
-interface HabitStatus {
-  id: number;
-  name: string;
-  isCompleted: boolean;
-  prayedWithJamaat: boolean;
-}
+import { getTodayDateString, formatDateForDisplay } from '@/lib/dateUtils';
+import type { DayData, HabitStatus } from '@/features/religious/stats';
 
 interface TodayTrackerModalProps {
   isOpen: boolean;
   onClose: () => void;
   dateStr: string;
-  initialTodayData: {
-    habits: HabitStatus[];
-    quranMemorization: string | null;
-    otherActivities: string | null;
-    shortcomings: string | null;
-  };
+  initialTodayData: DayData;
 }
-
-import { getTodayDateString, formatDateForDisplay } from '@/lib/dateUtils';
 
 export default function TodayTrackerModal({ isOpen, onClose, dateStr, initialTodayData }: TodayTrackerModalProps) {
   const { showToast } = useToast();
