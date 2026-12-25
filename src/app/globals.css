@@ -305,7 +305,7 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
 
 /* Prayer windows */
 .wall { background: linear-gradient(var(--c-wall), var(--c-wall-deep)); color: var(--c-ink); }
-.windows { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.windows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .window { display: block; text-align: center; border-radius: 12px; }
 .window svg { display: block; width: 100%; height: auto; overflow: visible; }
 .window .name { display: block; margin-top: 8px; font-family: var(--font-display); font-weight: 400; font-size: 19px; }
@@ -332,7 +332,7 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
 .window-choices button[aria-pressed='true'] { background: var(--c-ink); color: var(--c-background); }
 
 @media (max-width: 640px) {
-  .window .name { font-size: 16px; }
+  .window .name { font-size: min(16px, 4.1vw); }
   .window .time { font-size: 13px; }
 }
 
