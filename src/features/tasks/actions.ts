@@ -85,7 +85,7 @@ export async function addWeekendTask(title: string) {
   const created = await prisma.weekendTask.create({
     data: { title, userId: user.id },
   });
-  revalidatePath('/tasks/weekend');
+  revalidatePath('/tasks');
   return { id: created.id };
 }
 
@@ -95,7 +95,7 @@ export async function deleteWeekendTask(id: number) {
   await prisma.weekendTask.deleteMany({
     where: { id, userId: user.id },
   });
-  revalidatePath('/tasks/weekend');
+  revalidatePath('/tasks');
 }
 
 export async function updateWeekendTaskStatus(id: number, status: string, weekStartDateStr: string) {
@@ -134,7 +134,7 @@ export async function updateWeekendTaskStatus(id: number, status: string, weekSt
       }
     });
   }
-  revalidatePath('/tasks/weekend');
+  revalidatePath('/tasks');
 }
 
 // --- RECURRING TRACKERS ---
