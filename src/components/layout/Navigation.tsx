@@ -28,6 +28,12 @@ function Alerts({ notifications }: { notifications: AppNotification[] }) {
   ));
 }
 
+/** Moves the open tab into the strip on a narrow screen. */
+const showTab = (tab: HTMLElement | null) => {
+  const strip = tab?.parentElement;
+  if (tab && strip) strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+};
+
 export default function Navigation({ notifications }: { notifications: AppNotification[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState<OpenMenu>(null);
@@ -117,6 +123,7 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
                   <Link
                     key={page.href}
                     href={page.href}
+                    ref={page === current.page ? showTab : undefined}
                     className={page === current.page ? 'active' : ''}
                     aria-current={page === current.page ? 'page' : undefined}
                   >

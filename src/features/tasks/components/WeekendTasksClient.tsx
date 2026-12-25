@@ -106,7 +106,7 @@ export default function WeekendTasksClient({ initialTasks }: { initialTasks: Tas
             <button key={week} type="button" className="entry" onClick={() => setOpenWeek(week)}>
               <span className="entry-main">
                 <span className="entry-title">{weekLabel(week)}</span>
-                <span className="entry-sub">{done.map(task => task.title).join(', ') || 'Nothing done'}</span>
+                <span className="entry-sub clamp" style={{ WebkitLineClamp: 1 }}>{done.map(task => task.title).join(', ') || 'Nothing done'}</span>
               </span>
               <span className="entry-end">{done.length}/{initialTasks.length}</span>
             </button>

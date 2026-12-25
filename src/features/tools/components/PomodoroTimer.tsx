@@ -266,9 +266,7 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
       return;
     }
 
-    if (confirm(`Save ${elapsedMinutes} ${elapsedMinutes === 1 ? 'minute' : 'minutes'} of focus?`)) {
-      handleCompleteSession(elapsedMinutes);
-    }
+    handleCompleteSession(elapsedMinutes);
   };
 
   // Format MM:SS
