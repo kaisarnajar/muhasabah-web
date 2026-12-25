@@ -42,10 +42,11 @@ export async function addSpiritualHabit(name: string) {
   const trimmed = name.trim();
   if (!trimmed) throw new Error('Habit name cannot be empty.');
 
-  await prisma.spiritualHabit.create({
+  const created = await prisma.spiritualHabit.create({
     data: { name: trimmed, userId: user.id },
   });
   revalidatePath('/religious');
+  return { id: created.id };
 }
 
 export async function deleteSpiritualHabit(id: number) {

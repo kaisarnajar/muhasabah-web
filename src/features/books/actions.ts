@@ -29,10 +29,11 @@ export async function addBookFolder(name: string) {
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
-  await prisma.bookFolder.create({
+  const created = await prisma.bookFolder.create({
     data: { name: name.trim(), userId: user.id },
   });
   revalidatePath('/books');
+  return { id: created.id };
 }
 
 export async function renameBookFolder(id: number, name: string) {
@@ -83,7 +84,7 @@ export async function addBook(
 
   await assertOwnFolder(user.id, folderId);
 
-  await prisma.book.create({
+  const created = await prisma.book.create({
     data: {
       title: title.trim(),
       author: author?.trim() || null,
@@ -96,6 +97,7 @@ export async function addBook(
   });
   revalidatePath('/books');
   revalidatePath('/');
+  return { id: created.id };
 }
 
 export async function updateBook(

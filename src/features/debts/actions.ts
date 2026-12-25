@@ -25,10 +25,11 @@ export async function addPerson(formData: FormData) {
   const name = formData.get('name') as string;
   if (!name) throw new Error('Name is required');
 
-  await prisma.person.create({
+  const created = await prisma.person.create({
     data: { name, userId: user.id },
   });
   revalidatePath('/debts');
+  return { id: created.id };
 }
 
 export async function deletePerson(id: number) {
@@ -79,7 +80,7 @@ export async function addDebtRecord(formData: FormData) {
   
   if (!person) throw new Error('Person not found or unauthorized');
 
-  await prisma.debtRecord.create({
+  const created = await prisma.debtRecord.create({
     data: {
       personId,
       amount,
@@ -92,6 +93,7 @@ export async function addDebtRecord(formData: FormData) {
 
   revalidatePath('/debts');
   revalidatePath(`/debts/${personId}`);
+  return { id: created.id };
 }
 
 export async function markDebtPaid(id: number, personId: number) {

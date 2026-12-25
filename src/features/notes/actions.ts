@@ -29,10 +29,11 @@ export async function addNoteFolder(name: string) {
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
-  await prisma.noteFolder.create({
+  const created = await prisma.noteFolder.create({
     data: { name: name.trim(), userId: user.id },
   });
   revalidatePath('/notes');
+  return { id: created.id };
 }
 
 export async function renameNoteFolder(id: number, name: string) {
@@ -83,7 +84,7 @@ export async function addNote(
 
   await assertOwnFolder(user.id, folderId);
 
-  await prisma.note.create({
+  const created = await prisma.note.create({
     data: {
       title: title.trim(),
       content: content.trim(),
@@ -92,6 +93,7 @@ export async function addNote(
     },
   });
   revalidatePath('/notes');
+  return { id: created.id };
 }
 
 export async function updateNote(

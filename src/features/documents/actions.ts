@@ -29,10 +29,11 @@ export async function addDocumentFolder(name: string) {
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
-  await prisma.documentFolder.create({
+  const created = await prisma.documentFolder.create({
     data: { name: name.trim(), userId: user.id },
   });
   revalidatePath('/documents');
+  return { id: created.id };
 }
 
 export async function renameDocumentFolder(id: number, name: string) {
@@ -83,7 +84,7 @@ export async function addDocument(
 
   await assertOwnFolder(user.id, folderId);
 
-  await prisma.document.create({
+  const created = await prisma.document.create({
     data: {
       title: title.trim(),
       link: link.trim(),
@@ -95,6 +96,7 @@ export async function addDocument(
   });
   revalidatePath('/documents');
   revalidatePath('/');
+  return { id: created.id };
 }
 
 export async function updateDocument(

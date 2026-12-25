@@ -31,7 +31,7 @@ export async function addGoal(formData: FormData) {
   const priority = (formData.get('priority') as GoalPriority) || 'MEDIUM';
   const reminders = formData.get('reminders') === 'true';
   
-  await prisma.goal.create({
+  const created = await prisma.goal.create({
     data: {
       title,
       description,
@@ -45,6 +45,7 @@ export async function addGoal(formData: FormData) {
 
   revalidatePath('/goals');
   revalidatePath('/'); 
+  return { id: created.id };
 }
 
 export async function toggleGoal(id: number, currentState: boolean) {

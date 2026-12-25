@@ -18,7 +18,7 @@ export async function addRelapseLog(date: Date, notes: string | null) {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
 
-  await prisma.relapseLog.create({
+  const created = await prisma.relapseLog.create({
     data: {
       date: new Date(date),
       notes: notes?.trim() || null,
@@ -27,6 +27,7 @@ export async function addRelapseLog(date: Date, notes: string | null) {
   });
   revalidatePath('/relapse');
   revalidatePath('/');
+  return { id: created.id };
 }
 
 export async function updateRelapseLog(id: number, date: Date, notes: string | null) {
