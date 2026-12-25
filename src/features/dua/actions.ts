@@ -23,7 +23,7 @@ export async function addDua(title: string, content: string, translation: string
     throw new Error('Title and content are required.');
   }
 
-  await prisma.dua.create({
+  const created = await prisma.dua.create({
     data: {
       title: title.trim(),
       content: content.trim(),
@@ -33,6 +33,7 @@ export async function addDua(title: string, content: string, translation: string
     },
   });
   revalidatePath('/dua');
+  return { id: created.id };
 }
 
 export async function updateDua(id: number, title: string, content: string, translation: string | null, category: DuaCategory) {

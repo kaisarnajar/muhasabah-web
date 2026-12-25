@@ -8,10 +8,7 @@ import DashboardRecoveryStreakCard from '@/components/dashboard/DashboardRecover
 import DashboardLedgerOverview from '@/components/dashboard/DashboardLedgerOverview';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import prisma from '@/lib/prisma';
-import { getUpcomingIslamicEvents } from '@/lib/islamicEvents';
-import { getPrayerTimesAndMaghribStatus } from '@/features/timetable/actions';
-import { getTodayDateString, getLocalDateString } from '@/lib/dateUtils';
+import { getDashboardData } from '@/features/dashboard/queries';
 
 export default async function Dashboard() {
   const sessionUser = await getAuthenticatedUser();
@@ -19,243 +16,19 @@ export default async function Dashboard() {
     redirect('/login');
   }
 
-  const now = new Date();
-  const todayStr = getTodayDateString();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const startOfYear = new Date(now.getFullYear(), 0, 1);
+  const {
+    spending, timetable, prayerDay, monthlyPrayerStats, quran, recentGoodDeeds, recentShortcomings,
+    latestGoal, topGoal, allGoals, latestDua, latestBook, latestFitnessLog, recovery, ledger,
+    overdueTrackers, upcomingIslamicEvents,
+  } = await getDashboardData(sessionUser);
 
-  const [
-    transactions,
-    timetable,
-    user,
-    habitLogs,
-    monthlyDayLogs,
-    absoluteLatestGoal,
-    explicitTopGoal,
-    allGoals,
-    latestDua,
-    latestBook,
-    latestRelapse,
-    latestFitnessLog,
-    persons,
-    recurringTrackers,
-    prayerTimesData
-  ] = await Promise.all([
-    prisma.transaction.findMany({
-      where: { userId: sessionUser.id },
-      orderBy: [{ date: 'desc' }, { createdAt: 'desc' }],
-    }),
-    prisma.timeTable.findUnique({
-      where: { userId: sessionUser.id }
-    }).then(async (t) => {
-      if (!t) {
-        return await prisma.timeTable.create({
-          data: { userId: sessionUser.id }
-        });
-      }
-      return t;
-    }),
-    prisma.user.findUnique({ where: { id: sessionUser.id } }),
-    prisma.spiritualHabitLog.findMany({
-      where: {
-        habit: { userId: sessionUser.id },
-        date: { gte: startOfYear },
-      },
-      include: {
-        habit: true,
-      },
-    }),
-    prisma.spiritualDayLog.findMany({
-      where: {
-        userId: sessionUser.id,
-        date: { gte: startOfMonth },
-      },
-    }),
-    prisma.goal.findFirst({
-      where: { userId: sessionUser.id },
-      orderBy: { createdAt: 'desc' },
-    }),
-    prisma.goal.findFirst({
-      where: { userId: sessionUser.id, isTopGoal: true },
-    }),
-    prisma.goal.findMany({
-      where: { userId: sessionUser.id },
-      orderBy: { createdAt: 'desc' },
-      select: { id: true, title: true, description: true, category: true },
-    }),
-    prisma.dua.findFirst({
-      where: { userId: sessionUser.id },
-      orderBy: { createdAt: 'desc' },
-    }),
-    prisma.book.findFirst({
-      where: { userId: sessionUser.id },
-      orderBy: { createdAt: 'desc' },
-    }),
-    prisma.relapseLog.findFirst({
-      where: { userId: sessionUser.id },
-      orderBy: { date: 'desc' },
-    }),
-    prisma.fitnessLog.findFirst({
-      where: { userId: sessionUser.id },
-      orderBy: { date: 'desc' },
-    }),
-    prisma.person.findMany({
-      where: { userId: sessionUser.id },
-      include: { debts: true }
-    }),
-    prisma.recurringTracker.findMany({
-      where: { userId: sessionUser.id }
-    }),
-    getPrayerTimesAndMaghribStatus()
-  ]);
-
-  const { prayerTimes } = prayerTimesData;
-
-  const todayStart = new Date(now);
-  todayStart.setHours(0, 0, 0, 0);
-  const weekStart = new Date(todayStart);
-  weekStart.setDate(todayStart.getDate() - todayStart.getDay());
-  
-  const dailySpending = transactions
-    .filter(t => new Date(t.date) >= todayStart && t.type === 'EXPENSE')
-    .reduce((acc, t) => acc + Number(t.amount), 0);
-
-  const weeklySpending = transactions
-    .filter(t => new Date(t.date) >= weekStart && t.type === 'EXPENSE')
-    .reduce((acc, t) => acc + Number(t.amount), 0);
-
-  const monthlySpending = transactions
-    .filter(t => new Date(t.date) >= startOfMonth && t.type === 'EXPENSE')
-    .reduce((acc, t) => acc + Number(t.amount), 0);
-
-  const yearlySpending = transactions
-    .filter(t => new Date(t.date) >= startOfYear && t.type === 'EXPENSE')
-    .reduce((acc, t) => acc + Number(t.amount), 0);
-
-  const monthlyLogs = habitLogs.filter(l => new Date(l.date) >= startOfMonth);
-  const totalDaysElapsed = Math.max(1, now.getDate());
-  const prayers = ['Fajr', 'Zuhur', 'Asr', 'Maghrib', 'Isha', 'Tahajjud'];
-
-  const monthlyPrayerStats = prayers.map(p => {
-    const pLogs = monthlyLogs.filter(l => l.habit.name === p && l.isCompleted);
-    const completedDates = new Set(
-      pLogs.map(l => getLocalDateString(l.date, 'UTC'))
-    );
-    const completed = completedDates.size;
-    const total = totalDaysElapsed;
-    const rate = Math.min(100, Math.round((completed / total) * 100));
-    return { name: p, rate };
-  });
-
-  let monthlyQuranVerses = 0;
-  const monthlyQuranSurahs = new Set<number>();
-  
-  monthlyDayLogs.forEach(log => {
-    if (log.quranMemorization) {
-      try {
-        const parsed = JSON.parse(log.quranMemorization);
-        if (parsed && typeof parsed === 'object' && 'surahNumber' in parsed) {
-          const count = (parsed.toVerse - parsed.fromVerse) + 1;
-          if (count > 0) monthlyQuranVerses += count;
-          monthlyQuranSurahs.add(parsed.surahNumber);
-        }
-      } catch {}
-    }
-  });
-
-  const recentGoodDeeds = monthlyDayLogs
-    .filter(l => l.otherActivities && l.otherActivities.trim())
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 3)
-    .map(l => {
-      const text = l.otherActivities!.split('\n')[0].trim();
-      return {
-        date: l.date,
-        text: text.length > 50 ? text.substring(0, 47) + '...' : text,
-      };
-    });
-
-  const recentShortcomings = monthlyDayLogs
-    .filter(l => l.shortcomings && l.shortcomings.trim())
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-    .slice(0, 3)
-    .map(l => {
-      const text = l.shortcomings!.split('\n')[0].trim();
-      return {
-        date: l.date,
-        text: text.length > 50 ? text.substring(0, 47) + '...' : text,
-      };
-    });
-
-  // Calculate recovery streak
-  let streakDays = 0;
+  const streakDays = recovery.streakDays ?? 0;
   let streakText = 'No occurrences logged. Start your recovery journey!';
-  if (latestRelapse) {
-    const diffMs = new Date().getTime() - new Date(latestRelapse.date).getTime();
-    if (diffMs > 0) {
-      streakDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      if (streakDays === 0) {
-        streakText = 'Last logged occurrence was today. Reset, refocus, and stay strong!';
-      } else {
-        streakText = `${streakDays} ${streakDays === 1 ? 'day' : 'days'} clean recovery streak. Keep going!`;
-      }
-    } else {
-      streakText = 'Keep going!';
-    }
+  if (recovery.streakDays === 0) {
+    streakText = 'Last logged occurrence was today. Reset, refocus, and stay strong!';
+  } else if (recovery.streakDays) {
+    streakText = `${streakDays} ${streakDays === 1 ? 'day' : 'days'} clean recovery streak. Keep going!`;
   }
-
-  // Calculate Net Balances for Ledger per person
-  let totalTheyOweMe = 0;
-  let totalIOweThem = 0;
-
-  persons.forEach(person => {
-    let personNet = 0;
-    person.debts.forEach(debt => {
-      const amt = Number(debt.amount);
-      if (debt.type === 'CREDIT') {
-        personNet += amt;
-      } else {
-        personNet -= amt;
-      }
-    });
-    if (personNet > 0) {
-      totalTheyOweMe += personNet;
-    } else if (personNet < 0) {
-      totalIOweThem += Math.abs(personNet);
-    }
-  });
-
-  // Calculate overdue periodic trackers (exceeding 35 days)
-  const MAX_DAYS = 35;
-  const trackerTitlesToCheck = ['Trim Toenails', 'Remove Body Hair', 'Trim Fingernails'];
-  const overdueTrackers: { title: string; days: number; lastDone: Date | null }[] = [];
-
-  recurringTrackers.forEach(t => {
-    if (trackerTitlesToCheck.includes(t.title)) {
-      if (t.lastDone) {
-        const diffMs = new Date().getTime() - new Date(t.lastDone).getTime();
-        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-        if (diffDays > MAX_DAYS) {
-          overdueTrackers.push({
-            title: t.title,
-            days: diffDays,
-            lastDone: t.lastDone
-          });
-        }
-      } else {
-        // If never done, treat as overdue
-        overdueTrackers.push({
-          title: t.title,
-          days: 36,
-          lastDone: null
-        });
-      }
-    }
-  });
-
-  // Calculate upcoming Islamic events (occurring today, tomorrow, or in 2 days)
-  const baseOffset = user?.hijriOffset ?? 0;
-  const upcomingIslamicEvents = getUpcomingIslamicEvents(new Date(), baseOffset, 2);
 
   return (
     <>
@@ -427,20 +200,20 @@ export default async function Dashboard() {
 
       {/* HIJRI DATE DISPLAY */}
       <div style={{ marginBottom: '24px' }}>
-        <HijriDateDisplay baseOffset={baseOffset} />
+        <HijriDateDisplay baseOffset={sessionUser.hijriOffset} />
       </div>
 
       {/* TOP GOAL NOTE SECTION */}
       <div style={{ marginBottom: '24px' }}>
         <TopGoalCard 
-          topGoal={explicitTopGoal || absoluteLatestGoal} 
+          topGoal={topGoal} 
           allGoals={allGoals} 
         />
       </div>
 
       {/* TIMETABLE SECTION */}
       <div style={{ marginBottom: '24px' }}>
-        <TimetableDashboardCard timetable={timetable} prayerTimes={prayerTimes} />
+        <TimetableDashboardCard timetable={timetable} prayerTimes={prayerDay?.timings} />
       </div>
 
       {/* SUMMARY GRIDS */}
@@ -448,17 +221,17 @@ export default async function Dashboard() {
         
         {/* SPENDING SUMMARY */}
         <DashboardFinancialOverview
-          dailySpending={dailySpending}
-          weeklySpending={weeklySpending}
-          monthlySpending={monthlySpending}
-          yearlySpending={yearlySpending}
+          dailySpending={Number(spending.today)}
+          weeklySpending={Number(spending.week)}
+          monthlySpending={Number(spending.month)}
+          yearlySpending={Number(spending.year)}
         />
 
         {/* SPIRITUAL SUMMARY */}
         <DashboardSpiritualOverview
           monthlyPrayerStats={monthlyPrayerStats}
-          monthlyQuranVerses={monthlyQuranVerses}
-          monthlyQuranSurahsCount={monthlyQuranSurahs.size}
+          monthlyQuranVerses={quran.verses}
+          monthlyQuranSurahsCount={quran.surahs}
           recentGoodDeeds={recentGoodDeeds}
           recentShortcomings={recentShortcomings}
         />
@@ -483,11 +256,11 @@ export default async function Dashboard() {
               transition: 'transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease'
             }}
           >
-            {absoluteLatestGoal ? (
+            {latestGoal ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--c-secondary)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
-                    {absoluteLatestGoal.category} OBJECTIVE
+                    {latestGoal.category} OBJECTIVE
                   </span>
                   <span className="material-symbols-outlined" style={{ fontSize: '16px', color: 'var(--c-on-surface-variant)' }}>arrow_forward</span>
                 </div>
@@ -502,9 +275,9 @@ export default async function Dashboard() {
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  {absoluteLatestGoal.title}
+                  {latestGoal.title}
                 </h3>
-                {absoluteLatestGoal.description && (
+                {latestGoal.description && (
                   <p 
                     style={{ 
                       margin: 0, 
@@ -518,13 +291,13 @@ export default async function Dashboard() {
                       WebkitBoxOrient: 'vertical',
                     }}
                   >
-                    {absoluteLatestGoal.description}
+                    {latestGoal.description}
                   </p>
                 )}
-                {absoluteLatestGoal.targetDate && (
+                {latestGoal.targetDate && (
                   <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--c-primary)', fontWeight: 700, marginTop: '4px' }}>
                     <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>event</span> 
-                    Deadline: {new Date(absoluteLatestGoal.targetDate).toLocaleDateString()}
+                    Deadline: {new Date(latestGoal.targetDate).toLocaleDateString()}
                   </span>
                 )}
               </div>
@@ -789,13 +562,13 @@ export default async function Dashboard() {
         <DashboardRecoveryStreakCard
           streakDays={streakDays}
           streakText={streakText}
-          latestRelapseDate={latestRelapse?.date}
+          latestRelapseDate={recovery.latest}
         />
 
         {/* LEDGER SUMMARY */}
         <DashboardLedgerOverview
-          totalTheyOweMe={totalTheyOweMe}
-          totalIOweThem={totalIOweThem}
+          totalTheyOweMe={Number(ledger.theyOweMe)}
+          totalIOweThem={Number(ledger.iOweThem)}
         />
 
       </div>

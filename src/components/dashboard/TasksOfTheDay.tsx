@@ -41,6 +41,11 @@ export default async function TasksOfTheDay({
   const currentPage = page > totalPages ? totalPages : page;
   const paginatedTasks = tasks.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
+  const addTask = async (formData: FormData) => {
+    'use server';
+    await addDailyTask(formData);
+  };
+
   return (
     <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
       {!hideTitle && (
@@ -53,7 +58,7 @@ export default async function TasksOfTheDay({
       )}
 
       {!readOnly && (
-        <form action={addDailyTask} style={{ display: 'flex', gap: '12px' }}>
+        <form action={addTask} style={{ display: 'flex', gap: '12px' }}>
           <input type="hidden" name="date" value={dateStr} />
           <input 
             type="text" 
