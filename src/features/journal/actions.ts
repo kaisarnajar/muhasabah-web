@@ -37,7 +37,7 @@ export async function addJournalEntry(formData: FormData) {
 
   if (!content || !category) throw new Error('Content and category are required.');
 
-  await prisma.journalEntry.create({
+  const created = await prisma.journalEntry.create({
     data: {
       content,
       category,
@@ -58,6 +58,7 @@ export async function addJournalEntry(formData: FormData) {
   revalidatePath('/journal/religious');
   revalidatePath('/journal/misc');
   revalidatePath('/');
+  return { id: created.id };
 }
 
 export async function deleteJournalEntry(id: number) {

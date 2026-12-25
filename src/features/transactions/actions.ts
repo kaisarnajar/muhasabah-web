@@ -29,7 +29,7 @@ export async function addTransaction(formData: FormData) {
     throw new Error('All fields are required.');
   }
 
-  await prisma.transaction.create({
+  const created = await prisma.transaction.create({
     data: {
       amount,
       description,
@@ -41,6 +41,7 @@ export async function addTransaction(formData: FormData) {
   });
   revalidatePath('/transactions');
   revalidatePath('/');
+  return { id: created.id };
 }
 
 export async function updateTransaction(id: number, formData: FormData) {
