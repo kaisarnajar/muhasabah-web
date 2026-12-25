@@ -4,6 +4,13 @@ import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 
+/** The folder must be the user's own: ids come from the client. */
+async function assertOwnFolder(userId: number, folderId: number | null | undefined) {
+  if (folderId == null) return;
+  const folder = await prisma.noteFolder.findFirst({ where: { id: folderId, userId }, select: { id: true } });
+  if (!folder) throw new Error('Folder not found.');
+}
+
 // ── Folders ──────────────────────────────────────────────────────────────────
 
 export async function getNoteFolders() {
@@ -74,6 +81,8 @@ export async function addNote(
     throw new Error('Title and content are required.');
   }
 
+  await assertOwnFolder(user.id, folderId);
+
   await prisma.note.create({
     data: {
       title: title.trim(),
@@ -97,6 +106,8 @@ export async function updateNote(
   if (!title.trim() || !content.trim()) {
     throw new Error('Title and content are required.');
   }
+
+  await assertOwnFolder(user.id, folderId);
 
   await prisma.note.updateMany({
     where: { id, userId: user.id },
