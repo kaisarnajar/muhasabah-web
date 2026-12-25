@@ -34,7 +34,7 @@ export async function addFitnessLog(
   if (!activity) throw new Error('Activity type is required.');
   if (duration <= 0) throw new Error('Duration must be greater than 0.');
 
-  await prisma.fitnessLog.create({
+  const created = await prisma.fitnessLog.create({
     data: {
       activity,
       duration,
@@ -49,6 +49,7 @@ export async function addFitnessLog(
     },
   });
   revalidatePath('/fitness');
+  return { id: created.id };
 }
 
 export async function editFitnessLog(

@@ -38,6 +38,13 @@ export function parseLocalDate(dateStr: string): Date {
   return new Date(`${dateStr}T00:00:00.000Z`);
 }
 
+/** Moves a YYYY-MM-DD date by whole days. */
+export function addDays(dateStr: string, days: number): string {
+  const date = parseLocalDate(dateStr);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().substring(0, 10);
+}
+
 /**
  * Formats a date string (YYYY-MM-DD) or Date object for UI display without timezone shifting issues.
  */

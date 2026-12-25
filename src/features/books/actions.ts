@@ -4,6 +4,13 @@ import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 
+/** The folder must be the user's own: ids come from the client. */
+async function assertOwnFolder(userId: number, folderId: number | null | undefined) {
+  if (folderId == null) return;
+  const folder = await prisma.bookFolder.findFirst({ where: { id: folderId, userId }, select: { id: true } });
+  if (!folder) throw new Error('Folder not found.');
+}
+
 // ── Folders ──────────────────────────────────────────────────────────────────
 
 export async function getBookFolders() {
@@ -22,10 +29,11 @@ export async function addBookFolder(name: string) {
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
-  await prisma.bookFolder.create({
+  const created = await prisma.bookFolder.create({
     data: { name: name.trim(), userId: user.id },
   });
   revalidatePath('/books');
+  return { id: created.id };
 }
 
 export async function renameBookFolder(id: number, name: string) {
@@ -74,7 +82,9 @@ export async function addBook(
 
   if (!title.trim()) throw new Error('Title is required.');
 
-  await prisma.book.create({
+  await assertOwnFolder(user.id, folderId);
+
+  const created = await prisma.book.create({
     data: {
       title: title.trim(),
       author: author?.trim() || null,
@@ -87,6 +97,7 @@ export async function addBook(
   });
   revalidatePath('/books');
   revalidatePath('/');
+  return { id: created.id };
 }
 
 export async function updateBook(
@@ -101,6 +112,8 @@ export async function updateBook(
   if (!user) throw new Error('Unauthorized');
 
   if (!title.trim()) throw new Error('Title is required.');
+
+  await assertOwnFolder(user.id, folderId);
 
   await prisma.book.updateMany({
     where: { id, userId: user.id },

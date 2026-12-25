@@ -5,6 +5,11 @@ import { revalidatePath } from 'next/cache';
 import { GoalCategory, GoalPriority } from '@prisma/client';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 
+async function assertOwnGoal(userId: number, goalId: number) {
+  const goal = await prisma.goal.findFirst({ where: { id: goalId, userId }, select: { id: true } });
+  if (!goal) throw new Error('Goal not found.');
+}
+
 export async function getGoals() {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
@@ -26,7 +31,7 @@ export async function addGoal(formData: FormData) {
   const priority = (formData.get('priority') as GoalPriority) || 'MEDIUM';
   const reminders = formData.get('reminders') === 'true';
   
-  await prisma.goal.create({
+  const created = await prisma.goal.create({
     data: {
       title,
       description,
@@ -40,6 +45,7 @@ export async function addGoal(formData: FormData) {
 
   revalidatePath('/goals');
   revalidatePath('/'); 
+  return { id: created.id };
 }
 
 export async function toggleGoal(id: number, currentState: boolean) {
@@ -115,6 +121,8 @@ export async function setTopGoalNote(title: string, description: string | null, 
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
 
+  if (goalId && goalId > 0) await assertOwnGoal(user.id, goalId);
+
   // Clear previous top goal status
   await prisma.goal.updateMany({
     where: { userId: user.id },
@@ -150,6 +158,8 @@ export async function setTopGoalNote(title: string, description: string | null, 
 export async function selectExistingTopGoal(goalId: number) {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
+
+  if (goalId > 0) await assertOwnGoal(user.id, goalId);
 
   await prisma.goal.updateMany({
     where: { userId: user.id },

@@ -4,6 +4,13 @@ import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 
+/** The folder must be the user's own: ids come from the client. */
+async function assertOwnFolder(userId: number, folderId: number | null | undefined) {
+  if (folderId == null) return;
+  const folder = await prisma.documentFolder.findFirst({ where: { id: folderId, userId }, select: { id: true } });
+  if (!folder) throw new Error('Folder not found.');
+}
+
 // ── Folders ──────────────────────────────────────────────────────────────────
 
 export async function getDocumentFolders() {
@@ -22,10 +29,11 @@ export async function addDocumentFolder(name: string) {
 
   if (!name.trim()) throw new Error('Folder name is required.');
 
-  await prisma.documentFolder.create({
+  const created = await prisma.documentFolder.create({
     data: { name: name.trim(), userId: user.id },
   });
   revalidatePath('/documents');
+  return { id: created.id };
 }
 
 export async function renameDocumentFolder(id: number, name: string) {
@@ -74,7 +82,9 @@ export async function addDocument(
   if (!title.trim()) throw new Error('Title is required.');
   if (!link.trim()) throw new Error('Link is required.');
 
-  await prisma.document.create({
+  await assertOwnFolder(user.id, folderId);
+
+  const created = await prisma.document.create({
     data: {
       title: title.trim(),
       link: link.trim(),
@@ -86,6 +96,7 @@ export async function addDocument(
   });
   revalidatePath('/documents');
   revalidatePath('/');
+  return { id: created.id };
 }
 
 export async function updateDocument(
@@ -100,6 +111,8 @@ export async function updateDocument(
 
   if (!title.trim()) throw new Error('Title is required.');
   if (!link.trim()) throw new Error('Link is required.');
+
+  await assertOwnFolder(user.id, folderId);
 
   await prisma.document.updateMany({
     where: { id, userId: user.id },

@@ -1,10 +1,11 @@
 'use server';
 
 import prisma from '@/lib/prisma';
-import { DEFAULT_HABIT_ORDER, isDefaultSpiritualHabit, mergeHistoryHabits, PRAYER_HABIT_NAMES, sortSpiritualHabits, OPTIONAL_HABIT_NAMES } from '@/lib/spiritualHabits';
+import { isDefaultSpiritualHabit, mergeHistoryHabits, PRAYER_HABIT_NAMES, sortSpiritualHabits, OPTIONAL_HABIT_NAMES } from '@/lib/spiritualHabits';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 import { parseLocalDate, getLocalDateString } from '@/lib/dateUtils';
+import { ensureDefaultSpiritualHabits } from './queries';
 
 export async function getSpiritualHabits() {
   const user = await getAuthenticatedUser();
@@ -21,18 +22,7 @@ export async function seedDefaultSpiritualHabits() {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
 
-  // Purge any existing Quran Memorisation habit from database
-  await prisma.spiritualHabit.deleteMany({
-    where: {
-      userId: user.id,
-      name: { in: ['Quran Memorisation', 'Quran Memorization'] },
-    },
-  });
-
-  await prisma.spiritualHabit.createMany({
-    data: DEFAULT_HABIT_ORDER.map(name => ({ name, userId: user.id })),
-    skipDuplicates: true,
-  });
+  await ensureDefaultSpiritualHabits(user.id);
 }
 
 export async function addSpiritualHabit(name: string) {
@@ -42,10 +32,11 @@ export async function addSpiritualHabit(name: string) {
   const trimmed = name.trim();
   if (!trimmed) throw new Error('Habit name cannot be empty.');
 
-  await prisma.spiritualHabit.create({
+  const created = await prisma.spiritualHabit.create({
     data: { name: trimmed, userId: user.id },
   });
   revalidatePath('/religious');
+  return { id: created.id };
 }
 
 export async function deleteSpiritualHabit(id: number) {

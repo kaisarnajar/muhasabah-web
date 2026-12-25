@@ -3,6 +3,8 @@
 import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
+import { addDays, getTodayDateString, parseLocalDate } from '@/lib/dateUtils';
+import { flexibleTasksWhere } from './queries';
 
 // --- DAILY TASKS ---
 export async function getDailyTasks(dateStr: string) {
@@ -20,20 +22,8 @@ export async function getFlexibleTasks() {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-
   return await prisma.dailyTask.findMany({
-    where: {
-      userId: user.id,
-      OR: [
-        { category: { in: ['UPCOMING', 'LATER', 'SOMEDAY', 'UNDATED'] } },
-        { targetDate: null },
-        { targetDate: { gt: tomorrow } }
-      ]
-    },
+    where: flexibleTasksWhere(user.id),
     orderBy: { createdAt: 'desc' },
   });
 }
@@ -52,17 +42,12 @@ export async function addDailyTask(formData: FormData) {
   if (dateStr && dateStr.trim() !== '') {
     targetDate = new Date(dateStr);
   } else if (category === 'TODAY') {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    targetDate = today;
+    targetDate = parseLocalDate(getTodayDateString());
   } else if (category === 'TOMORROW') {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    tomorrow.setHours(0, 0, 0, 0);
-    targetDate = tomorrow;
+    targetDate = parseLocalDate(addDays(getTodayDateString(), 1));
   }
 
-  await prisma.dailyTask.create({
+  const created = await prisma.dailyTask.create({
     data: {
       title,
       targetDate,
@@ -72,6 +57,7 @@ export async function addDailyTask(formData: FormData) {
   });
   revalidatePath('/');
   revalidatePath('/tasks');
+  return { id: created.id };
 }
 
 export async function toggleDailyTask(id: number, currentState: boolean) {
@@ -113,10 +99,11 @@ export async function addWeekendTask(title: string) {
 
   if (!title) throw new Error('Title is required.');
   
-  await prisma.weekendTask.create({
+  const created = await prisma.weekendTask.create({
     data: { title, userId: user.id },
   });
   revalidatePath('/tasks/weekend');
+  return { id: created.id };
 }
 
 export async function deleteWeekendTask(id: number) {
@@ -185,10 +172,11 @@ export async function addRecurringTracker(title: string) {
   if (!user) throw new Error('Unauthorized');
 
   if (!title.trim()) throw new Error('Title is required.');
-  await prisma.recurringTracker.create({
+  const created = await prisma.recurringTracker.create({
     data: { title: title.trim(), userId: user.id },
   });
   revalidatePath('/tasks');
+  return { id: created.id };
 }
 
 export async function updateRecurringLastDone(id: number, dateValueStr: string | null) {
