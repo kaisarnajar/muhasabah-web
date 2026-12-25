@@ -1,25 +1,13 @@
 import { RelapseLog } from '@prisma/client';
 
-export const calculateStreak = (initialLogs: RelapseLog[]) => {
-  if (initialLogs.length === 0) return { days: 0, text: 'No logs yet. Start your clean streak today!' };
-  
-  // Sort logs descending
-  const sorted = [...initialLogs].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-  const lastLogDate = new Date(sorted[0].date);
-  const now = new Date();
-  
-  const diffMs = now.getTime() - lastLogDate.getTime();
-  if (diffMs < 0) return { days: 0, text: 'Stay strong!' };
-  
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-  
-  if (diffDays === 0) {
-    return { days: 0, text: 'Last occurrence was today. Reset, refocus, and keep going!' };
-  }
-  if (diffDays === 1) {
-    return { days: 1, text: '1 day clean. You are on the right track!' };
-  }
-  return { days: diffDays, text: `${diffDays} days clean. Keep up the excellent work!` };
+const DAY = 24 * 60 * 60 * 1000;
+
+/** Whole days since the latest entry, with a kind word. */
+export const calculateStreak = (logs: RelapseLog[]): { days: number; text: string } => {
+  if (logs.length === 0) return { days: 0, text: 'Your count starts with the first day you want to remember.' };
+  const latest = Math.max(...logs.map(log => new Date(log.date).getTime()));
+  const days = Math.max(0, Math.floor((Date.now() - latest) / DAY));
+  return { days, text: days === 0 ? 'Today is a new start.' : 'Keep going, one day at a time.' };
 };
 
 export const getCalendarGrid = (year: number) => {
