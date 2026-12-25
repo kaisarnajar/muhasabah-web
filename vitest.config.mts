@@ -18,7 +18,6 @@ export default defineConfig({
       DATABASE_URL: databaseUrl,
       JWT_SECRET: 'test-secret-that-is-only-used-by-the-tests',
       GLOBAL_PASSWORD: 'test-password',
-      ALLOW_PUBLIC_REGISTRATION: 'false',
       AUTHORIZED_EMAILS: ['auth', 'auth-other', 'owner', 'intruder', 'crud', 'dash', 'fresh'].map(n => `${n}@test.local`).join(','),
       // The server on Vercel runs in UTC; the day logic must not depend on that.
       TZ: 'UTC',
