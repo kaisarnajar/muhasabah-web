@@ -1,4 +1,19 @@
+import type { Prisma } from '@prisma/client';
 import prisma from '@/lib/prisma';
+import { addDays, getTodayDateString, parseLocalDate } from '@/lib/dateUtils';
+
+/** Tasks without a fixed day, plus those planned after tomorrow. */
+export function flexibleTasksWhere(userId: number): Prisma.DailyTaskWhereInput {
+  const tomorrow = parseLocalDate(addDays(getTodayDateString(), 1));
+  return {
+    userId,
+    OR: [
+      { category: { in: ['UPCOMING', 'LATER', 'SOMEDAY', 'UNDATED'] } },
+      { targetDate: null },
+      { targetDate: { gt: tomorrow } },
+    ],
+  };
+}
 
 const DEFAULT_WEEKEND_TASKS = [
   'Bathing', 'Ears Cleaning', 'Clothes Washing', 'Shoe Cleaning',
