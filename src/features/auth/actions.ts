@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma';
 import { hashPassword, createSession, destroySession, getSession } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { isEmailAuthorized } from './authorization';
+import { checkLogin, getGlobalPassword } from './credentials';
 
 export async function register(formData: FormData) {
   const name = formData.get('name') as string;
@@ -22,7 +23,10 @@ export async function register(formData: FormData) {
     return { error: 'User already exists.' };
   }
 
-  const globalPassword = process.env.GLOBAL_PASSWORD || 'password123';
+  const globalPassword = getGlobalPassword();
+  if (!globalPassword) {
+    return { error: 'Registration is not available right now.' };
+  }
   const passwordHash = await hashPassword(globalPassword);
   
   await prisma.user.create({
@@ -44,19 +48,15 @@ export async function login(formData: FormData) {
     return { error: 'Email and password are required.' };
   }
 
-  const globalPassword = process.env.GLOBAL_PASSWORD || 'password123';
-  if (password !== globalPassword) {
-    return { error: 'Invalid email or password.' };
+  const result = await checkLogin(email, password);
+  if (!result.ok) {
+    switch (result.reason) {
+      case 'not_configured': return { error: 'Login is not available right now.' };
+      case 'not_authorized': return { error: 'Access denied. This email is not authorized.' };
+      default: return { error: 'Invalid email or password.' };
+    }
   }
-
-  if (!isEmailAuthorized(email)) {
-    return { error: 'Access denied. This email is not authorized.' };
-  }
-
-  const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) {
-    return { error: 'Invalid email or password.' };
-  }
+  const { user } = result;
 
   await createSession({
     userId: user.id,
@@ -75,7 +75,10 @@ export async function logoutAction() {
 export async function getAuthenticatedUser() {
   const session = await getSession();
   if (!session) return null;
-  return await prisma.user.findUnique({ where: { id: session.userId } });
+  const user = await prisma.user.findUnique({ where: { id: session.userId } });
+  // Mobile tokens live for 30 days, so removing an email from the allow-list must end them at once.
+  if (user && session.source === 'mobile' && !isEmailAuthorized(user.email)) return null;
+  return user;
 }
 
 export async function updateProfile(formData: FormData) {
