@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from 'next/link';
 import { morningEveningAzkaar } from '@/features/religious/data/azkaar';
 import { ArrowLeft, BookOpen, Sun, Moon } from 'lucide-react';

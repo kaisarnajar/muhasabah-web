@@ -36,7 +36,7 @@ export function netBalance(debts: Array<{ type: 'CREDIT' | 'DEBIT'; amount: Pris
   );
 }
 
-export function ledgerTotals(persons: Array<{ debts: Parameters<typeof netBalance>[0] }>) {
+function ledgerTotals(persons: Array<{ debts: Parameters<typeof netBalance>[0] }>) {
   let theyOweMe = new Prisma.Decimal(0);
   let iOweThem = new Prisma.Decimal(0);
   for (const person of persons) {

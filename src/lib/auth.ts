@@ -6,7 +6,7 @@ const DEV_JWT_SECRET = 'fallback-secret-key-for-dev-only-change-in-prod';
 
 /** Tokens for the mobile app carry this audience, so they can't be used as web cookies and vice versa. */
 const MOBILE_AUDIENCE = 'muhasabah-mobile';
-export const MOBILE_TOKEN_DAYS = 30;
+const MOBILE_TOKEN_DAYS = 30;
 
 /**
  * Read on use rather than at import, so a build without secrets still works.
@@ -34,7 +34,6 @@ export interface Session {
 export async function hashPassword(password: string): Promise<string> {
   return bcrypt.hash(password, 10);
 }
-
 
 export async function encrypt(payload: SessionPayload) {
   return await new SignJWT(payload as unknown as JWTPayload)

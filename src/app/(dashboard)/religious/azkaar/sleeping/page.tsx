@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from 'next/link';
 import { sleepingAzkaar } from '@/features/religious/data/azkaar';
 import { ArrowLeft, BookOpen } from 'lucide-react';

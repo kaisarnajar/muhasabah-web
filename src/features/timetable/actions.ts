@@ -4,14 +4,7 @@ import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 import { getTodayDateString } from '@/lib/dateUtils';
-import { fetchPrayerDays, getOrCreateTimeTable } from './queries';
-
-export async function getTimeTable() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
-
-  return await getOrCreateTimeTable(user.id);
-}
+import { fetchPrayerDays } from './queries';
 
 export async function updateTimeTable(formData: FormData) {
   const user = await getAuthenticatedUser();

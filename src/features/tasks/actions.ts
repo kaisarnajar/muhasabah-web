@@ -4,7 +4,6 @@ import prisma from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 import { addDays, getTodayDateString, parseLocalDate } from '@/lib/dateUtils';
-import { flexibleTasksWhere } from './queries';
 
 // --- DAILY TASKS ---
 export async function getDailyTasks(dateStr: string) {
@@ -14,16 +13,6 @@ export async function getDailyTasks(dateStr: string) {
   const targetDate = new Date(dateStr);
   return await prisma.dailyTask.findMany({
     where: { targetDate, userId: user.id },
-    orderBy: { createdAt: 'desc' },
-  });
-}
-
-export async function getFlexibleTasks() {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
-
-  return await prisma.dailyTask.findMany({
-    where: flexibleTasksWhere(user.id),
     orderBy: { createdAt: 'desc' },
   });
 }

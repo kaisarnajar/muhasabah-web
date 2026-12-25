@@ -58,7 +58,7 @@ export default function TopGoalCard({ topGoal, allGoals }: TopGoalCardProps) {
       }
       showToast('Top Goal updated successfully!', 'success');
       setIsEditing(false);
-    } catch (err) {
+    } catch {
       showToast('Failed to update Top Goal', 'error');
     } finally {
       setIsSaving(false);

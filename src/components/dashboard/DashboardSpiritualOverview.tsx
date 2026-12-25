@@ -13,16 +13,12 @@ interface GoodDeed {
 
 interface DashboardSpiritualOverviewProps {
   monthlyPrayerStats: PrayerStat[];
-  monthlyQuranVerses: number;
-  monthlyQuranSurahsCount: number;
   recentGoodDeeds: GoodDeed[];
   recentShortcomings: GoodDeed[];
 }
 
 export default function DashboardSpiritualOverview({
   monthlyPrayerStats,
-  monthlyQuranVerses,
-  monthlyQuranSurahsCount,
   recentGoodDeeds,
   recentShortcomings,
 }: DashboardSpiritualOverviewProps) {

@@ -14,25 +14,6 @@ interface FocusHistoryTableProps {
   timerComponent?: ReactNode;
 }
 
-function getBadgeStyle(label: string) {
-  let hash = 0;
-  const str = label.toUpperCase();
-  for (let i = 0; i < str.length; i++) {
-    hash = str.charCodeAt(i) + ((hash << 5) - hash);
-  }
-  const colorPalettes = [
-    { bg: 'rgba(168, 85, 247, 0.15)', text: '#e9d5ff', border: 'rgba(168, 85, 247, 0.35)' }, // Purple
-    { bg: 'rgba(59, 130, 246, 0.15)', text: '#bfdbfe', border: 'rgba(59, 130, 246, 0.35)' }, // Blue
-    { bg: 'rgba(16, 185, 129, 0.15)', text: '#a7f3d0', border: 'rgba(16, 185, 129, 0.35)' }, // Emerald/Green
-    { bg: 'rgba(249, 115, 22, 0.15)', text: '#fed7aa', border: 'rgba(249, 115, 22, 0.35)' }, // Orange
-    { bg: 'rgba(236, 72, 153, 0.15)', text: '#fbcfe8', border: 'rgba(236, 72, 153, 0.35)' }, // Pink
-    { bg: 'rgba(20, 184, 166, 0.15)', text: '#99f6e4', border: 'rgba(20, 184, 166, 0.35)' }, // Teal
-    { bg: 'rgba(234, 179, 8, 0.15)', text: '#fef08a', border: 'rgba(234, 179, 8, 0.35)' }, // Gold
-  ];
-  const idx = Math.abs(hash) % colorPalettes.length;
-  return colorPalettes[idx];
-}
-
 export default function FocusHistoryTable({ initialSessions, timerComponent }: FocusHistoryTableProps) {
   const [sessions, setSessions] = useState<FocusSession[]>(initialSessions);
   const [viewMode, setViewMode] = useState<'cards' | 'table'>('cards');
@@ -386,7 +367,6 @@ export default function FocusHistoryTable({ initialSessions, timerComponent }: F
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))', gap: '16px' }}>
             {paginatedSessions.length > 0 ? (
               paginatedSessions.map((session) => {
-                const badgeStyle = getBadgeStyle(session.label || 'General Focus');
                 return (
                   <div
                     key={session.id}

@@ -1,12 +1,3 @@
-import { JournalCategory } from '@prisma/client';
-
-export const CATEGORY_LABELS: Record<JournalCategory, string> = {
-  OFFICE: 'Office Work',
-  LEARNING: 'Career Learnings',
-  RELIGIOUS: 'Religious Learnings',
-  MISC: 'Miscellaneous',
-};
-
 export const RELIGIOUS_TOPICS = [
   'Quran Tafseer & Study',
   'Hadith & Sunnah',

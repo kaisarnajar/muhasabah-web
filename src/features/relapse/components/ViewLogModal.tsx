@@ -1,4 +1,3 @@
-import React from 'react';
 import { createPortal } from 'react-dom';
 import { X, Edit, Trash2 } from 'lucide-react';
 import { RelapseLog } from '@prisma/client';

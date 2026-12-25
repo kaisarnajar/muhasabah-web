@@ -17,7 +17,7 @@ export default async function Dashboard() {
   }
 
   const {
-    spending, timetable, prayerDay, monthlyPrayerStats, quran, recentGoodDeeds, recentShortcomings,
+    spending, timetable, prayerDay, monthlyPrayerStats, recentGoodDeeds, recentShortcomings,
     latestGoal, topGoal, allGoals, latestDua, latestBook, latestFitnessLog, recovery, ledger,
     overdueTrackers, upcomingIslamicEvents,
   } = await getDashboardData(sessionUser);
@@ -230,8 +230,6 @@ export default async function Dashboard() {
         {/* SPIRITUAL SUMMARY */}
         <DashboardSpiritualOverview
           monthlyPrayerStats={monthlyPrayerStats}
-          monthlyQuranVerses={quran.verses}
-          monthlyQuranSurahsCount={quran.surahs}
           recentGoodDeeds={recentGoodDeeds}
           recentShortcomings={recentShortcomings}
         />

@@ -157,29 +157,6 @@ export async function setPrayerStatus(dateStr: string, habitId: number, status: 
   revalidatePath('/religious');
 }
 
-export async function setPrayerJamaat(dateStr: string, habitId: number, prayedWithJamaat: boolean) {
-  const user = await getAuthenticatedUser();
-  if (!user) throw new Error('Unauthorized');
-
-  const habit = await prisma.spiritualHabit.findUnique({
-    where: { id: habitId },
-    select: { name: true, userId: true },
-  });
-
-  if (!habit || habit.userId !== user.id || !PRAYER_HABIT_NAMES.has(habit.name)) {
-    throw new Error('Jamaat status is only available for the five daily prayers.');
-  }
-
-  const date = parseLocalDate(dateStr);
-  await prisma.spiritualHabitLog.upsert({
-    where: { habitId_date: { habitId, date } },
-    update: { isCompleted: true, prayedWithJamaat },
-    create: { habitId, date, isCompleted: true, prayedWithJamaat },
-  });
-
-  revalidatePath('/religious');
-}
-
 export async function updateQuranMemorization(dateStr: string, notes: string) {
   const user = await getAuthenticatedUser();
   if (!user) throw new Error('Unauthorized');

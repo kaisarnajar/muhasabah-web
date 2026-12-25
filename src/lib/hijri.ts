@@ -1,3 +1,5 @@
+import { DEFAULT_TIMEZONE } from '@/lib/dateUtils';
+
 export const ISLAMIC_MONTHS = [
   'Muharram',
   'Safar',
@@ -12,8 +14,6 @@ export const ISLAMIC_MONTHS = [
   "Dhu al-Qi'dah",
   'Dhu al-Hijjah'
 ];
-
-export const DEFAULT_TIMEZONE = 'Asia/Kolkata';
 
 export function getHijriMonthNumber(
   date: Date = new Date(),
