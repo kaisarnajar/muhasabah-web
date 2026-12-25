@@ -6,7 +6,7 @@ export default async function FitnessPage() {
 
   return (
     <div className="container-max">
-      <FitnessDashboard initialLogs={logs} />
+      <FitnessDashboard initialLogs={logs.map(log => ({ ...log, distance: log.distance && Number(log.distance) }))} />
     </div>
   );
 }
