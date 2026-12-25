@@ -1,372 +1,123 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
-import { Plus, X, Edit, Trash2, Search } from 'lucide-react';
-import { addDua, updateDua, deleteDua } from '@/features/dua/actions';
-import { useToast } from '@/context/ToastContext';
-import { Dua, DuaCategory } from '@prisma/client';
-import { isArabicText } from '@/lib/text';
-import DuaFormModal from './DuaFormModal';
+import { useState } from 'react';
+import { ChevronDown, Edit, Plus } from 'lucide-react';
+import type { Dua, DuaCategory } from '@prisma/client';
+import { addDua, deleteDua, updateDua } from '@/features/dua/actions';
+import DeleteConfirmButton from '@/components/ui/DeleteConfirmButton';
+import Dialog from '@/components/ui/Dialog';
+import DialogForm from '@/components/ui/DialogForm';
 import Pager from '@/components/ui/Pager';
+import SearchInput from '@/components/ui/SearchInput';
+import { textOf } from '@/lib/forms';
+import { isArabicText } from '@/lib/text';
 
-const CATEGORY_DETAILS: Record<DuaCategory, { label: string; bg: string; color: string }> = {
-  PERSONAL: { label: 'Personal', bg: 'color-mix(in srgb, var(--c-primary) 12%, transparent)', color: 'var(--c-primary)' },
-  FAMILY: { label: 'Family', bg: 'rgba(54, 162, 235, 0.12)', color: '#1a73e8' },
-  CAREER: { label: 'Career', bg: 'rgba(75, 192, 192, 0.12)', color: '#0f9d58' },
-  GENERAL: { label: 'General', bg: 'rgba(153, 102, 255, 0.12)', color: '#8e24aa' },
-};
+const CATEGORIES: Record<DuaCategory, string> = { PERSONAL: 'Personal', FAMILY: 'Family', CAREER: 'Career', GENERAL: 'General' };
+const PAGE_SIZE = 20;
+
+/** The words of a dua, right to left and in the Quran font when they are Arabic. */
+function DuaText({ text, clamp }: { text: string; clamp?: boolean }) {
+  const isArabic = isArabicText(text);
+  return (
+    <span
+      className={`${isArabic ? 'arabic-text' : ''} ${clamp ? 'clamp' : 'long-text'}`}
+      lang={isArabic ? 'ar' : undefined}
+      style={{ display: clamp ? undefined : 'block', marginTop: '10px', fontSize: isArabic ? (clamp ? '24px' : '30px') : '16px' }}
+    >
+      {text}
+    </span>
+  );
+}
 
 export default function DuaDashboard({ initialDuas }: { initialDuas: Dua[] }) {
-  const { showToast } = useToast();
   const [search, setSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<DuaCategory | 'ALL'>('ALL');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [mounted, setMounted] = useState(false);
-
-  // Modals state
+  const [category, setCategory] = useState<DuaCategory | 'ALL'>('ALL');
+  const [page, setPage] = useState(1);
+  const [openId, setOpenId] = useState<number | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [selectedDua, setSelectedDua] = useState<Dua | null>(null);
-  const [isEditOpen, setIsEditOpen] = useState(false);
 
-  // Form states
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
-  const [translation, setTranslation] = useState('');
-  const [category, setCategory] = useState<DuaCategory>('PERSONAL');
-  const [loading, setLoading] = useState(false);
+  const open = initialDuas.find(dua => dua.id === openId);
+  const close = () => { setOpenId(null); setIsFormOpen(false); };
 
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
-
-  const openAddModal = () => {
-    setTitle('');
-    setContent('');
-    setTranslation('');
-    setCategory('PERSONAL');
-    setIsFormOpen(true);
-  };
-
-  const handleAdd = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim() || !content.trim()) return;
-    setLoading(true);
-    try {
-      await addDua(title, content, translation, category);
-      setIsFormOpen(false);
-      setCurrentPage(1);
-      showToast('Dua added successfully!', 'success');
-    } catch (error) {
-      console.error(error);
-      showToast('Failed to add Dua', 'error');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleUpdate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedDua || !title.trim() || !content.trim()) return;
-    setLoading(true);
-    try {
-      await updateDua(selectedDua.id, title, content, translation, category);
-      setIsEditOpen(false);
-      setSelectedDua(null);
-      showToast('Dua updated successfully!', 'success');
-    } catch (error) {
-      console.error(error);
-      showToast('Failed to update Dua', 'error');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDelete = async (duaId: number) => {
-    if (!confirm('Are you sure you want to delete this Dua?')) return;
-    try {
-      await deleteDua(duaId);
-      setSelectedDua(null);
-      showToast('Dua deleted successfully.', 'success');
-    } catch (error) {
-      console.error(error);
-      showToast('Failed to delete Dua', 'error');
-    }
-  };
-
-  // Filter Duas
-  const filteredDuas = initialDuas.filter(dua => {
-    const matchesSearch = dua.title.toLowerCase().includes(search.toLowerCase()) || 
-                          dua.content.toLowerCase().includes(search.toLowerCase()) ||
-                          (dua.translation && dua.translation.toLowerCase().includes(search.toLowerCase()));
-    const matchesCategory = selectedCategory === 'ALL' || dua.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
-
-  // Pagination
-  const PAGE_SIZE = 20;
-  const totalPages = Math.ceil(filteredDuas.length / PAGE_SIZE) || 1;
-  const activePage = currentPage > totalPages ? totalPages : currentPage;
-  const paginatedDuas = filteredDuas.slice((activePage - 1) * PAGE_SIZE, activePage * PAGE_SIZE);
-
-  const formProps = { title, setTitle, category, setCategory, content, setContent, translation, setTranslation, loading };
+  const term = search.trim().toLowerCase();
+  const duas = initialDuas
+    .filter(dua => category === 'ALL' || dua.category === category)
+    .filter(dua => [dua.title, dua.content, dua.translation].some(text => text?.toLowerCase().includes(term)));
+  const totalPages = Math.max(1, Math.ceil(duas.length / PAGE_SIZE));
+  const activePage = Math.min(page, totalPages);
 
   return (
     <div>
-      {/* Search and Action Toolbar */}
-      <div className="flex-row justify-between mb-24 gap-16" style={{ flexWrap: 'wrap' }}>
-        <div style={{ flex: 1, minWidth: '250px', position: 'relative' }}>
-          <Search size={18} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--c-on-surface-variant)' }} />
-          <input 
-            type="text" 
-            placeholder="Search Duas by title, content or translation..." 
-            value={search}
-            onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
-            className="search-input"
-            style={{ width: '100%', paddingLeft: '40px', borderRadius: '8px' }}
-          />
+      <div className="toolbar">
+        <div className="grow">
+          <SearchInput placeholder="Search duas" value={search} onChange={value => { setSearch(value); setPage(1); }} isClientSide />
         </div>
-
-        <button onClick={openAddModal} className="primary-btn">
-          <Plus size={18} /> Add Dua
-        </button>
+        <span className="picker">
+          <select aria-label="Kind" value={category} onChange={e => { setCategory(e.target.value as typeof category); setPage(1); }}>
+            <option value="ALL">All duas</option>
+            {Object.entries(CATEGORIES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          <ChevronDown size={18} aria-hidden="true" />
+        </span>
+        <button type="button" className="primary-btn" onClick={() => setIsFormOpen(true)}><Plus size={18} /> Add dua</button>
       </div>
 
-      {/* Category Tabs */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px' }}>
-        {(['ALL', 'PERSONAL', 'FAMILY', 'CAREER', 'GENERAL'] as const).map(cat => {
-          const isSelected = selectedCategory === cat;
-          const label = cat === 'ALL' ? 'All Duas' : CATEGORY_DETAILS[cat].label;
-          return (
-            <button
-              key={cat}
-              onClick={() => { setSelectedCategory(cat); setCurrentPage(1); }}
-              style={{
-                padding: '6px 14px',
-                borderRadius: '20px',
-                fontWeight: 600,
-                fontSize: '13px',
-                backgroundColor: isSelected ? 'var(--c-primary)' : 'var(--c-surface-container-high)',
-                color: isSelected ? 'var(--c-on-primary)' : 'var(--c-on-surface-variant)',
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-            >
-              {label}
-            </button>
-          );
-        })}
+      <div className="entries two">
+        {duas.slice((activePage - 1) * PAGE_SIZE, activePage * PAGE_SIZE).map(dua => (
+          <button key={dua.id} type="button" className="entry" style={{ alignItems: 'flex-start', padding: '18px 0' }} onClick={() => setOpenId(dua.id)}>
+            <span className="entry-main">
+              <span className="entry-title">{dua.title}</span>
+              <span className="entry-sub">{CATEGORIES[dua.category]}</span>
+              <DuaText text={dua.content} clamp />
+              {dua.translation && <span className="entry-sub clamp" style={{ marginTop: '8px' }}>{dua.translation}</span>}
+            </span>
+          </button>
+        ))}
       </div>
+      {duas.length === 0 && <p className="empty">{term || category !== 'ALL' ? 'No duas found.' : 'No duas yet.'}</p>}
+      <Pager page={activePage} totalPages={totalPages} onPage={setPage} />
 
-      {/* Grid of Duas */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' }}>
-        {paginatedDuas.length === 0 ? (
-          <p className="text-on-surface-variant text-body-md" style={{ textAlign: 'center', padding: '40px', gridColumn: '1 / -1' }}>No Duas found. Click &quot;Add Dua&quot; to begin building your list.</p>
-        ) : (
-          paginatedDuas.map(dua => {
-            const catInfo = CATEGORY_DETAILS[dua.category];
-            const isContentArabic = isArabicText(dua.content);
-
-            return (
-              <div 
-                key={dua.id} 
-                className="card"
-                onClick={() => setSelectedDua(dua)}
-                style={{ 
-                  padding: '18px', 
-                  cursor: 'pointer',
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  gap: '12px',
-                  borderRadius: '12px',
-                  border: '1px solid var(--c-outline-variant)',
-                  justifyContent: 'space-between',
-                  minHeight: '160px',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease'
-                }}
-              >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span 
-                      style={{ 
-                        fontSize: '13px', 
-                        fontWeight: 700, 
-                        backgroundColor: catInfo.bg, 
-                        color: catInfo.color, 
-                        padding: '2px 8px', 
-                        borderRadius: '12px'
-                      }}
-                    >
-                      {catInfo.label}
-                    </span>
-                  </div>
-                  
-                  <h3 
-                    className="text-title-md" 
-                    style={{ 
-                      margin: 0, 
-                      fontWeight: 700, 
-                      overflow: 'hidden', 
-                      textOverflow: 'ellipsis', 
-                      display: '-webkit-box', 
-                      WebkitLineClamp: 1, 
-                      WebkitBoxOrient: 'vertical',
-                      color: 'var(--c-on-surface)' 
-                    }}
-                  >
-                    {dua.title}
-                  </h3>
-
-                  <p 
-                    className={isContentArabic ? "arabic-text" : "text-body-md"}
-                    style={{ 
-                      whiteSpace: 'pre-wrap', 
-                      margin: 0,
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 3,
-                      WebkitBoxOrient: 'vertical',
-                      lineHeight: isContentArabic ? 2.3 : 1.5,
-                      direction: isContentArabic ? 'rtl' : 'ltr',
-                      textAlign: isContentArabic ? 'right' : 'left',
-                      fontFamily: isContentArabic ? 'var(--font-arabic)' : 'inherit',
-                      fontSize: isContentArabic ? '22px' : '13px',
-                      color: 'var(--c-on-surface-variant)'
-                    }}
-                  >
-                    {dua.content}
-                  </p>
-                </div>
-
-                {dua.translation && (
-                  <p 
-                    className="text-label-sm"
-                    style={{ 
-                      margin: 0, 
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      display: '-webkit-box',
-                      WebkitLineClamp: 1,
-                      WebkitBoxOrient: 'vertical',
-                      fontStyle: 'italic',
-                      color: 'var(--c-on-surface-variant)',
-                      opacity: 0.8
-                    }}
-                  >
-                    {dua.translation}
-                  </p>
-                )}
-              </div>
-            );
-          })
-        )}
-      </div>
-
-      {/* Pagination Controls */}
-      <Pager page={activePage} totalPages={totalPages} onPage={setCurrentPage} />
-
-      {isFormOpen && mounted && (
-        <DuaFormModal mode="add" onClose={() => setIsFormOpen(false)} onSubmit={handleAdd} {...formProps} />
-      )}
-
-      {/* DUA DETAILS MODAL */}
-      {selectedDua && mounted && createPortal(
-        <div
-          style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.5)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 1000, padding: '16px', backdropFilter: 'blur(4px)' }}
-          onClick={() => setSelectedDua(null)}
-        >
-          <div className="card" style={{ width: '100%', maxWidth: '550px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px', boxShadow: 'var(--shadow-lg)', maxHeight: '90vh', overflowY: 'auto' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <span 
-                  style={{ 
-                    alignSelf: 'flex-start',
-                    fontSize: '13px', 
-                    fontWeight: 700, 
-                    backgroundColor: CATEGORY_DETAILS[selectedDua.category].bg, 
-                    color: CATEGORY_DETAILS[selectedDua.category].color, 
-                    padding: '2px 8px', 
-                    borderRadius: '12px'
-                  }}
-                >
-                  {CATEGORY_DETAILS[selectedDua.category].label}
-                </span>
-                <h3 className="text-headline-sm" style={{ margin: '4px 0 0 0', fontWeight: 700 }}>{selectedDua.title}</h3>
-              </div>
-              <button onClick={() => setSelectedDua(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--c-on-surface-variant)' }}><X size={20} /></button>
-            </div>
-
-            {/* Supplication text container */}
-            <div 
-              style={{ 
-                padding: '20px', 
-                borderRadius: '12px', 
-                backgroundColor: 'var(--c-surface-container-low)', 
-                border: '1px solid var(--c-outline-variant)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '12px'
-              }}
-            >
-              <p 
-                className={isArabicText(selectedDua.content) ? "arabic-text" : ""}
-                style={{ 
-                  margin: 0, 
-                  lineHeight: isArabicText(selectedDua.content) ? 2.3 : 1.8, 
-                  whiteSpace: 'pre-wrap', 
-                  wordBreak: 'break-word',
-                  direction: isArabicText(selectedDua.content) ? 'rtl' : 'ltr',
-                  textAlign: isArabicText(selectedDua.content) ? 'right' : 'left',
-                  fontFamily: isArabicText(selectedDua.content) ? 'var(--font-arabic)' : 'inherit',
-                  fontSize: isArabicText(selectedDua.content) ? '28px' : '15px',
-                  color: 'var(--c-on-surface)'
-                }}
-              >
-                {selectedDua.content}
-              </p>
-            </div>
-
-            {/* Translation / Notes container */}
-            {selectedDua.translation && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <span style={{ fontSize: '13px', color: 'var(--c-on-surface-variant)', fontWeight: 600 }}>Translation / Meaning</span>
-                <p style={{ margin: 0, fontSize: '14px', color: 'var(--c-on-surface-variant)', lineHeight: 1.6, whiteSpace: 'pre-wrap', wordBreak: 'break-word', fontStyle: 'italic' }}>
-                  {selectedDua.translation}
-                </p>
-              </div>
-            )}
-
-            {/* Actions buttons */}
-            <div style={{ display: 'flex', gap: '10px', borderTop: '1px solid var(--c-outline-variant)', paddingTop: '20px', marginTop: '10px' }}>
-              <button
-                onClick={() => {
-                  setTitle(selectedDua.title);
-                  setContent(selectedDua.content);
-                  setTranslation(selectedDua.translation || '');
-                  setCategory(selectedDua.category);
-                  setIsEditOpen(true);
-                }}
-                className="secondary-btn" style={{ flex: 1, }}
-              >
-                <Edit size={16} /> Edit
-              </button>
-              <button
-                onClick={() => handleDelete(selectedDua.id)}
-                className="primary-btn" style={{ flex: 1, }}
-              >
-                <Trash2 size={16} /> Delete
-              </button>
-            </div>
+      {open && !isFormOpen && (
+        <Dialog title={open.title} note={CATEGORIES[open.category]} onClose={close} width={620}>
+          <DuaText text={open.content} />
+          {open.translation && <p className="long-text text-on-surface-variant" style={{ marginTop: '18px' }}>{open.translation}</p>}
+          <div className="dialog-actions">
+            <DeleteConfirmButton label="Delete" title="Delete this dua?" action={async () => { await deleteDua(open.id); close(); }} />
+            <button type="button" className="secondary-btn" onClick={() => setIsFormOpen(true)}><Edit size={18} /> Edit</button>
           </div>
-        </div>,
-        document.body
+        </Dialog>
       )}
 
-      {isEditOpen && selectedDua && mounted && (
-        <DuaFormModal mode="edit" onClose={() => setIsEditOpen(false)} onSubmit={handleUpdate} {...formProps} />
+      {isFormOpen && (
+        <Dialog title={open ? 'Edit dua' : 'Add dua'} onClose={close} width={560}>
+          <DialogForm
+            onClose={close}
+            onSave={data => {
+              const [title, content, translation] = ['title', 'content', 'translation'].map(name => textOf(data, name));
+              const kind = textOf(data, 'category') as DuaCategory;
+              return open ? updateDua(open.id, title, content, translation, kind) : addDua(title, content, translation, kind);
+            }}
+          >
+            <label className="field">
+              Title
+              <input name="title" className="search-input" defaultValue={open?.title} required autoFocus={!open} />
+            </label>
+            <label className="field">
+              Kind
+              <select name="category" className="search-input" defaultValue={open?.category ?? 'PERSONAL'}>
+                {Object.entries(CATEGORIES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+            <label className="field">
+              Dua
+              <textarea name="content" className="search-input" dir="auto" defaultValue={open?.content} rows={5} required />
+            </label>
+            <label className="field">
+              Meaning or notes (optional)
+              <textarea name="translation" className="search-input" defaultValue={open?.translation ?? ''} />
+            </label>
+          </DialogForm>
+        </Dialog>
       )}
     </div>
   );
