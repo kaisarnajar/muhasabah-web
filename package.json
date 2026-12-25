@@ -14,7 +14,6 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
-    "@prisma/config": "^7.8.0",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.3",
     "lucide-react": "^1.24.0",
@@ -25,7 +24,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
@@ -37,8 +35,5 @@
     "tsx": "^4.23.0",
     "typescript": "^5",
     "vitest": "^3.2.7"
-  },
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
   }
 }
