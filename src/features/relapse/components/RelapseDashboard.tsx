@@ -12,8 +12,7 @@ import RelapseHeatmap from './RelapseHeatmap';
 import StreakAndActionBlock from './StreakAndActionBlock';
 import FilterSection from './FilterSection';
 import LogList from './LogList';
-import AddLogModal from './AddLogModal';
-import EditLogModal from './EditLogModal';
+import LogFormModal from './LogFormModal';
 import ViewLogModal from './ViewLogModal';
 
 const FILTER_TABS = [
@@ -50,17 +49,15 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
     return () => setMounted(false);
   }, []);
 
+  /** Fills the date and time inputs, in local time. */
+  const fillDateTime = (date: Date) => {
+    const pad = (value: number) => String(value).padStart(2, '0');
+    setLogDate(`${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`);
+    setLogTime(`${pad(date.getHours())}:${pad(date.getMinutes())}`);
+  };
+
   const openAddModal = () => {
-    const now = new Date();
-    // Format to local YYYY-MM-DD
-    const yyyy = now.getFullYear();
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const dd = String(now.getDate()).padStart(2, '0');
-    const hh = String(now.getHours()).padStart(2, '0');
-    const min = String(now.getMinutes()).padStart(2, '0');
-    
-    setLogDate(`${yyyy}-${mm}-${dd}`);
-    setLogTime(`${hh}:${min}`);
+    fillDateTime(new Date());
     setNotes('');
     setIsAddOpen(true);
   };
@@ -135,6 +132,8 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
   const activePage = currentPage > totalPages ? totalPages : currentPage;
   const paginatedLogs = filteredLogs.slice((activePage - 1) * PAGE_SIZE, activePage * PAGE_SIZE);
 
+  const formProps = { logDate, setLogDate, logTime, setLogTime, notes, setNotes, loading };
+
   return (
     <div>
       {/* Streak and Action Block */}
@@ -181,34 +180,14 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
       {/* Modals */}
       {mounted && (
         <>
-          <AddLogModal 
-            isOpen={isAddOpen} 
-            onClose={() => setIsAddOpen(false)} 
-            onSubmit={handleAdd}
-            logDate={logDate}
-            setLogDate={setLogDate}
-            logTime={logTime}
-            setLogTime={setLogTime}
-            notes={notes}
-            setNotes={setNotes}
-            loading={loading}
-            mounted={mounted}
-          />
+          {isAddOpen && <LogFormModal mode="add" onClose={() => setIsAddOpen(false)} onSubmit={handleAdd} {...formProps} />}
 
           <ViewLogModal 
             selectedLog={selectedLog} 
             onClose={() => setSelectedLog(null)} 
             onEdit={() => {
               if (selectedLog) {
-                const dateObj = new Date(selectedLog.date);
-                const yyyy = dateObj.getFullYear();
-                const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-                const dd = String(dateObj.getDate()).padStart(2, '0');
-                const hh = String(dateObj.getHours()).padStart(2, '0');
-                const min = String(dateObj.getMinutes()).padStart(2, '0');
-                
-                setLogDate(`${yyyy}-${mm}-${dd}`);
-                setLogTime(`${hh}:${min}`);
+                fillDateTime(new Date(selectedLog.date));
                 setNotes(selectedLog.notes || '');
                 setIsEditOpen(true);
               }
@@ -217,20 +196,9 @@ export default function RelapseDashboard({ initialLogs }: { initialLogs: Relapse
             mounted={mounted}
           />
 
-          <EditLogModal 
-            isOpen={isEditOpen} 
-            selectedLog={selectedLog} 
-            onClose={() => setIsEditOpen(false)} 
-            onSubmit={handleUpdate}
-            logDate={logDate}
-            setLogDate={setLogDate}
-            logTime={logTime}
-            setLogTime={setLogTime}
-            notes={notes}
-            setNotes={setNotes}
-            loading={loading}
-            mounted={mounted}
-          />
+          {isEditOpen && selectedLog && (
+            <LogFormModal mode="edit" onClose={() => setIsEditOpen(false)} onSubmit={handleUpdate} {...formProps} />
+          )}
         </>
       )}
     </div>
