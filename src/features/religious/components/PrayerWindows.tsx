@@ -39,7 +39,7 @@ function InTheSky({ prayer }: { prayer: string }) {
   }
 }
 
-function WindowArt({ prayer }: { prayer: string }) {
+export function WindowArt({ prayer }: { prayer: string }) {
   const id = useId();
   const { sky, ground } = SKIES[prayer];
   return (
