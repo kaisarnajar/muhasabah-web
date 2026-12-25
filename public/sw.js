@@ -3,7 +3,7 @@ const CACHE_NAME = 'muhasabah-pwa-v1';
 // Assets to pre-cache on install
 const PRECACHE_ASSETS = [
   '/',
-  '/manifest.json',
+  '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',

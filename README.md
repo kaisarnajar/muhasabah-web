@@ -104,7 +104,7 @@ A comprehensive personal dashboard and self-accountability app to help you track
 - Recurring tracker status & live routine timetable card
 
 ### 📱 PWA Support
-- Progressive Web App ready with Web Application Manifest (`manifest.json`) and Service Worker (`sw.js`) registration
+- Progressive Web App ready with Web Application Manifest (`src/app/manifest.ts`) and Service Worker (`sw.js`) registration
 - Mobile-friendly PWA install prompt banner for quick home screen installation
 
 ### 🔐 Auth & User Settings

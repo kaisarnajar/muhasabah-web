@@ -7,7 +7,6 @@ import { InstallPromptBanner } from "@/features/pwa/components/InstallPromptBann
 export const metadata: Metadata = {
   title: "Muhasabah",
   description: "Personal Accountability Tracker",
-  manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
