@@ -1,161 +1,100 @@
-import type { ReactNode } from 'react';
-import { JournalCategory } from '@prisma/client';
-import { PREDEFINED_TOPICS, RELIGIOUS_TOPICS, WORK_TYPES, MISC_ACTIVITIES } from './constants';
+'use client';
 
-export interface EntryFields {
-  content: string;
-  /** A listed topic, 'OTHER' for the free text in `subject`, or empty. */
-  topic: string;
-  subject: string;
-  project: string;
-  ticketId: string;
-  workType: string;
-  duration: string;
-  location: string;
-  activity: string;
-  tag: string;
-  date: string;
-}
+import { useState } from 'react';
+import type { JournalCategory, JournalEntry } from '@prisma/client';
+import { getTodayDateString } from '@/lib/dateUtils';
+import { MISC_ACTIVITIES, PREDEFINED_TOPICS, RELIGIOUS_TOPICS, WORK_TYPES } from './constants';
 
-export const EMPTY_FIELDS: EntryFields = {
-  content: '', topic: '', subject: '', project: '', ticketId: '', workType: 'Feature',
-  duration: '', location: '', activity: 'Other', tag: '', date: '',
-};
+const OTHER = 'OTHER';
 
-export function topicsFor(category: JournalCategory): string[] {
-  return category === 'RELIGIOUS' ? RELIGIOUS_TOPICS : PREDEFINED_TOPICS;
-}
+const optionsOf = (values: string[], saved?: string | null) =>
+  (saved && !values.includes(saved) ? [saved, ...values] : values).map(value => <option key={value} value={value}>{value}</option>);
 
-const inputStyle = { width: '100%', borderRadius: '10px', fontWeight: 600, fontSize: '14px' };
-const boxedInputStyle = {
-  ...inputStyle,
-  padding: '10px 14px',
-  backgroundColor: 'var(--c-surface-container-high)',
-  border: '1px solid var(--c-outline-variant)',
-};
-const rowStyle = { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' };
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-      <label style={{ fontSize: '13px', fontWeight: 700, color: 'var(--c-on-surface-variant)' }}>
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}
-
-interface EntryFormFieldsProps {
-  category: JournalCategory;
-  fields: EntryFields;
-  onChange: (changes: Partial<EntryFields>) => void;
-  contentPlaceholder?: string;
-  autoFocusContent?: boolean;
-}
-
-export default function EntryFormFields({
-  category, fields, onChange, contentPlaceholder, autoFocusContent,
-}: EntryFormFieldsProps) {
-  const textInput = (name: keyof EntryFields, placeholder: string) => (
-    <input
-      type="text"
-      placeholder={placeholder}
-      value={fields[name]}
-      onChange={(e) => onChange({ [name]: e.target.value })}
-      className="search-input"
-      style={inputStyle}
-    />
-  );
-
-  const select = (name: keyof EntryFields, options: ReactNode) => (
-    <select
-      value={fields[name]}
-      onChange={(e) => onChange({ [name]: e.target.value })}
-      className="search-input"
-      style={boxedInputStyle}
-    >
-      {options}
-    </select>
-  );
-
-  const optionsOf = (values: string[]) => values.map(value => <option key={value} value={value}>{value}</option>);
-
+/** What was learnt: one of the listed topics, or any words of your own. */
+function TopicField({ topics, saved }: { topics: string[]; saved: string }) {
+  const isListed = saved === '' || topics.includes(saved);
+  const [topic, setTopic] = useState(isListed ? saved : OTHER);
   return (
     <>
-      <Field label="Date">
-        <input
-          type="date"
-          value={fields.date}
-          onChange={(e) => onChange({ date: e.target.value })}
-          className="search-input"
-          style={boxedInputStyle}
-          required
-        />
-      </Field>
+      <label className="field">
+        Topic (optional)
+        <select name={topic === OTHER ? undefined : 'subject'} className="search-input" value={topic} onChange={e => setTopic(e.target.value)}>
+          <option value="">No topic</option>
+          {optionsOf(topics)}
+          <option value={OTHER}>Something else</option>
+        </select>
+      </label>
+      {topic === OTHER && (
+        <label className="field">
+          Your topic
+          <input name="subject" className="search-input" defaultValue={isListed ? '' : saved} />
+        </label>
+      )}
+    </>
+  );
+}
+
+/** The fields of a journal entry; which ones depends on the journal. */
+export default function EntryFormFields({ category, entry }: { category: JournalCategory; entry?: JournalEntry }) {
+  return (
+    <>
+      <label className="field">
+        {category === 'LEARNING' || category === 'RELIGIOUS' ? 'What did you learn?' : 'What did you do?'}
+        <textarea name="content" className="search-input" rows={6} defaultValue={entry?.content} required autoFocus={!entry} />
+      </label>
 
       {(category === 'LEARNING' || category === 'RELIGIOUS') && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <Field label="Subject / Topic (Optional)">
-            {select('topic', (
-              <>
-                <option value="">Select a topic (Optional)</option>
-                {optionsOf(topicsFor(category))}
-                <option value="OTHER">Other...</option>
-              </>
-            ))}
-          </Field>
-
-          {fields.topic === 'OTHER' && (
-            <Field label="Enter Custom Topic">
-              {textInput('subject', category === 'RELIGIOUS' ? 'e.g. Surah Al-Kahf Tafseer, Tajweed rules' : 'e.g. Next.js, System Design')}
-            </Field>
-          )}
-        </div>
-      )}
-
-      {category === 'RELIGIOUS' && (
-        <Field label="Subject / Topic (Optional)">
-          {textInput('subject', 'e.g. Tafseer, Seerah, Hadith, Fiqh')}
-        </Field>
+        <TopicField topics={category === 'RELIGIOUS' ? RELIGIOUS_TOPICS : PREDEFINED_TOPICS} saved={entry?.subject ?? ''} />
       )}
 
       {category === 'OFFICE' && (
         <>
-          <div style={rowStyle}>
-            <Field label="Project (Optional)">{textInput('project', 'e.g. Payment Gateway')}</Field>
-            <Field label="Work Type">{select('workType', optionsOf(WORK_TYPES))}</Field>
+          <div className="pair">
+            <label className="field">
+              Project (optional)
+              <input name="project" className="search-input" defaultValue={entry?.project ?? ''} />
+            </label>
+            <label className="field">
+              Kind of work
+              <select name="workType" className="search-input" defaultValue={entry?.workType || 'Feature'}>{optionsOf(WORK_TYPES, entry?.workType)}</select>
+            </label>
           </div>
-          <div style={rowStyle}>
-            <Field label="Ticket ID (Optional)">{textInput('ticketId', 'e.g. JIRA-4021')}</Field>
-            <Field label="Duration (Optional)">{textInput('duration', 'e.g. 2.5h, 45m')}</Field>
+          <div className="pair">
+            <label className="field">
+              Ticket (optional)
+              <input name="ticketId" className="search-input" defaultValue={entry?.ticketId ?? ''} />
+            </label>
+            <label className="field">
+              Time spent (optional)
+              <input name="duration" className="search-input" defaultValue={entry?.duration ?? ''} placeholder="2.5h or 45m" />
+            </label>
           </div>
         </>
       )}
 
       {category === 'MISC' && (
         <>
-          <div style={rowStyle}>
-            <Field label="Location / Place (Optional)">{textInput('location', 'e.g. Bengaluru, Nandi Hills')}</Field>
-            <Field label="Activity Type">{select('activity', optionsOf(MISC_ACTIVITIES))}</Field>
+          <div className="pair">
+            <label className="field">
+              Place (optional)
+              <input name="location" className="search-input" defaultValue={entry?.location ?? ''} />
+            </label>
+            <label className="field">
+              Activity
+              <select name="activity" className="search-input" defaultValue={entry?.activity || 'Other'}>{optionsOf(MISC_ACTIVITIES, entry?.activity)}</select>
+            </label>
           </div>
-          <Field label="Tag / Occasion (Optional)">
-            {textInput('tag', 'e.g. two days trip, dinner outside, weekend outing')}
-          </Field>
+          <label className="field">
+            Occasion (optional)
+            <input name="tag" className="search-input" defaultValue={entry?.tag ?? ''} placeholder="Weekend trip, dinner outside" />
+          </label>
         </>
       )}
 
-      <Field label="Description">
-        <textarea
-          placeholder={contentPlaceholder}
-          value={fields.content}
-          onChange={(e) => onChange({ content: e.target.value })}
-          className="search-input"
-          style={{ width: '100%', borderRadius: '10px', resize: 'vertical', minHeight: '120px', lineHeight: 1.6 }}
-          required
-          autoFocus={autoFocusContent}
-        />
-      </Field>
+      <label className="field">
+        Date
+        <input name="date" type="date" className="search-input" defaultValue={entry ? new Date(entry.date).toISOString().slice(0, 10) : getTodayDateString()} required />
+      </label>
     </>
   );
 }

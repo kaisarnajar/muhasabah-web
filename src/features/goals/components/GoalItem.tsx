@@ -3,8 +3,7 @@
 import { Check } from 'lucide-react';
 import { Goal } from '@prisma/client';
 import { toggleGoal } from '@/actions/index';
-
-const PRIORITY_LABELS: Record<Goal['priority'], string> = { HIGH: 'High priority', MEDIUM: 'Medium priority', LOW: 'Low priority' };
+import { GOAL_PRIORITIES } from './GoalFields';
 
 export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void }) {
   const target = goal.targetDate ? new Date(goal.targetDate) : null;
@@ -28,7 +27,7 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
         </span>
         <span className="entry-sub">
           {goal.isTopGoal && <strong style={{ color: 'var(--c-primary)' }}>Top goal, </strong>}
-          {PRIORITY_LABELS[goal.priority]}
+          {GOAL_PRIORITIES[goal.priority]}
           {targetText && (
             <>, <span style={isOverdue ? { color: 'var(--c-error)', fontWeight: 600 } : undefined}>
               {isOverdue ? `was due ${targetText}` : `by ${targetText}`}
