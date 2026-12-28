@@ -570,17 +570,24 @@ textarea.search-input { min-height: 110px; line-height: 1.55; border-radius: 18p
   .timeline li.prayer::after { left: 93px; }
 }
 
-/* Focus: the shutter lifts as the minutes pass */
-.focus { display: grid; justify-items: center; gap: 22px; padding: 34px 24px 38px; border-radius: 28px; }
+/* The tree that grows with a goal or a focus session */
+.tree { display: block; width: 100%; max-height: 560px; }
+.leaf { transition: fill 0.4s; }
+
+/* Focus: the tree gains its leaves as the minutes pass */
+.focus { display: grid; justify-items: center; gap: 22px; padding: 34px 24px 38px; border-radius: 28px; background: var(--c-deep); color: var(--c-on-deep); }
+.focus .tree { max-width: 380px; }
 .focus.full { position: fixed; inset: 0; z-index: 1000; align-content: center; border-radius: 0; overflow-y: auto; }
-.focus svg.focus-window { width: auto; height: min(42vh, 360px); }
+.focus.full .tree { max-height: 42vh; }
 .focus .clock { font-size: 84px; line-height: 1; }
 .focus .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
-.focus .segments { background: color-mix(in srgb, var(--c-background) 40%, transparent); }
-.focus .segments > .active { background: var(--c-ink); color: var(--c-background); }
+.focus .primary-btn { background: var(--c-lime); color: var(--c-on-lime); }
+.focus .segments { background: var(--tree-moon); }
+.focus .segments > .active { background: var(--c-on-deep); color: #12372a; }
 .focus .secondary-btn { border-color: currentColor; color: inherit; }
-.focus .secondary-btn:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
-.focus .search-input { max-width: 380px; text-align: center; }
+.focus .secondary-btn:hover, .focus .icon-btn:hover { background: var(--tree-moon); }
+.focus :focus-visible { outline-color: var(--c-lime); }
+.focus .search-input { width: 100%; max-width: 380px; text-align: center; }
 @media (max-width: 640px) {
   .focus { margin: 0 -8px; padding: 26px 14px 30px; }
   .focus.full { margin: 0; }
@@ -650,10 +657,10 @@ i[data-state='logged'] { border: 2px solid var(--c-on-surface-variant); backgrou
 .clean-year-key { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--c-on-surface-variant); }
 .clean-year-key i:last-of-type { margin-left: 14px; }
 
-/* Sign in: the same windows, then a short form */
+/* Sign in: the tree, then a short form */
 .gate { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 100dvh; }
-.gate > .wall { display: flex; align-items: center; justify-content: center; padding: 48px; }
-.gate .windows { width: 100%; max-width: 560px; gap: 10px; }
+.gate-art { display: grid; place-items: center; padding: 48px; background: var(--c-deep); }
+.gate .tree { max-width: 640px; }
 .gate > main { display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 440px; margin: 0 auto; padding: 32px 24px 48px; }
 .gate h1 { font-size: 44px; line-height: 1.15; }
 .gate h1 + p { margin: 8px 0 28px; font-size: 17px; color: var(--c-on-surface-variant); }
@@ -663,8 +670,8 @@ i[data-state='logged'] { border: 2px solid var(--c-on-surface-variant); backgrou
 .form-error { padding: 12px 16px; border-radius: 14px; background: var(--c-error-container); color: var(--c-on-error-container); font-size: 15px; font-weight: 600; }
 @media (max-width: 900px) {
   .gate { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .gate > .wall { padding: 28px 24px 0; }
-  .gate .windows { max-width: 340px; gap: 6px; }
+  .gate-art { padding: 20px 24px 0; }
+  .gate .tree { max-width: 300px; }
   .gate > main { justify-content: flex-start; }
   .gate h1 { font-size: 34px; }
 }
