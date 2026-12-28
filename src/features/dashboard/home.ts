@@ -20,7 +20,7 @@ export async function getHomeData(user: User, now: Date = new Date()) {
     total('EXPENSE'),
     getOrCreateTimeTable(user.id),
     fetchPrayerDays(user, todayStr),
-    prisma.goal.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' } }),
+    prisma.goal.findMany({ where: { userId: user.id }, orderBy: [{ createdAt: 'desc' }, { id: 'desc' }] }),
   ]);
 
   return {
@@ -30,6 +30,6 @@ export async function getHomeData(user: User, now: Date = new Date()) {
     timetable,
     timings: prayerDays?.[0]?.timings ?? null,
     goals,
-    topGoal: goals.find(goal => goal.isTopGoal) ?? goals[0] ?? null,
+    topGoal: goals.find(goal => goal.isTopGoal) ?? goals.find(goal => !goal.isCompleted) ?? null,
   };
 }
