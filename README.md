@@ -6,7 +6,7 @@ A personal website for taking account of the day: prayers and habits, tasks and 
 
 | Group | Pages |
 |---|---|
-| Today | The five prayers as windows, what comes next, the top goal and the month's balance. Reminders are behind the bell. |
+| Today | The top goal as a growing tree, the five prayers, what comes next, the weekend list, the month's balance and other goals. Reminders are behind the bell. |
 | Deen | Prayers and habits with their history, morning, evening and bedtime azkaar, and your own duas |
 | Tasks | The weekend list, care reminders and goals |
 | Money | Income and expenses with filters and a CSV export, and a ledger of who owes whom |
@@ -15,7 +15,7 @@ A personal website for taking account of the day: prayers and habits, tasks and 
 | Body | Fitness and recovery |
 | Time | The day around the prayer times, the Hijri calendar and a focus timer |
 
-A window on the first page is shuttered until its prayer is logged, open when it was prayed alone, and open with a gold frame when it was prayed with jama'at.
+The tree has as many leaves as the goal has progress. A prayer is an empty tile until it is logged, light green when it was prayed alone, and full green when it was prayed with jama'at.
 
 Only the emails in `AUTHORIZED_EMAILS` can register or sign in. The website can be installed on a phone's home screen.
 
@@ -30,7 +30,7 @@ src/
 ├── app/            Pages, and the API of the Android app in api/v1 (see docs/API.md)
 ├── actions/        One place to import the shared server actions from
 ├── components/
-│   ├── layout/     Header, tabs and the bar on phones
+│   ├── layout/     The side menu, and the tabs and bar on phones
 │   ├── shelf/      The folders, search and list that notes, books and documents share
 │   └── ui/         Dialog, DialogForm, DeleteConfirmButton, PeriodPicker, Pager and other small parts
 ├── features/       One folder per subject, with its server actions and components
@@ -62,7 +62,7 @@ The seed makes `test1@example.com` with a full set of data and `test2@example.co
 ## Look
 
 - Colours, fonts and shared classes are at the top of `src/app/globals.css`. Light and dark follow the device.
-- Marcellus for titles, Hanken Grotesk for numbers and the rest, an IndoPak font for Arabic.
+- Young Serif for titles, Figtree for numbers and the rest, an IndoPak font for Arabic.
 - Lists are plain rows with a line between them. A row opens a dialog, and editing and deleting are in there.
 - Every dialog is `Dialog`, and every form in one is `DialogForm`, which saves the fields by their names.
 - Amounts are always shown with `formatMoney`, in rupees.
