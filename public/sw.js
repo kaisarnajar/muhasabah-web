@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muhasabah-pwa-v2';
+const CACHE_NAME = 'muhasabah-pwa-v3';
 
 // Assets to pre-cache on install
 const PRECACHE_ASSETS = [
