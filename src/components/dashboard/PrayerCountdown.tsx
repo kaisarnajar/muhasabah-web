@@ -1,6 +1,6 @@
 'use client';
 
-import { formatDuration, nextPrayer } from '@/features/religious/windows';
+import { formatDuration, nextPrayer } from '@/features/religious/prayers';
 import { useMinutesNow } from '@/features/timetable/components/useMinutesNow';
 import type { PrayerTimings } from '@/features/timetable/slots';
 

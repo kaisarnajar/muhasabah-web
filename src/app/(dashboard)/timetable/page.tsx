@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getAuthenticatedUser } from '@/features/auth/actions';
-import { minutesNow } from '@/features/religious/windows';
+import { minutesNow } from '@/features/religious/prayers';
 import { getPrayerTimesAndMaghribStatus } from '@/features/timetable/actions';
 import DayTimeline from '@/features/timetable/components/DayTimeline';
 import HijriDate from '@/features/timetable/components/HijriDate';

@@ -7,7 +7,7 @@ import { getAuthenticatedUser } from '@/features/auth/actions';
 import { getHomeData } from '@/features/dashboard/home';
 import { getSpiritualTodayData, seedDefaultSpiritualHabits } from '@/features/religious/actions';
 import PrayerWindows from '@/features/religious/components/PrayerWindows';
-import { minutesNow } from '@/features/religious/windows';
+import { minutesNow } from '@/features/religious/prayers';
 import { buildDaySlots } from '@/features/timetable/slots';
 import { formatDateForDisplay, getTodayDateString } from '@/lib/dateUtils';
 import { getHijriDateString } from '@/lib/hijri';

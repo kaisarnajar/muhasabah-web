@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { WindowArt } from '@/features/religious/components/PrayerWindows';
-import { PRAYERS } from '@/features/religious/windows';
+import { PRAYERS } from '@/features/religious/prayers';
 
 /** The wall of open windows beside a short form, for signing in and registering. */
 export default function AuthScreen({ title, note, children }: { title: string; note: string; children: ReactNode }) {

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { formatDuration, minutesNow, nextPrayer } from '@/features/religious/windows';
+import { formatDuration, minutesNow, nextPrayer } from '@/features/religious/prayers';
 
 const timings = { Fajr: '05:22 (IST)', Dhuhr: '12:20', Asr: '15:35', Maghrib: '18:01', Isha: '19:17' };
 

@@ -3,7 +3,7 @@
 import { useId, useOptimistic, useState, useTransition } from 'react';
 import { arch, LATTICE, WINDOW_HEIGHT, WINDOW_WIDTH } from '@/components/ui/arch';
 import { setPrayerStatus } from '@/features/religious/actions';
-import { PRAYERS, type PrayerStatus } from '@/features/religious/windows';
+import { PRAYERS, type PrayerStatus } from '@/features/religious/prayers';
 import type { PrayerTimings } from '@/features/timetable/slots';
 import { formatClockTime } from '@/lib/dateUtils';
 import { useToast } from '@/context/ToastContext';
