@@ -59,14 +59,14 @@ function FocusWindow({ progress }: { progress: number }) {
         </linearGradient>
         <clipPath id="focus-opening"><path d={opening} /></clipPath>
       </defs>
-      <path d={arch(1, 0, WINDOW_WIDTH - 2, WINDOW_HEIGHT)} fill="var(--c-window-frame)" />
+      <path d={arch(1, 0, WINDOW_WIDTH - 2, WINDOW_HEIGHT)} fill="var(--tree-moon)" />
       <g clipPath="url(#focus-opening)">
         <rect width={WINDOW_WIDTH} height={WINDOW_HEIGHT} fill="url(#focus-sky)" />
         <circle cx="50" cy="110" r="13" fill="#fff7dc" />
         <path d={`M0 ${WINDOW_HEIGHT - 44}q30 -24 52 -6t50 -8V${WINDOW_HEIGHT}H0Z`} fill="#2c7d74" />
         <g style={{ transform: `translateY(${-progress * 100}%)`, transition: 'transform 0.5s linear' }}>
-          <rect width={WINDOW_WIDTH} height={WINDOW_HEIGHT} fill="var(--c-shutter)" />
-          <svg width={WINDOW_WIDTH} height={WINDOW_HEIGHT}><path d={LATTICE} stroke="var(--c-lattice)" strokeWidth="1.8" fill="none" /></svg>
+          <rect width={WINDOW_WIDTH} height={WINDOW_HEIGHT} fill="var(--c-soft)" />
+          <svg width={WINDOW_WIDTH} height={WINDOW_HEIGHT}><path d={LATTICE} stroke="var(--c-outline)" strokeWidth="1.8" fill="none" /></svg>
         </g>
         <rect x="8" width="13" height={WINDOW_HEIGHT} fill="#2a0f1a" opacity=".16" />
       </g>

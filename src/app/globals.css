@@ -10,55 +10,62 @@
 :root {
   --toast-bottom: 40px;
   --font-arabic: 'IndoPak', 'Gulzar', 'Noto Nastaliq Urdu', 'Amiri Quran', 'Scheherazade New', 'Amiri', serif;
-  --font-body: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
-  --font-display: 'Marcellus', 'Hanken Grotesk', Georgia, serif;
+  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-display: 'Young Serif', Georgia, serif;
 
-  /* The wall the prayer windows sit in */
-  --c-wall: #eeb49c;
-  --c-wall-deep: #df9a80;
-  --c-window-frame: #f3c2ad;
-  --c-shutter: #c47c63;
-  --c-lattice: #e6a58c;
-  --c-jamaat: #ffd98a;
-  --c-ink: #3a1c22;
+  /* The dark green of the menu and the tree's sky, and what is drawn on it */
+  --c-deep: #12372a;
+  --c-on-deep: #f1f8ec;
+  --c-lime: #b5ec8d;
+  --c-on-lime: #12372a;
+  --tree-moon: #1a4c3a;
+  --tree-bark: #c79b72;
+  --tree-soil: #0c2a1f;
+  --leaf-0: #8fdc7c;
+  --leaf-1: #b5ec8d;
+  --leaf-2: #66c26b;
+  --leaf-bud: #28634c;
+  --blossom: #ffb3c4;
 
-  --c-background: #fbf4f0;
+  --c-ink: #12372a;
+  --c-background: #eef6ea;
   --c-surface: #ffffff;
-  --c-surface-container-high: #f6e9e3;
+  --c-surface-container-high: #dcebd5;
   --c-on-surface: var(--c-ink);
-  --c-on-surface-variant: #7a585f;
-  --c-outline-variant: #ecd9d1;
-  --c-outline: #d3b5ab;
+  --c-on-surface-variant: #47685a;
+  --c-outline-variant: #cfe0ca;
+  --c-outline: #a3c0a4;
 
-  --c-primary: #0e6b6b;
+  --c-primary: #237045;
   --c-on-primary: #ffffff;
+  --c-soft: #bfe0b5;
+  --c-on-soft: #12372a;
 
   --c-error: #b3261e;
   --c-error-container: #fbe3df;
   --c-on-error-container: #8c1d18;
   --c-on-error: #ffffff;
-  --shadow-lg: 0 24px 60px -16px rgba(58, 28, 34, 0.4);
+  --shadow-lg: 0 24px 60px -16px rgba(12, 42, 31, 0.4);
   --transition-fast: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --c-wall: #5a2f45;
-    --c-wall-deep: #3c1f30;
-    --c-window-frame: #6b3d55;
-    --c-shutter: #2a1524;
-    --c-lattice: #553046;
-    --c-ink: #fbeae4;
+    --c-deep: #0f2e22;
+    --tree-soil: #081a12;
 
-    --c-background: #1c1220;
-    --c-surface: #261829;
-    --c-surface-container-high: #352239;
-    --c-on-surface-variant: #c3a3ad;
-    --c-outline-variant: #3a2636;
-    --c-outline: #5c4055;
+    --c-ink: #eaf5e4;
+    --c-background: #0b1f17;
+    --c-surface: #132c21;
+    --c-surface-container-high: #1b3a2c;
+    --c-on-surface-variant: #a6c3ae;
+    --c-outline-variant: #20402f;
+    --c-outline: #41664f;
 
-    --c-primary: #6fd0c6;
-    --c-on-primary: #0c2b2a;
+    --c-primary: #97dd8b;
+    --c-on-primary: #0b2418;
+    --c-soft: #2f6141;
+    --c-on-soft: #eaf5e4;
 
     --c-error: #ff9d8f;
     --c-error-container: #54221f;
@@ -91,21 +98,21 @@ button { background: none; border: none; cursor: pointer; color: inherit; font-f
 input, textarea, select { font-family: inherit; }
 :focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
 
-/* Type: Marcellus for titles, Hanken Grotesk for the rest. */
+/* Type: Young Serif for titles, Figtree for the rest. */
 h1, h2, h3, .display {
   font-family: var(--font-display);
-  font-weight: 400 !important; /* Marcellus has one weight */
+  font-weight: 400 !important; /* Young Serif has one weight */
   font-synthesis: none;
 }
-h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
-/* Numbers are never in Marcellus: its zero looks like the letter O. */
-.display.num, .figures .value { font-family: var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em !important; }
+/* Large numbers are in Figtree: the figures of Young Serif do not line up. */
+.display.num, .figures .value { font-family: var(--font-body); font-weight: 700 !important; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .text-on-surface-variant { color: var(--c-on-surface-variant); }
 
 /* Header: a strip of wall with the groups, then the group's own pages */
 .site-header {
-  background: var(--c-wall);
-  color: var(--c-ink);
+  background: var(--c-deep);
+  color: var(--c-on-deep);
   position: sticky;
   top: 0;
   z-index: 60;
@@ -144,7 +151,7 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
   height: 9px;
   border-radius: 50%;
   background: var(--c-error);
-  border: 2px solid var(--c-wall);
+  border: 2px solid var(--c-deep);
 }
 .header-menu {
   position: absolute;
@@ -171,7 +178,7 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
 .menu-row:first-of-type { border-top: 0; }
 .menu-row small { display: block; font-size: 13px; font-weight: 500; color: var(--c-on-surface-variant); }
 
-.page-band { background: linear-gradient(var(--c-wall), var(--c-wall-deep)); color: var(--c-ink); }
+.page-band { background: var(--c-deep); color: var(--c-on-deep); }
 .page-band-inner { max-width: 1280px; margin: 0 auto; padding: 14px 56px 0; }
 .page-band h1 { font-size: 46px; line-height: 1.1; padding-bottom: 20px; }
 .page-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
@@ -226,8 +233,8 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
     z-index: 80;
     overflow-y: auto;
     padding: 28px 24px 120px;
-    background: linear-gradient(var(--c-wall), var(--c-wall-deep));
-    color: var(--c-ink);
+    background: var(--c-deep);
+    color: var(--c-on-deep);
   }
   .more-sheet h2 { font-size: 28px; margin-bottom: 4px; }
   .more-sheet section { padding: 14px 0; }
@@ -304,7 +311,7 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: 0 !important; }
 ::-webkit-scrollbar-thumb { background: var(--c-outline); border-radius: 8px; }
 
 /* Prayer windows */
-.wall { background: linear-gradient(var(--c-wall), var(--c-wall-deep)); color: var(--c-ink); }
+.wall { background: var(--c-deep); color: var(--c-on-deep); }
 .windows { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .window { display: block; text-align: center; border-radius: 12px; }
 .window svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -452,7 +459,7 @@ button.entry:hover .entry-title, a.entry:hover .entry-title, .entry[role='button
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(30, 12, 20, 0.55);
+  background: rgba(8, 26, 18, 0.6);
 }
 .tag { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 12px; background: var(--c-surface-container-high); font-size: 13px; font-weight: 600; }
 .icon-btn {
@@ -523,7 +530,7 @@ select.search-input {
   padding-right: 42px;
   appearance: none;
   /* The same arrow as the pickers; a drawing in CSS cannot use a variable colour. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238f6f75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235f8570' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
 }

@@ -51,18 +51,18 @@ export function WindowArt({ prayer }: { prayer: string }) {
         </linearGradient>
         <clipPath id={`${id}c`}><path d={OPENING} /></clipPath>
       </defs>
-      <path d={arch(1, 0, W - 2, H)} fill="var(--c-window-frame)" />
+      <path d={arch(1, 0, W - 2, H)} fill="var(--tree-moon)" />
       <g clipPath={`url(#${id}c)`}>
         <rect width={W} height={H} fill={`url(#${id}s)`} />
         <InTheSky prayer={prayer} />
         <path d={`M0 ${H - 44}q30 -24 52 -6t50 -8V${H}H0Z`} fill={ground} />
         <g className="window-shutter">
-          <rect width={W} height={H} fill="var(--c-shutter)" />
-          <path d={LATTICE} stroke="var(--c-lattice)" strokeWidth="1.8" fill="none" />
+          <rect width={W} height={H} fill="var(--c-soft)" />
+          <path d={LATTICE} stroke="var(--c-outline)" strokeWidth="1.8" fill="none" />
         </g>
         <rect x="8" width="13" height={H} fill="#2a0f1a" opacity=".16" />
       </g>
-      <path className="window-gold" d={OPENING} fill="none" stroke="var(--c-jamaat)" strokeWidth="4" />
+      <path className="window-gold" d={OPENING} fill="none" stroke="var(--c-lime)" strokeWidth="4" />
     </svg>
   );
 }
