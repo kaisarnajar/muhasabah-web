@@ -15,7 +15,7 @@ import {
 import TodayTrackerModal from './TodayTrackerModal';
 import ManageHabitsModal from './ManageHabitsModal';
 import PrayerStats from './PrayerStats';
-import PrayerWindows from './PrayerWindows';
+import PrayerRow from './PrayerRow';
 import IbadahRegister from './IbadahRegister';
 import InsightCard from './InsightCard';
 import StatsDetailsModal from './StatsDetailsModal';
@@ -63,31 +63,29 @@ export default function SpiritualDashboard({
 
   return (
     <div>
-      <section className="wall today-wall">
-        <div>
+      <section>
+        <div className="section-head first">
           <h2>Today</h2>
-          <p style={{ fontWeight: 600 }}>{completedCount} of {totalCount} done</p>
-          <ul>
-            {others.map(habit => (
-              <li key={habit.id}>
-                {habit.isCompleted ? <CheckCircle2 size={18} /> : <Circle size={18} />}
-                {habit.name}
-              </li>
-            ))}
-          </ul>
-          {notes.map(({ label, text }) => (
-            <p key={label} style={{ margin: '0 0 10px' }}>
-              <strong>{label}</strong><br /><span className="clamp">{text}</span>
-            </p>
-          ))}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', marginTop: '18px' }}>
-            <button type="button" className="primary-btn" onClick={() => setIsTrackerOpen(true)}>Check in</button>
-            <button type="button" className="text-btn" style={{ color: 'inherit' }} onClick={() => setIsManageModalOpen(true)}>
-              Change habits
-            </button>
-          </div>
+          <span>{completedCount} of {totalCount} done</span>
         </div>
-        <PrayerWindows dateStr={dateStr} habits={initialTodayData.habits} timings={timings} />
+        <PrayerRow dateStr={dateStr} habits={initialTodayData.habits} timings={timings} />
+        <ul className="chips">
+          {others.map(habit => (
+            <li key={habit.id} className={habit.isCompleted ? 'done' : ''}>
+              {habit.isCompleted ? <CheckCircle2 size={18} /> : <Circle size={18} />}
+              {habit.name}
+            </li>
+          ))}
+        </ul>
+        {notes.length > 0 && (
+          <dl className="day-notes">
+            {notes.map(({ label, text }) => <div key={label}><dt>{label}</dt><dd className="clamp">{text}</dd></div>)}
+          </dl>
+        )}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', marginTop: '20px' }}>
+          <button type="button" className="primary-btn" onClick={() => setIsTrackerOpen(true)}>Check in</button>
+          <button type="button" className="text-btn" onClick={() => setIsManageModalOpen(true)}>Change habits</button>
+        </div>
       </section>
 
       <div className="section-head">

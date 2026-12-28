@@ -1,7 +1,5 @@
 'use client';
 
-import type { CSSProperties } from 'react';
-import { SKIES } from '@/features/religious/components/PrayerWindows';
 import type { Slot } from '@/features/timetable/slots';
 import { useMinutesNow } from './useMinutesNow';
 
@@ -13,13 +11,12 @@ export default function DayTimeline({ slots, initialMinutes }: { slots: Slot[]; 
   return (
     <ol className="timeline">
       {slots.map((slot, index) => {
-        const sky = slot.key === 'prayer' ? SKIES[slot.label]?.sky : undefined;
+        const isPrayer = slot.key === 'prayer';
         return (
           <li
             key={`${slot.key}-${slot.startMin}`}
-            className={`${sky ? 'prayer' : ''} ${index === current ? 'now' : ''} ${index < current ? 'done' : ''}`}
+            className={`${isPrayer ? 'prayer' : ''} ${index === current ? 'now' : ''} ${index < current ? 'done' : ''}`}
             aria-current={index === current ? 'time' : undefined}
-            style={sky && ({ '--sky': `linear-gradient(${sky[0]}, ${sky[1]})` } as CSSProperties)}
           >
             <span className="when">{slot.time}</span>
             <span>

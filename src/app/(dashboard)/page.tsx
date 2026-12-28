@@ -6,7 +6,7 @@ import TopGoalCard from '@/components/dashboard/TopGoalCard';
 import { getAuthenticatedUser } from '@/features/auth/actions';
 import { getHomeData } from '@/features/dashboard/home';
 import { getSpiritualTodayData, seedDefaultSpiritualHabits } from '@/features/religious/actions';
-import PrayerWindows from '@/features/religious/components/PrayerWindows';
+import PrayerRow from '@/features/religious/components/PrayerRow';
 import { minutesNow } from '@/features/religious/prayers';
 import { buildDaySlots } from '@/features/timetable/slots';
 import { formatDateForDisplay, getTodayDateString } from '@/lib/dateUtils';
@@ -24,7 +24,7 @@ export default async function TodayPage() {
 
   return (
     <>
-      <section className="wall">
+      <section className="today-top">
         <div className="today-hero">
           <div>
             <p className="date">
@@ -42,7 +42,7 @@ export default async function TodayPage() {
             )}
             <Link href="/religious?checkin=1" className="primary-btn">Check in</Link>
           </div>
-          <PrayerWindows dateStr={todayStr} habits={deen.habits} timings={timings} />
+          <PrayerRow dateStr={todayStr} habits={deen.habits} timings={timings} />
         </div>
       </section>
 

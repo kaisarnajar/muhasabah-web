@@ -1,7 +1,6 @@
 'use client';
 
 import type { StatsDetail } from '@/features/religious/stats';
-import { SKIES } from './PrayerWindows';
 
 const PRAYERS = ['Fajr', 'Zuhur', 'Asr', 'Maghrib', 'Isha', 'Tahajjud'];
 
@@ -10,12 +9,12 @@ interface PrayerStatsProps {
   onOpen: (detail: StatsDetail) => void;
 }
 
-/** How often each prayer was prayed, as a bar in the colours of its own sky. */
+/** How often each prayer was prayed, with jama'at in the full colour and alone in the soft one. */
 export default function PrayerStats({ stats, onOpen }: PrayerStatsProps) {
   return PRAYERS.map(prayer => {
     const { completed, jamaat, total } = stats[prayer] ?? { completed: 0, jamaat: 0, total: 0 };
     const rate = total > 0 ? Math.round((completed / total) * 100) : 0;
-    const [from, to] = (SKIES[prayer] ?? SKIES.Isha).sky;
+    const share = (days: number) => `${total > 0 ? (days / total) * 100 : 0}%`;
     return (
       <button
         key={prayer}
@@ -24,7 +23,7 @@ export default function PrayerStats({ stats, onOpen }: PrayerStatsProps) {
         onClick={() => onOpen({ type: 'prayer', title: prayer, prayerName: prayer })}
       >
         <span className="display">{prayer}</span>
-        <span className="meter"><i style={{ width: `${rate}%`, background: `linear-gradient(90deg, ${from}, ${to})` }} /></span>
+        <span className="meter split"><i style={{ width: share(jamaat) }} /><i className="soft" style={{ width: share(completed - jamaat) }} /></span>
         <span className="num">{rate}%</span>
         <span className="facts num">
           {completed} of {total} days{prayer !== 'Tahajjud' && `, ${jamaat} with jama'at`}
