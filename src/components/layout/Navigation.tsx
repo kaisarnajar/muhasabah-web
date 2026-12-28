@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Bell, UserRound } from 'lucide-react';
 import { logoutAction } from '@/features/auth/actions';
 import type { AppNotification } from '@/app/(dashboard)/layout';
+import Sprig from './Sprig';
 import { MENU, TAB_BAR, findPage } from './menu';
 
 type OpenMenu = 'alerts' | 'account' | 'more' | null;
@@ -63,19 +64,34 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${isToday ? 'on-deep' : ''}`}>
         <div className="site-header-row">
           <Link href="/" className="wordmark">Muhasabah</Link>
           <nav className="group-links" aria-label="Main">
             {MENU.map(group => (
-              <Link
-                key={group.label}
-                href={group.pages[0].href}
-                className={group === current?.group ? 'active' : ''}
-                aria-current={group === current?.group ? 'page' : undefined}
-              >
-                {group.label}
-              </Link>
+              <Fragment key={group.label}>
+                <Link
+                  href={group.pages[0].href}
+                  className={group === current?.group ? 'active' : ''}
+                  aria-current={group === current?.group && group.pages.length === 1 ? 'page' : undefined}
+                >
+                  {group.label}
+                </Link>
+                {group === current?.group && group.pages.length > 1 && (
+                  <span className="side-pages">
+                    {group.pages.map(page => (
+                      <Link
+                        key={page.href}
+                        href={page.href}
+                        className={page === current.page ? 'active' : ''}
+                        aria-current={page === current.page ? 'page' : undefined}
+                      >
+                        {page.label}
+                      </Link>
+                    ))}
+                  </span>
+                )}
+              </Fragment>
             ))}
           </nav>
           <div className="header-actions" ref={menuRef}>
@@ -115,6 +131,7 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
 
       {!isToday && (
         <div className="page-band">
+          <Sprig />
           <div className="page-band-inner">
             <h1>{current?.group.label ?? 'Profile'}</h1>
             {current && (

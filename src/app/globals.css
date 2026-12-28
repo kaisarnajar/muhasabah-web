@@ -9,6 +9,7 @@
 
 :root {
   --toast-bottom: 40px;
+  --side-width: 236px;
   --font-arabic: 'IndoPak', 'Gulzar', 'Noto Nastaliq Urdu', 'Amiri Quran', 'Scheherazade New', 'Amiri', serif;
   --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
   --font-display: 'Young Serif', Georgia, serif;
@@ -109,28 +110,26 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em !important; }
 .display.num, .figures .value { font-family: var(--font-body); font-weight: 700 !important; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .text-on-surface-variant { color: var(--c-on-surface-variant); }
 
-/* Header: a strip of wall with the groups, then the group's own pages */
+/* The menu: a green side panel, which is a slim bar at the top on narrow screens */
 .site-header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  width: var(--side-width);
+  overflow-y: auto;
   background: var(--c-deep);
   color: var(--c-on-deep);
-  position: sticky;
-  top: 0;
-  z-index: 60;
 }
-.site-header-row {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  max-width: 1280px;
-  height: 76px;
-  margin: 0 auto;
-  padding: 0 56px;
-  font-weight: 600;
-}
-.wordmark { font-family: var(--font-display); font-weight: 400; font-size: 25px; margin-right: auto; }
-.group-links { display: flex; gap: 26px; }
-.group-links a { padding: 6px 0 4px; border-bottom: 2px solid transparent; }
-.group-links a:hover, .group-links a.active { border-bottom-color: currentColor; }
+.site-header-row { display: flex; flex-direction: column; gap: 26px; min-height: 100%; padding: 28px 16px 20px; font-weight: 600; }
+.wordmark { padding: 0 14px; font-family: var(--font-display); font-weight: 400; font-size: 26px; }
+.group-links { display: flex; flex: 1; flex-direction: column; gap: 2px; }
+.group-links a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; }
+.group-links a:hover { background: var(--tree-moon); }
+.group-links > a.active { background: var(--c-lime); color: var(--c-on-lime); }
+.side-pages { display: grid; margin: 2px 0 8px 14px; padding-left: 8px; border-left: 2px solid var(--tree-moon); }
+.side-pages a { min-height: 40px; font-size: 15px; font-weight: 500; }
+.side-pages a.active { font-weight: 700; color: var(--c-lime); }
+.site-header :focus-visible { outline-color: var(--c-lime); }
 .header-actions { display: flex; align-items: center; gap: 4px; position: relative; }
 .round-btn {
   position: relative;
@@ -150,13 +149,13 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em !important; }
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--c-error);
+  background: var(--blossom);
   border: 2px solid var(--c-deep);
 }
 .header-menu {
-  position: absolute;
-  top: 52px;
-  right: 0;
+  position: fixed;
+  bottom: 76px;
+  left: 16px;
   width: min(330px, calc(100vw - 32px));
   max-height: 60vh;
   overflow-y: auto;
@@ -178,21 +177,13 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em !important; }
 .menu-row:first-of-type { border-top: 0; }
 .menu-row small { display: block; font-size: 13px; font-weight: 500; color: var(--c-on-surface-variant); }
 
-.page-band { background: var(--c-deep); color: var(--c-on-deep); }
+.page-band { position: relative; margin-left: var(--side-width); }
 .page-band-inner { max-width: 1280px; margin: 0 auto; padding: 14px 56px 0; }
-.page-band h1 { font-size: 46px; line-height: 1.1; padding-bottom: 20px; }
-.page-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.page-tabs::-webkit-scrollbar { display: none; }
-.page-tabs a {
-  flex: none;
-  padding: 11px 20px 13px;
-  font-weight: 600;
-  border-radius: 16px 16px 0 0;
-}
-.page-tabs a:hover { background: color-mix(in srgb, var(--c-background) 35%, transparent); }
-.page-tabs a.active { background: var(--c-background); }
+.page-band h1 { position: relative; padding: 22px 0 18px; font-size: 54px; line-height: 1.1; }
+.sprig { position: absolute; top: 0; right: 40px; height: 150px; }
+.page-tabs { display: none; }
 
-.main-content { min-height: 60vh; overflow-x: clip; }
+.main-content { min-height: 60vh; margin-left: var(--side-width); overflow-x: clip; }
 .container-max { max-width: 1280px; margin: 0 auto; padding: 36px 56px 72px; }
 
 /* Phones: the groups move to a bar at the bottom */
@@ -200,11 +191,22 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em !important; }
 .more-sheet { display: none; }
 @media (max-width: 1024px) {
   .group-links { display: none; }
-  .site-header-row { height: 60px; padding: 0 20px; }
+  .site-header { position: sticky; inset: 0 0 auto; width: auto; overflow: visible; background: var(--c-background); color: var(--c-on-surface); }
+  .site-header.on-deep { background: var(--c-deep); color: var(--c-on-deep); }
+  .site-header:not(.on-deep) :focus-visible { outline-color: var(--c-primary); }
+  .site-header-row { flex-direction: row; align-items: center; min-height: 60px; padding: 0 20px; }
+  .wordmark { margin-right: auto; padding: 0; font-size: 25px; }
+  .alert-dot { background: var(--c-error); border-color: var(--c-background); }
+  .on-deep .alert-dot { background: var(--blossom); border-color: var(--c-deep); }
+  .header-menu { position: absolute; top: 52px; right: 0; bottom: auto; left: auto; }
+  .page-band, .main-content { margin-left: 0; }
   .page-band-inner { padding: 4px 20px 0; }
-  .page-band h1 { font-size: 36px; padding-bottom: 14px; }
-  .page-tabs { margin: 0 -20px; padding: 0 20px; }
-  .page-tabs a { padding: 10px 16px 12px; font-size: 15px; }
+  .page-band h1 { padding: 8px 0 14px; font-size: 40px; }
+  .sprig { top: -14px; right: 8px; height: 84px; }
+  .page-tabs { position: relative; display: flex; gap: 8px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; }
+  .page-tabs::-webkit-scrollbar { display: none; }
+  .page-tabs a { display: flex; flex: none; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--c-surface-container-high); font-size: 15px; font-weight: 600; }
+  .page-tabs a.active { background: var(--c-deep); color: var(--c-on-deep); }
   .container-max { padding: 24px 20px 128px; }
   .tab-bar {
     display: flex;
