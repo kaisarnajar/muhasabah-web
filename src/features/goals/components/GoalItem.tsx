@@ -3,6 +3,7 @@
 import { Check } from 'lucide-react';
 import { Goal } from '@prisma/client';
 import { toggleGoal } from '@/actions/index';
+import Sprout from '@/components/ui/Sprout';
 import { GOAL_PRIORITIES } from './GoalFields';
 
 export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void }) {
@@ -36,7 +37,7 @@ export function GoalItem({ goal, onClick }: { goal: Goal; onClick: () => void })
         </span>
         {goal.description && <span className="entry-sub clamp">{goal.description}</span>}
       </button>
-      <span className="entry-end num text-on-surface-variant">{goal.progress}%</span>
+      <span className="goal-end num"><Sprout progress={goal.progress} />{goal.progress}%</span>
     </div>
   );
 }
