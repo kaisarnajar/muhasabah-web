@@ -21,7 +21,6 @@ model User {
   updatedAt     DateTime  @updatedAt @db.Timestamptz()
 
   transactions      Transaction[]
-  goals             Goal[]
   spiritualHabits   SpiritualHabit[]
   spiritualDayLogs  SpiritualDayLog[]
   journalEntries    JournalEntry[]
@@ -38,7 +37,6 @@ model User {
   bookFolders       BookFolder[]
   documentFolders   DocumentFolder[]
   noteFolders       NoteFolder[]
-  timeTable         TimeTable?
   focusSessions     FocusSession[]
 }
 
@@ -58,36 +56,6 @@ model Transaction {
   type        TransactionType @default(EXPENSE)
   date        DateTime        @default(now()) @db.Date
   createdAt   DateTime        @default(now()) @db.Timestamptz()
-}
-
-enum GoalCategory {
-  RELIGIOUS
-  CAREER
-  FINANCES
-  HEALTH
-  PERSONAL
-}
-
-enum GoalPriority {
-  LOW
-  MEDIUM
-  HIGH
-}
-
-model Goal {
-  id          Int          @id @default(autoincrement())
-  userId      Int
-  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  title       String
-  description String?      @db.Text
-  category    GoalCategory @default(PERSONAL)
-  priority    GoalPriority @default(MEDIUM)
-  progress    Int          @default(0) // 0 to 100
-  targetDate  DateTime?    @db.Date
-  isCompleted Boolean      @default(false)
-  isTopGoal   Boolean      @default(false)
-  reminders   Boolean      @default(false)
-  createdAt   DateTime     @default(now()) @db.Timestamptz()
 }
 
 model SpiritualHabit {
@@ -345,23 +313,6 @@ model RelapseLog {
   date      DateTime @default(now()) @db.Timestamptz()
   notes     String?  @db.Text
   createdAt DateTime @default(now()) @db.Timestamptz()
-}
-
-model TimeTable {
-  id                    Int      @id @default(autoincrement())
-  userId                Int      @unique
-  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  wakeUpTime            String   @default("05:00")
-  tillSunrise           String   @default("Dua, Adhkar & Fajr Prayer")
-  sunriseTillOffice     String   @default("Recitation, Study & Breakfast")
-  officeDeparture       String   @default("08:30")
-  officeReturn          String   @default("17:30")
-  gymPreference         String   @default("NONE") // NONE, AFTER_FAJR, BEFORE_OFFICE, MAGHRIB_TO_ISHA, AFTER_ISHA
-  maghribToIsha         String   @default("Spiritual reading, family time")
-  ishaTillSleep         String   @default("Isha prayer, relaxation & family time")
-  sleepTime             String   @default("22:30")
-  createdAt             DateTime @default(now()) @db.Timestamptz()
-  updatedAt             DateTime @updatedAt @db.Timestamptz()
 }
 
 model FocusSession {

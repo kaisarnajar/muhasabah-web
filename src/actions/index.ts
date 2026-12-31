@@ -1,6 +1,5 @@
 export * from '@/features/auth/actions';
 export * from '@/features/transactions/actions';
-export * from '@/features/goals/actions';
 export * from '@/features/religious/actions';
 export * from '@/features/journal/actions';
 export * from '@/features/tasks/actions';

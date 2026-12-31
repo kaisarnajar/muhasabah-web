@@ -148,14 +148,6 @@ describe('spiritual days', () => {
 });
 
 describe('state changes', () => {
-  it('completes, reopens and reprioritises a goal like the web', async () => {
-    const { id } = (await me.post('/goals', { title: 'g', category: 'HEALTH', priority: 'HIGH' })).body;
-    expect((await me.patch(`/goals/${id}`, { isCompleted: true })).body).toMatchObject({ isCompleted: true, progress: 100 });
-    expect((await me.patch(`/goals/${id}`, { isCompleted: true })).body.isCompleted).toBe(true);
-    expect((await me.patch(`/goals/${id}`, { progress: 40 })).body).toMatchObject({ isCompleted: false, progress: 40 });
-    expect((await me.patch(`/goals/${id}`, { progress: 101 })).status).toBe(422);
-  });
-
   it('pins to the requested state', async () => {
     const { id } = (await me.post('/notes', { title: 'n', content: 'c' })).body;
     for (const isPinned of [true, true, false]) {
@@ -179,11 +171,7 @@ describe('state changes', () => {
     expect((await me.put(url, { status: 'UNMARKED' })).body.logs).toEqual([]);
   });
 
-  it('changes only the timetable and settings that are sent', async () => {
-    const before = (await me.get('/timetable')).body;
-    const after = (await me.patch('/timetable', { wakeUpTime: '04:45' })).body;
-    expect(after).toEqual({ ...before, wakeUpTime: '04:45' });
-    expect((await me.patch('/timetable', { sleepTime: '25:00' })).status).toBe(422);
+  it('changes only the settings that are sent', async () => {
     expect((await me.patch('/settings', { hijriOffset: -1 })).body.settings).toMatchObject({ hijriOffset: -1, calculationMethod: 1 });
     expect((await me.patch('/settings', { calculationMethod: 6 })).status).toBe(422);
   });

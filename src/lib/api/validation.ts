@@ -11,7 +11,6 @@ function isDate(value: string): boolean {
 }
 
 export const dateString = z.string('Use a date like 2026-01-31.').refine(isDate, 'Use a date like 2026-01-31.');
-export const timeString = z.string('Use a time like 05:30.').regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use a time like 05:30.');
 export const timestamp = z.iso.datetime({ offset: true, error: 'Use an ISO 8601 time.' }).transform(v => new Date(v));
 
 /** Fits Decimal(10, 2). A string, so no digit is ever lost to floating point. */

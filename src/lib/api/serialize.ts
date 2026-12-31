@@ -1,6 +1,6 @@
 import type {
-  Book, DailyTask, DebtRecord, Document, Dua, FitnessLog, FocusSession, Goal, JournalEntry, Note, Prisma,
-  RecurringTracker, RelapseLog, TimeTable, Transaction, User, WeekendTask, WeekendTaskLog,
+  Book, DailyTask, DebtRecord, Document, Dua, FitnessLog, FocusSession, JournalEntry, Note, Prisma,
+  RecurringTracker, RelapseLog, Transaction, User, WeekendTask, WeekendTaskLog,
 } from '@prisma/client';
 
 /** The JSON contract: money as decimal strings, dates as YYYY-MM-DD, times as ISO 8601 UTC. */
@@ -32,12 +32,6 @@ export const toTransaction = (t: Transaction) => ({
 export const toDebtRecord = (d: DebtRecord) => ({
   id: d.id, personId: d.personId, amount: amount(d.amount), type: d.type, status: d.status, notes: d.notes,
   date: day(d.date), createdAt: time(d.createdAt),
-});
-
-export const toGoal = (g: Goal) => ({
-  id: g.id, title: g.title, description: g.description, category: g.category, priority: g.priority,
-  progress: g.progress, targetDate: optionalDay(g.targetDate), isCompleted: g.isCompleted, isTopGoal: g.isTopGoal,
-  reminders: g.reminders, createdAt: time(g.createdAt),
 });
 
 export const toJournalEntry = (e: JournalEntry) => ({
@@ -96,10 +90,4 @@ export const toRelapseLog = (r: RelapseLog) => ({
 
 export const toFocusSession = (s: FocusSession) => ({
   id: s.id, duration: s.duration, label: s.label, completedAt: time(s.completedAt),
-});
-
-export const toTimetable = (t: TimeTable) => ({
-  wakeUpTime: t.wakeUpTime, tillSunrise: t.tillSunrise, sunriseTillOffice: t.sunriseTillOffice,
-  officeDeparture: t.officeDeparture, officeReturn: t.officeReturn, gymPreference: t.gymPreference,
-  maghribToIsha: t.maghribToIsha, ishaTillSleep: t.ishaTillSleep, sleepTime: t.sleepTime,
 });

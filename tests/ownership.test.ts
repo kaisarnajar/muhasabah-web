@@ -10,7 +10,6 @@ beforeAll(async () => {
 });
 
 const transaction = { amount: '10.00', description: 'd', category: 'c', type: 'EXPENSE', date: '2026-01-05' };
-const goal = { title: 'g', category: 'CAREER', priority: 'LOW', progress: 5 };
 const fitness = { activity: 'Gym', duration: 30, date: '2026-01-05' };
 const entry = { content: 'c', date: '2026-01-05' };
 
@@ -18,7 +17,6 @@ const entry = { content: 'c', date: '2026-01-05' };
 const RESOURCES: Array<[string, unknown, unknown, 'put' | 'patch' | null]> = [
   ['/transactions', transaction, transaction, 'put'],
   ['/people', { name: 'P' }, null, null],
-  ['/goals', goal, goal, 'put'],
   ['/spiritual/habits', { name: 'Witr' }, null, null],
   ['/journal', { ...entry, category: 'MISC' }, entry, 'put'],
   ['/tasks', { title: 't' }, { isCompleted: true }, 'patch'],
@@ -84,16 +82,6 @@ describe('ids inside a request', () => {
     expect(await prisma.spiritualHabitLog.count({ where: { habitId: habit } })).toBe(0);
   });
 
-  it('keeps the current top goal when the new one is not yours', async () => {
-    const theirs = (await owner.post('/goals', goal)).body.id;
-    const mine = (await intruder.post('/goals', goal)).body.id;
-    expect((await intruder.put('/goals/top', { goalId: mine })).body.goal.id).toBe(mine);
-    expect((await intruder.put('/goals/top', { goalId: theirs })).status).toBe(404);
-    expect((await intruder.put('/goals/top', { goalId: theirs, title: 'x' })).status).toBe(404);
-    const goals = (await intruder.get('/goals')).body.items;
-    expect(goals.filter((g: { isTopGoal: boolean }) => g.isTopGoal).map((g: { id: number }) => g.id)).toEqual([mine]);
-  });
-
   it('refuses weekly marks on a task of someone else', async () => {
     const task = (await owner.post('/weekend-tasks', { title: 'mine' })).body.id;
     expect((await intruder.put(`/weekend-tasks/${task}/weeks/2026-01-05`, { status: 'DONE' })).status).toBe(404);
@@ -102,7 +90,7 @@ describe('ids inside a request', () => {
 
 it('lists only your own records', async () => {
   await owner.post('/transactions', transaction);
-  for (const path of ['/transactions', '/notes', '/people', '/goals', '/journal', '/fitness', '/relapse-logs']) {
+  for (const path of ['/transactions', '/notes', '/people', '/journal', '/fitness', '/relapse-logs']) {
     const ids = (await intruder.get(path)).body.items.map((i: { id: number }) => i.id);
     const theirs = (await owner.get(path)).body.items.map((i: { id: number }) => i.id);
     expect(ids.filter((id: number) => theirs.includes(id))).toEqual([]);

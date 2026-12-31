@@ -1,12 +1,4 @@
 import type { User } from '@prisma/client';
-import prisma from '@/lib/prisma';
-
-export async function getOrCreateTimeTable(userId: number) {
-  return (
-    (await prisma.timeTable.findUnique({ where: { userId } })) ??
-    (await prisma.timeTable.create({ data: { userId } }))
-  );
-}
 
 export type PrayerLocation = Pick<User, 'latitude' | 'longitude' | 'calculationMethod' | 'asrTiming'>;
 

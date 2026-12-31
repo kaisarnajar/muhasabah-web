@@ -7,7 +7,7 @@ import { route } from '@/lib/api/route';
 import { toUser } from '@/lib/api/serialize';
 import { optionalText } from '@/lib/api/validation';
 
-/** The methods offered on the web's timetable page. */
+/** The methods offered on the web's profile page. */
 const CALCULATION_METHODS = [1, 2, 3, 4, 5, 7, 12, 13, 14];
 
 const schema = z.object({

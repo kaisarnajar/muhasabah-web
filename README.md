@@ -1,21 +1,21 @@
 # Muhasabah
 
-A personal website for taking account of the day: prayers and habits, tasks and goals, money, journal, library, body and time. The [Android app](https://github.com/kaisarnajar/muhasabah) uses the same account and data.
+A personal website for taking account of the day: prayers and habits, tasks, one fixed goal, money, journal, library, body and time. The [Android app](https://github.com/kaisarnajar/muhasabah) uses the same account and data.
 
 ## What is in it
 
 | Group | Pages |
 |---|---|
-| Today | The top goal as a growing tree, the five prayers, what comes next, the weekend list, the month's balance and other goals. Reminders are behind the bell. |
+| Today | The words of Umar, the goal with its full tree, the five prayers, the fixed day around them, the Hijri months, the weekend list and the month's balance. Reminders are behind the bell. |
 | Deen | Prayers and habits with their history, morning, evening and bedtime azkaar, and your own duas |
-| Tasks | The weekend list, care reminders and goals |
+| Tasks | The weekend list and care reminders |
 | Money | Income and expenses with filters and a CSV export, and a ledger of who owes whom |
 | Journal | Religious, career, office and miscellaneous entries |
 | Library | Notes, books and documents, each with folders |
 | Body | Fitness and recovery |
-| Time | The day around the prayer times, the Hijri calendar and a focus timer |
+| Time | A focus timer |
 
-The tree has as many leaves as the goal has progress. A prayer is an empty tile until it is logged, light green when it was prayed alone, and full green when it was prayed with jama'at.
+The goal is fixed in `src/features/goals/goal.ts` and the day in `src/features/timetable/slots.ts`. The place for the prayer times and the Hijri date are set in the profile. A prayer is an empty tile until it is logged, light green when it was prayed alone, and full green when it was prayed with jama'at.
 
 Only the emails in `AUTHORIZED_EMAILS` can register or sign in. The website can be installed on a phone's home screen.
 
@@ -79,7 +79,6 @@ The seed makes `test1@example.com` with a full set of data and `test2@example.co
 | `NoteFolder` | name, userId |
 | `Note` | title, content, folderId?, isPinned |
 | `Transaction` | amount, description, category, type (INCOME/EXPENSE), date |
-| `Goal` | title, description, category, priority, progress, targetDate, isCompleted, isTopGoal, reminders |
 | `SpiritualHabit` | name, isPrayer |
 | `SpiritualHabitLog` | habitId, date, isCompleted, prayedWithJamaat |
 | `SpiritualDayLog` | date, quranMemorization, otherActivities, shortcomings |
@@ -91,7 +90,6 @@ The seed makes `test1@example.com` with a full set of data and `test2@example.co
 | `RecurringTracker` | title, lastDone |
 | `Person` + `DebtRecord` | Per-person credit/debit ledger with Paid/Pending status |
 | `Dua` | title, content, translation, category |
-| `TimeTable` | wakeUpTime, officeDeparture, officeReturn, gymPreference, maghribToIsha, ishaTillSleep, sleepTime |
 | `RelapseLog` | date, notes |
 
 ---

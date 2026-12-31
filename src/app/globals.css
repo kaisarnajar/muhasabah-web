@@ -356,49 +356,46 @@ h1, h2, h3, h4, h5, h6 { letter-spacing: -0.01em !important; }
   .day-mosaic i { width: 11px; height: 11px; }
 }
 
-/* Today: the top goal and its tree, then the day in panels */
+/* Today: the quote, the goal and its tree, then the day in panels */
+.quote { padding: 26px 56px 28px; background: var(--c-lime); color: var(--c-on-lime); text-align: center; }
+.quote p.arabic-text { text-align: center; color: inherit; }
+.quote blockquote { max-width: 760px; margin: 10px auto; font-size: 19px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.quote figcaption { font-weight: 700; }
 .hero { background: var(--c-deep); color: var(--c-on-deep); }
 .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 32px; max-width: 1280px; margin: 0 auto; padding: 0 56px; }
 .hero-inner .tree { align-self: end; }
 .hero h1 { margin-top: 12px; font-size: 62px; line-height: 1.02; overflow-wrap: anywhere; text-wrap: balance; }
 .hero-date { font-weight: 600; }
-.hero-date, .hero-note { color: #c3dcc6; }
-.hero-date a:hover, .section-head > a:not(.secondary-btn):hover { text-decoration: underline; text-underline-offset: 4px; }
-.hero-note { max-width: 34ch; margin-top: 14px; font-size: 19px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
-.hero-figures { display: flex; flex-wrap: wrap; gap: 8px 36px; margin-top: 24px; font-size: 17px; }
-.hero-figures strong { font-size: 40px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
-.hero-figures p:first-child strong { color: var(--c-lime); }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 22px; }
-.hero-actions .primary-btn { min-height: 50px; padding: 0 26px; background: var(--c-lime); color: var(--c-on-lime); }
-.hero-actions .text-btn { color: inherit; }
-.hero-actions input { flex: 1 1 220px; max-width: 300px; height: 44px; accent-color: var(--c-lime); }
+.hero-date { color: #c3dcc6; }
+.section-head > a:not(.secondary-btn):hover { text-decoration: underline; text-underline-offset: 4px; }
 .hero :focus-visible { outline-color: var(--c-lime); }
 
-.home { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 20px; }
+.home { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 44px 20px; }
 .home .section-head { margin: 0 0 14px; }
-.home-prayers, .home-goals, .home-quote { grid-column: 1 / -1; }
-.home-next, .home-tasks, .home-money { padding: 24px; border-radius: 24px; background: var(--c-surface); }
-.home :is(.home-next, .home-tasks, .home-money) h2 { font-size: 24px; }
+.home-prayers { grid-column: 1 / -1; }
+.home-day { grid-column: span 4; }
+.home-hijri { grid-column: span 2; }
+.home-tasks, .home-money { grid-column: span 3; }
+.home-day, .home-hijri, .home-tasks, .home-money { padding: 24px; border-radius: 24px; background: var(--c-surface); }
+.home :is(.home-day, .home-hijri, .home-tasks, .home-money) h2 { font-size: 24px; }
 .home-prayers .prayed { margin-left: auto; }
 .home-left { font-size: 46px; line-height: 1.15; }
 .home-money .meter { margin-top: 18px; }
 .entry.tick { min-height: 54px; }
-.entry.tick:last-child, .home-next .row-list > *:last-child { border-bottom: 0; }
+.entry.tick:last-child { border-bottom: 0; }
 .entry.tick[aria-pressed='true'] .entry-title { color: var(--c-on-surface-variant); text-decoration: line-through; }
-.goal-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 32px; }
-.goal-strip a { display: flex; align-items: center; gap: 16px; min-height: 56px; font-weight: 600; line-height: 1.3; }
-.goal-strip small { display: block; margin-top: 2px; font-size: 14px; color: var(--c-on-surface-variant); }
-.home-quote { max-width: 720px; margin: 20px auto 0; text-align: center; }
-.home-quote p.arabic-text { text-align: center; }
+.home-day .timeline li:not(.prayer, .now)::after { background: var(--c-surface); }
 @media (max-width: 1024px) {
   .hero-inner { display: block; padding: 12px 20px 0; }
+  .quote { padding: 20px; }
+  .quote blockquote { font-size: 17px; }
   .hero h1 { font-size: 42px; }
   .hero .tree { max-width: 420px; margin: 14px auto 0; }
   .home { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .home-prayers, .home-goals { margin-bottom: 16px; }
-  .home-next, .home-tasks, .home-money { padding: 20px; }
+  .home-prayers { margin-bottom: 16px; }
+  .home > section { grid-column: 1; }
+  .home-day, .home-hijri, .home-tasks, .home-money { padding: 20px; }
   .home-left { font-size: 42px; }
-  .goal-strip { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
 }
 @media (max-width: 640px) { .home-prayers .prayed { display: none; } } /* the tiles show it */
 
@@ -481,7 +478,6 @@ button.entry:hover .entry-title, a.entry:hover .entry-title, .entry[role='button
 .entry-title { display: block; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
 .entry-sub { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--c-on-surface-variant); overflow-wrap: anywhere; }
 .entry-end { flex: none; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.goal-end { display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 12px; min-width: 104px; font-weight: 700; }
 .empty { padding: 32px 0; color: var(--c-on-surface-variant); }
 .with-side { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px 64px; }
 @media (max-width: 1024px) { .with-side { grid-template-columns: minmax(0, 1fr); } }
@@ -602,7 +598,7 @@ textarea.search-input { min-height: 110px; line-height: 1.55; border-radius: 18p
   .timeline li.prayer::after { left: 93px; }
 }
 
-/* The tree that grows with a goal or a focus session */
+/* The full tree of the goal, which also grows with a focus session */
 .tree { display: block; width: 100%; max-height: 560px; }
 .leaf { transition: fill 0.4s; }
 
@@ -632,7 +628,7 @@ textarea.search-input { min-height: 110px; line-height: 1.55; border-radius: 18p
 .months button:hover { color: var(--c-primary); }
 .months button .num { width: 20px; font-weight: 500; color: var(--c-on-surface-variant); }
 .months button[aria-current] { color: var(--c-primary); box-shadow: inset 0 -2px var(--c-primary); }
-@media (min-width: 1025px) { .with-side .months { grid-template-columns: 1fr; } }
+@media (min-width: 1025px) { .home-hijri .months { grid-template-columns: 1fr; } }
 
 .azkaar { max-width: 760px; margin: 0 auto; list-style: none; }
 .azkaar li { display: grid; gap: 14px; padding: 36px 0; border-bottom: 1px solid var(--c-outline-variant); }

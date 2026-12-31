@@ -1,9 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { getHomeData } from '@/features/dashboard/home';
 import { getSpending, overdueTrackers, recoveryStreakDays } from '@/features/dashboard/queries';
 import { toAladhanDate } from '@/features/timetable/queries';
 import { addDays } from '@/lib/dateUtils';
-import prisma from '@/lib/prisma';
 import { newUser, type Client } from './api';
 
 let me: Client;
@@ -80,23 +78,9 @@ it('moves dates across months and leap days', () => {
 });
 
 it('fills the home screen', async () => {
-  await prisma.goal.create({ data: { userId: me.user.id, title: 'Latest' } });
   const { status, body } = await me.get('/dashboard');
   expect(status).toBe(200);
   expect(body.spiritual.habits).toHaveLength(6);
-  expect(body.topGoal.title).toBe('Latest');
   expect(body.ledger).toEqual({ theyOweMe: '0.00', iOweThem: '0.00' });
   expect(body.recovery).toEqual({ latest: null, streakDays: null });
-});
-
-it('keeps the same goal on the home page when its progress is saved', async () => {
-  const user = await prisma.user.findUniqueOrThrow({ where: { email: 'dash@test.local' } });
-  await prisma.goal.deleteMany({ where: { userId: user.id } });
-  const createdAt = new Date('2026-12-01');
-  await prisma.goal.createMany({ data: ['First', 'Second', 'Third'].map(title => ({ title, createdAt, userId: user.id })) });
-  const { topGoal } = await getHomeData(user);
-  await prisma.goal.update({ where: { id: topGoal!.id }, data: { progress: 60 } });
-  expect((await getHomeData(user)).topGoal).toMatchObject({ id: topGoal!.id, progress: 60 });
-  await prisma.goal.update({ where: { id: topGoal!.id }, data: { isCompleted: true } });
-  expect((await getHomeData(user)).topGoal!.id).not.toBe(topGoal!.id);
 });

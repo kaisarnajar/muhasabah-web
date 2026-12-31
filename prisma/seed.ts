@@ -2,8 +2,6 @@ import {
   PrismaClient,
   Prisma,
   TransactionType,
-  GoalCategory,
-  GoalPriority,
   JournalCategory,
   DebtType,
   DebtStatus,
@@ -25,7 +23,6 @@ async function main() {
 
 
   await prisma.transaction.deleteMany();
-  await prisma.goal.deleteMany();
   await prisma.spiritualHabitLog.deleteMany();
   await prisma.spiritualHabit.deleteMany();
   await prisma.spiritualDayLog.deleteMany();
@@ -46,7 +43,6 @@ async function main() {
   await prisma.document.deleteMany();
   await prisma.documentFolder.deleteMany();
   await prisma.relapseLog.deleteMany();
-  await prisma.timeTable.deleteMany();
   await prisma.user.deleteMany();
 
   // ── Helpers ────────────────────────────────────────────────────────────────
@@ -93,23 +89,6 @@ async function main() {
 
   const uId = user1.id;
 
-  // ── Timetable ──────────────────────────────────────────────────────────────
-  console.log('⏰ Seeding Timetable...');
-  await prisma.timeTable.create({
-    data: {
-      userId: uId,
-      wakeUpTime: '05:00',
-      tillSunrise: 'Adhkar & morning reflection',
-      sunriseTillOffice: 'Exercise at home, study technical concepts & breakfast',
-      officeDeparture: '08:30',
-      officeReturn: '17:30',
-      gymPreference: 'AFTER_ISHA',
-      maghribToIsha: 'Dua class, Arabic grammar revision & family dinner',
-      ishaTillSleep: 'Isha prayer & family dinner prep',
-      sleepTime: '22:30',
-    },
-  });
-
   // ── Transactions ───────────────────────────────────────────────────────────
   console.log('💰 Seeding Transactions...');
   const expenseDescs = [
@@ -150,36 +129,6 @@ async function main() {
     });
   }
   await prisma.transaction.createMany({ data: txs });
-
-  // ── Goals ──────────────────────────────────────────────────────────────────
-  console.log('🎯 Seeding Goals...');
-  const goalSamples = [
-    { title: 'Read 1 Juz of Quran daily', description: 'Keep up with daily Quranic reading goals.', category: GoalCategory.RELIGIOUS },
-    { title: 'Pray Fajr in congregation', description: 'Pray congregational Fajr at the masjid.', category: GoalCategory.RELIGIOUS },
-    { title: 'Memorise 2 new pages weekly', description: 'Consistent Quranic progress.', category: GoalCategory.RELIGIOUS },
-    { title: 'Learn system design patterns', description: 'Improve architecture skills for senior roles.', category: GoalCategory.CAREER },
-    { title: 'Build and release side project', description: 'Ship a production-ready mobile app.', category: GoalCategory.CAREER },
-    { title: 'Complete DSA revision', description: 'Cover all major data structures and algorithms.', category: GoalCategory.CAREER },
-    { title: 'Save 30% of monthly income', description: 'Emergency fund + long-term savings.', category: GoalCategory.FINANCES },
-    { title: 'Invest in index funds monthly', description: 'SIP of fixed amount each month.', category: GoalCategory.FINANCES },
-    { title: 'Run 50 km this month', description: 'Track via fitness app.', category: GoalCategory.HEALTH },
-    { title: 'Gym 4x per week consistently', description: 'PPL split with progressive overload.', category: GoalCategory.HEALTH },
-    { title: 'Journal every evening', description: 'Reflect on accomplishments and emotions.', category: GoalCategory.PERSONAL },
-    { title: 'Read 2 books per month', description: 'Personal development + Islamic books.', category: GoalCategory.PERSONAL },
-  ];
-  await prisma.goal.createMany({
-    data: goalSamples.map(g => ({
-      userId: uId,
-      title: g.title,
-      description: g.description,
-      category: g.category,
-      priority: pick(Object.values(GoalPriority)),
-      progress: rand(0, 100),
-      targetDate: Math.random() > 0.4 ? getPastDate(rand(-120, 120)) : null,
-      isCompleted: Math.random() > 0.75,
-      reminders: Math.random() > 0.5,
-    })),
-  });
 
   // ── Spiritual Habits & Logs ────────────────────────────────────────────────
   console.log('🕌 Seeding Spiritual Habits & Logs...');

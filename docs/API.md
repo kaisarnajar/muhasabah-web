@@ -65,7 +65,6 @@ serverless instance, so it slows guessing down but is not a strict limit. That n
 |---|---|---|
 | GET | `/dashboard` | Everything on the home screen in one response |
 | GET | `/prayer-times?from=&days=1` | At most 31 days. `days` is empty without a location or when Aladhan can't be reached |
-| GET, PATCH | `/timetable` | `wakeUpTime`, `tillSunrise`, `sunriseTillOffice`, `officeDeparture`, `officeReturn`, `gymPreference`, `maghribToIsha`, `ishaTillSleep`, `sleepTime` |
 
 ## Deen
 
@@ -111,14 +110,10 @@ Future days are refused.
 
 A positive `netBalance` means they owe you. Paid records still count towards it, as on the website.
 
-## Goals and journal
+## Journal
 
 | Method | Path | Body / notes |
 |---|---|---|
-| GET, POST | `/goals` | *Paged*. `title`, `description`, `category` (`RELIGIOUS`, `CAREER`, `FINANCES`, `HEALTH`, `PERSONAL`), `priority` (`LOW`, `MEDIUM`, `HIGH`), `targetDate`, `reminders` |
-| PUT, DELETE | `/goals/{id}` | PUT also needs `progress` (0 to 100) |
-| PATCH | `/goals/{id}` | Either `isCompleted` or `progress` |
-| PUT | `/goals/top` | `{goalId}` picks one, `{goalId: null}` clears it, `{title, description}` creates one |
 | GET, POST | `/journal?category=` | *Paged*. `category` (`OFFICE`, `LEARNING`, `RELIGIOUS`, `MISC`), `content`, `date`, and optional `subject`, `project`, `ticketId`, `workType`, `duration`, `location`, `activity`, `tag` |
 | PUT, PATCH, DELETE | `/journal/{id}` | PUT can't change the category. PATCH takes `isPinned` |
 

@@ -2,7 +2,7 @@ import { Prisma, type User } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import { addDays, getLocalDateString, parseLocalDate } from '@/lib/dateUtils';
 import { getUpcomingIslamicEvents } from '@/lib/islamicEvents';
-import { fetchPrayerDays, getOrCreateTimeTable } from '@/features/timetable/queries';
+import { fetchPrayerDays } from '@/features/timetable/queries';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TRACKER_MAX_DAYS = 35;
@@ -84,23 +84,15 @@ export async function getDashboardData(user: User, now: Date = new Date()) {
   const daysElapsed = Number(todayStr.substring(8));
 
   const [
-    spending, timetable, monthLogs, monthDayLogs, latestGoal, explicitTopGoal, allGoals,
+    spending, monthLogs, monthDayLogs,
     latestDua, latestBook, latestRelapse, latestFitnessLog, persons, trackers, prayerDays,
   ] = await Promise.all([
     getSpending(userId, todayStr),
-    getOrCreateTimeTable(userId),
     prisma.spiritualHabitLog.findMany({
       where: { habit: { userId }, date: { gte: monthStart }, isCompleted: true },
       select: { date: true, habit: { select: { name: true } } },
     }),
     prisma.spiritualDayLog.findMany({ where: { userId, date: { gte: monthStart } } }),
-    prisma.goal.findFirst({ where: { userId }, orderBy: { createdAt: 'desc' } }),
-    prisma.goal.findFirst({ where: { userId, isTopGoal: true } }),
-    prisma.goal.findMany({
-      where: { userId },
-      orderBy: { createdAt: 'desc' },
-      select: { id: true, title: true, description: true, category: true },
-    }),
     prisma.dua.findFirst({ where: { userId }, orderBy: { createdAt: 'desc' } }),
     prisma.book.findFirst({ where: { userId }, orderBy: { createdAt: 'desc' } }),
     prisma.relapseLog.findFirst({ where: { userId }, orderBy: { date: 'desc' } }),
@@ -134,15 +126,11 @@ export async function getDashboardData(user: User, now: Date = new Date()) {
   return {
     todayStr,
     spending,
-    timetable,
     prayerDay: prayerDays?.[0] ?? null,
     monthlyPrayerStats,
     quran: { verses: quranVerses, surahs: quranSurahs.size },
     recentGoodDeeds: firstLines(monthDayLogs.map(l => ({ date: l.date, text: l.otherActivities }))),
     recentShortcomings: firstLines(monthDayLogs.map(l => ({ date: l.date, text: l.shortcomings }))),
-    latestGoal,
-    topGoal: explicitTopGoal ?? latestGoal,
-    allGoals,
     latestDua,
     latestBook,
     latestFitnessLog,

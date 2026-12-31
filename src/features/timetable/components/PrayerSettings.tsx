@@ -5,30 +5,7 @@ import { useRouter } from 'next/navigation';
 import { MapPin } from 'lucide-react';
 import Dialog from '@/components/ui/Dialog';
 import { useToast } from '@/context/ToastContext';
-import { updateAsrTiming, updateCalculationMethod, updateTimeTable, updateUserLocation } from '@/features/timetable/actions';
-import type { TimetableData } from '@/features/timetable/slots';
-
-const GYM_OPTIONS = [
-  { value: 'NONE', label: 'No gym' },
-  { value: 'AFTER_FAJR', label: 'Right after Fajr' },
-  { value: 'BEFORE_OFFICE', label: 'Before leaving for the office' },
-  { value: 'MAGHRIB_TO_ISHA', label: 'Between Maghrib and Isha' },
-  { value: 'AFTER_ISHA', label: 'After Isha' },
-];
-
-const TIMES = [
-  { name: 'wakeUpTime', label: 'Wake up' },
-  { name: 'officeDeparture', label: 'Leave for the office' },
-  { name: 'officeReturn', label: 'Back home' },
-  { name: 'sleepTime', label: 'Sleep' },
-] as const;
-
-const ACTIVITIES = [
-  { name: 'tillSunrise', label: 'Before sunrise' },
-  { name: 'sunriseTillOffice', label: 'Sunrise until the office' },
-  { name: 'maghribToIsha', label: 'Maghrib to Isha' },
-  { name: 'ishaTillSleep', label: 'Isha until sleep' },
-] as const;
+import { updateAsrTiming, updateCalculationMethod, updateUserLocation } from '@/features/timetable/actions';
 
 const CALCULATION_METHODS = [
   { id: 1, name: 'University of Islamic Sciences, Karachi' },
@@ -42,9 +19,11 @@ const CALCULATION_METHODS = [
   { id: 14, name: 'Spiritual Administration of Muslims of Russia' },
 ];
 
-interface TimetableFormProps {
-  timetable: TimetableData;
-  prayerSettings: { locationName: string | null; hasLocation: boolean; calculationMethod: number; asrTiming: number };
+interface PrayerSettingsProps {
+  locationName: string | null;
+  hasLocation: boolean;
+  calculationMethod: number;
+  asrTiming: number;
 }
 
 /** The town at these coordinates, or null when it cannot be looked up. */
@@ -61,18 +40,17 @@ async function findPlace(latitude: number, longitude: number): Promise<string | 
   }
 }
 
-export default function TimetableForm({ timetable, prayerSettings }: TimetableFormProps) {
+export default function PrayerSettings(prayerSettings: PrayerSettingsProps) {
   const router = useRouter();
   const { showToast } = useToast();
   const [isPending, startTransition] = useTransition();
   const [isLocating, setIsLocating] = useState(false);
-  const [open, setOpen] = useState<'day' | 'prayers' | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
 
-  const save = (action: () => Promise<unknown>, close = false) => startTransition(async () => {
+  const save = (action: () => Promise<unknown>) => startTransition(async () => {
     try {
       await action();
       showToast('Saved', 'success');
-      if (close) setOpen(null);
       router.refresh();
     } catch {
       showToast('That was not saved. Try again.', 'error');
@@ -97,50 +75,12 @@ export default function TimetableForm({ timetable, prayerSettings }: TimetableFo
 
   return (
     <>
-      <button type="button" className="primary-btn" onClick={() => setOpen('day')}>Change my day</button>
-      <button type="button" className="secondary-btn" onClick={() => setOpen('prayers')}>
+      <button type="button" className="secondary-btn" onClick={() => setIsOpen(true)}>
         <MapPin size={18} /> {prayerSettings.locationName ?? (prayerSettings.hasLocation ? 'Prayer times' : 'Set location')}
       </button>
 
-      {open === 'day' && (
-        <Dialog title="My day" onClose={() => setOpen(null)} width={560}>
-          <form
-            className="form"
-            onSubmit={e => {
-              e.preventDefault();
-              const formData = new FormData(e.currentTarget);
-              save(() => updateTimeTable(formData), true);
-            }}
-          >
-            <div className="pair">
-              {TIMES.map(({ name, label }) => (
-                <label key={name} className="field">
-                  {label}
-                  <input type="time" name={name} className="search-input" defaultValue={timetable[name]} required />
-                </label>
-              ))}
-            </div>
-            <label className="field">
-              Gym
-              <select name="gymPreference" className="search-input" defaultValue={timetable.gymPreference}>
-                {GYM_OPTIONS.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
-              </select>
-            </label>
-            {ACTIVITIES.map(({ name, label }) => (
-              <label key={name} className="field">
-                {label}
-                <textarea name={name} className="search-input" style={{ minHeight: '80px' }} defaultValue={timetable[name]} />
-              </label>
-            ))}
-            <div className="dialog-actions" style={{ marginTop: 0 }}>
-              <button type="submit" className="primary-btn" disabled={isPending}>{isPending ? 'Saving…' : 'Save'}</button>
-            </div>
-          </form>
-        </Dialog>
-      )}
-
-      {open === 'prayers' && (
-        <Dialog title="Prayer times" onClose={() => setOpen(null)}>
+      {isOpen && (
+        <Dialog title="Prayer times" onClose={() => setIsOpen(false)}>
           <div className="form">
             <div className="field">
               Location

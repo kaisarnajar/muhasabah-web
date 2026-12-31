@@ -7,46 +7,6 @@ import { requireUser } from '@/features/auth/requireUser';
 import { getTodayDateString } from '@/lib/dateUtils';
 import { fetchPrayerDays } from './queries';
 
-export async function updateTimeTable(formData: FormData) {
-  const user = await requireUser();
-
-  const updateData: Record<string, string> = {};
-  const fields = [
-    'wakeUpTime', 'tillSunrise', 'sunriseTillOffice', 
-    'officeDeparture', 'officeReturn', 'gymPreference', 
-    'maghribToIsha', 'ishaTillSleep', 'sleepTime'
-  ];
-
-  for (const f of fields) {
-    const val = formData.get(f);
-    if (val !== null) {
-      updateData[f] = val as string;
-    }
-  }
-
-  await prisma.timeTable.upsert({
-    where: { userId: user.id },
-    update: updateData,
-    create: {
-      userId: user.id,
-      wakeUpTime: updateData.wakeUpTime || '05:00',
-      tillSunrise: updateData.tillSunrise || 'Dhikr & Quran reading',
-      sunriseTillOffice: updateData.sunriseTillOffice || 'Breakfast & prepare for office',
-      officeDeparture: updateData.officeDeparture || '09:00',
-      officeReturn: updateData.officeReturn || '17:00',
-      gymPreference: updateData.gymPreference || 'NONE',
-      maghribToIsha: updateData.maghribToIsha || 'Spiritual reading, family time',
-      ishaTillSleep: updateData.ishaTillSleep || 'Isha prayer, relaxation & family time',
-      sleepTime: updateData.sleepTime || '22:30',
-    }
-  });
-
-  revalidatePath('/');
-  revalidatePath('/timetable');
-
-  return { success: 'Time Table updated successfully.' };
-}
-
 export async function updateUserLocation(latitude: number, longitude: number, locationName: string | null) {
   const user = await requireUser();
 
@@ -56,7 +16,7 @@ export async function updateUserLocation(latitude: number, longitude: number, lo
   });
 
   revalidatePath('/');
-  revalidatePath('/timetable');
+  revalidatePath('/profile');
 
   return { success: 'Location updated successfully. Prayer times will now be synced.' };
 }
@@ -70,7 +30,7 @@ export async function updateCalculationMethod(methodId: number) {
   });
 
   revalidatePath('/');
-  revalidatePath('/timetable');
+  revalidatePath('/profile');
 
   return { success: 'Calculation method updated successfully. Prayer times will adjust immediately.' };
 }
@@ -84,7 +44,7 @@ export async function updateAsrTiming(school: number) {
   });
 
   revalidatePath('/');
-  revalidatePath('/timetable');
+  revalidatePath('/profile');
 
   return { success: 'Asr timing preference updated successfully.' };
 }
@@ -98,7 +58,7 @@ export async function updateHijriOffset(offset: number) {
   });
 
   revalidatePath('/');
-  revalidatePath('/timetable');
+  revalidatePath('/profile');
 
   return { success: 'Hijri offset updated successfully.' };
 }

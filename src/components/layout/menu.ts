@@ -20,7 +20,7 @@ export const MENU: MenuGroup[] = [
       { href: '/dua', label: 'Duas' },
     ],
   },
-  { label: 'Tasks', pages: [{ href: '/tasks', label: 'Weekend & care' }, { href: '/goals', label: 'Goals' }] },
+  { label: 'Tasks', pages: [{ href: '/tasks', label: 'Weekend & care' }] },
   { label: 'Money', pages: [{ href: '/transactions', label: 'Transactions' }, { href: '/debts', label: 'Ledger' }] },
   {
     label: 'Journal',
@@ -40,7 +40,7 @@ export const MENU: MenuGroup[] = [
     ],
   },
   { label: 'Body', pages: [{ href: '/fitness', label: 'Fitness' }, { href: '/relapse', label: 'Recovery' }] },
-  { label: 'Time', pages: [{ href: '/timetable', label: 'Timetable' }, { href: '/tools', label: 'Focus' }] },
+  { label: 'Time', pages: [{ href: '/tools', label: 'Focus' }] },
 ];
 
 /** The groups in the bar at the bottom of a phone; the rest are under More. */
