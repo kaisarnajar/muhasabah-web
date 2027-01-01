@@ -1,12 +1,12 @@
 'use client';
 
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, UserRound } from 'lucide-react';
+import { ArrowRight, Bell, ChevronDown, LogOut, Menu, UserRound } from 'lucide-react';
 import { logoutAction } from '@/features/auth/actions';
 import type { AppNotification } from '@/app/(dashboard)/layout';
-import { MENU, TAB_BAR, findPage } from './menu';
+import { MENU, TAB_BAR, findPage, type MenuPage } from './menu';
 
 type OpenMenu = 'alerts' | 'account' | 'more' | null;
 
@@ -28,6 +28,17 @@ function Alerts({ notifications }: { notifications: AppNotification[] }) {
   ));
 }
 
+const [today, ...groups] = MENU;
+
+function SideLink({ page, active }: { page: MenuPage; active: boolean }) {
+  return (
+    <Link href={page.href} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
+      <page.icon size={16} />
+      {page.label}
+    </Link>
+  );
+}
+
 /** Moves the open tab into the strip on a narrow screen. */
 const showTab = (tab: HTMLElement | null) => {
   const strip = tab?.parentElement;
@@ -43,6 +54,14 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
   const isToday = pathname === '/';
   const hasPages = current !== null && current.group.pages.length > 1;
   const inTabBar = TAB_BAR.some(group => group === current?.group);
+
+  const openGroup = current?.group.label ?? '';
+  const [expanded, setExpanded] = useState<Record<string, boolean>>({ [openGroup]: true });
+  const [lastGroup, setLastGroup] = useState(openGroup);
+  if (openGroup !== lastGroup) {
+    setLastGroup(openGroup);
+    setExpanded({ ...expanded, [openGroup]: true });
+  }
 
   useEffect(() => setOpen(null), [pathname]);
 
@@ -66,32 +85,28 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
     <>
       <header className="site-header">
         <div className="site-header-row">
-          <Link href="/" className="wordmark">Muhasabah</Link>
-          <nav className="group-links" aria-label="Main">
-            {MENU.map(group => (
-              <Fragment key={group.label}>
-                <Link
-                  href={group.pages[0].href}
-                  className={group === current?.group ? 'active' : ''}
-                  aria-current={group === current?.group && group.pages.length === 1 ? 'page' : undefined}
+          <Link href="/" className="wordmark">
+            Muhasabah
+            <small>Personal accountability</small>
+          </Link>
+          <nav className="side-nav" aria-label="Main">
+            <SideLink page={today.pages[0]} active={isToday} />
+            {groups.map(group => (
+              <div key={group.label} className="side-group">
+                <button
+                  type="button"
+                  onClick={() => setExpanded({ ...expanded, [group.label]: !expanded[group.label] })}
+                  aria-expanded={Boolean(expanded[group.label])}
                 >
                   {group.label}
-                </Link>
-                {group === current?.group && group.pages.length > 1 && (
-                  <span className="side-pages">
-                    {group.pages.map(page => (
-                      <Link
-                        key={page.href}
-                        href={page.href}
-                        className={page === current.page ? 'active' : ''}
-                        aria-current={page === current.page ? 'page' : undefined}
-                      >
-                        {page.label}
-                      </Link>
-                    ))}
-                  </span>
+                  <ChevronDown size={12} />
+                </button>
+                {expanded[group.label] && (
+                  <div className="side-pages">
+                    {group.pages.map(page => <SideLink key={page.href} page={page} active={page === current?.page} />)}
+                  </div>
                 )}
-              </Fragment>
+              </div>
             ))}
           </nav>
           <div className="header-actions" ref={menuRef}>
@@ -155,16 +170,25 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
 
       {open === 'more' && (
         <div className="more-sheet">
+          <h1>More</h1>
           {MENU.filter(group => !TAB_BAR.includes(group)).map(group => (
             <section key={group.label}>
-              <h2>{group.label}</h2>
-              {group.pages.map(page => <Link key={page.href} href={page.href}>{page.label}</Link>)}
+              <h2 className="kicker">{group.label}</h2>
+              {group.pages.map(page => (
+                <Link key={page.href} href={page.href} onClick={() => setOpen(null)}>
+                  <page.icon size={22} /> {page.label} <ArrowRight size={18} className="go" />
+                </Link>
+              ))}
             </section>
           ))}
           <section>
-            <h2>Account</h2>
-            <Link href="/profile">Profile</Link>
-            <button type="button" onClick={() => logoutAction()}>Sign out</button>
+            <h2 className="kicker">Account</h2>
+            <Link href="/profile" onClick={() => setOpen(null)}>
+              <UserRound size={22} /> Profile <ArrowRight size={18} className="go" />
+            </Link>
+            <button type="button" onClick={() => logoutAction()}>
+              <LogOut size={22} /> Sign out <ArrowRight size={18} className="go" />
+            </button>
           </section>
         </div>
       )}
@@ -176,6 +200,7 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
             className={open !== 'more' && group === current?.group ? 'active' : ''}
             onClick={() => setOpen(null)}
           >
+            <span><group.icon size={22} /></span>
             {group.label}
           </Link>
         ))}
@@ -185,6 +210,7 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
           onClick={() => toggle('more')}
           aria-expanded={open === 'more'}
         >
+          <span><Menu size={22} /></span>
           More
         </button>
       </nav>
