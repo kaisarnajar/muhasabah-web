@@ -41,6 +41,7 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
 
   const current = findPage(pathname);
   const isToday = pathname === '/';
+  const hasPages = current !== null && current.group.pages.length > 1;
   const inTabBar = TAB_BAR.some(group => group === current?.group);
 
   useEffect(() => setOpen(null), [pathname]);
@@ -63,7 +64,7 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
 
   return (
     <>
-      <header className={`site-header ${isToday ? 'on-deep' : ''}`}>
+      <header className="site-header">
         <div className="site-header-row">
           <Link href="/" className="wordmark">Muhasabah</Link>
           <nav className="group-links" aria-label="Main">
@@ -131,8 +132,9 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
       {!isToday && (
         <div className="page-band">
           <div className="page-band-inner">
-            <h1>{current?.group.label ?? 'Profile'}</h1>
-            {current && (
+            {hasPages && <p className="kicker">{current.group.label}</p>}
+            <h1>{hasPages ? current.page.label : current?.group.label ?? 'Profile'}</h1>
+            {hasPages && (
               <nav className="page-tabs" aria-label={current.group.label}>
                 {current.group.pages.map(page => (
                   <Link
