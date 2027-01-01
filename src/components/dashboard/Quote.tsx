@@ -5,11 +5,12 @@ export default function Quote() {
       <p className="arabic-text" lang="ar">
         حَاسِبُوا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوا، وَزِنُوا أَعْمَالَكُمْ قَبْلَ أَنْ تُوزَنَ عَلَيْكُمْ
       </p>
+      <i className="divider" aria-hidden="true" />
       <blockquote>
         “Hold yourselves accountable before you are held accountable, and weigh your deeds before they are weighed
         against you.”
       </blockquote>
-      <figcaption>Umar ibn al-Khattab رضي الله عنه</figcaption>
+      <figcaption>Umar ibn al-Khattab <span className="arabic-inline" lang="ar">رضي الله عنه</span></figcaption>
     </figure>
   );
 }

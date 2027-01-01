@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { CalendarDays } from 'lucide-react';
 import IslamicMonthPopup from '@/features/religious/components/IslamicMonthPopup';
 import { getHijriDateString, getHijriMonthNumber, ISLAMIC_MONTHS } from '@/lib/hijri';
 
@@ -12,7 +13,7 @@ export default function HijriDate({ offset }: { offset: number }) {
 
   return (
     <>
-      <div className="section-head"><h2>{getHijriDateString(today, offset)}</h2></div>
+      <div className="section-head"><span className="card-icon"><CalendarDays size={20} /></span><h2>{getHijriDateString(today, offset)}</h2></div>
       <div className="months">
         {ISLAMIC_MONTHS.map((name, index) => (
           <button
