@@ -1,46 +1,56 @@
+import {
+  ArrowLeftRight, BookHeart, BookOpen, BriefcaseBusiness, Coins, Dumbbell, FileText, GraduationCap, House, Leaf, ListChecks,
+  MoonStar, NotebookPen, NotebookText, PencilLine, Scale, Sprout, StickyNote, SunMoon, Sunrise, Timer, type LucideIcon,
+} from 'lucide-react';
+
 export interface MenuPage {
   href: string;
   label: string;
+  icon: LucideIcon;
 }
 
 export interface MenuGroup {
   label: string;
+  icon: LucideIcon;
   pages: MenuPage[];
 }
 
-/** Every page, in the eight groups of the menu. The first page of a group is where its link goes. */
+/** Every page, in the eight groups of the menu. The first page of a group is where its button on a phone goes. */
 export const MENU: MenuGroup[] = [
-  { label: 'Today', pages: [{ href: '/', label: 'Today' }] },
+  { label: 'Today', icon: House, pages: [{ href: '/', label: 'Today', icon: House }] },
   {
     label: 'Deen',
+    icon: MoonStar,
     pages: [
-      { href: '/religious', label: 'Prayers' },
-      { href: '/religious/azkaar/morning-evening', label: 'Morning & evening' },
-      { href: '/religious/azkaar/sleeping', label: 'Before sleep' },
-      { href: '/dua', label: 'Duas' },
+      { href: '/religious', label: 'Prayers', icon: SunMoon },
+      { href: '/religious/azkaar/morning-evening', label: 'Morning & evening', icon: Sunrise },
+      { href: '/religious/azkaar/sleeping', label: 'Before sleep', icon: MoonStar },
+      { href: '/dua', label: 'Duas', icon: BookHeart },
     ],
   },
-  { label: 'Tasks', pages: [{ href: '/tasks', label: 'Weekend & care' }] },
-  { label: 'Money', pages: [{ href: '/transactions', label: 'Transactions' }, { href: '/debts', label: 'Ledger' }] },
+  { label: 'Tasks', icon: ListChecks, pages: [{ href: '/tasks', label: 'Weekend & care', icon: ListChecks }] },
+  { label: 'Money', icon: Coins, pages: [{ href: '/transactions', label: 'Transactions', icon: ArrowLeftRight }, { href: '/debts', label: 'Ledger', icon: Scale }] },
   {
     label: 'Journal',
+    icon: NotebookPen,
     pages: [
-      { href: '/journal/religious', label: 'Religious' },
-      { href: '/journal/learning', label: 'Career' },
-      { href: '/journal/office', label: 'Office' },
-      { href: '/journal/misc', label: 'Misc' },
+      { href: '/journal/religious', label: 'Religious', icon: Leaf },
+      { href: '/journal/learning', label: 'Career', icon: GraduationCap },
+      { href: '/journal/office', label: 'Office', icon: BriefcaseBusiness },
+      { href: '/journal/misc', label: 'Misc', icon: PencilLine },
     ],
   },
   {
     label: 'Library',
+    icon: NotebookText,
     pages: [
-      { href: '/notes', label: 'Notes' },
-      { href: '/books', label: 'Books' },
-      { href: '/documents', label: 'Documents' },
+      { href: '/notes', label: 'Notes', icon: StickyNote },
+      { href: '/books', label: 'Books', icon: BookOpen },
+      { href: '/documents', label: 'Documents', icon: FileText },
     ],
   },
-  { label: 'Body', pages: [{ href: '/fitness', label: 'Fitness' }, { href: '/relapse', label: 'Recovery' }] },
-  { label: 'Time', pages: [{ href: '/tools', label: 'Focus' }] },
+  { label: 'Body', icon: Dumbbell, pages: [{ href: '/fitness', label: 'Fitness', icon: Dumbbell }, { href: '/relapse', label: 'Recovery', icon: Sprout }] },
+  { label: 'Time', icon: Timer, pages: [{ href: '/tools', label: 'Focus', icon: Timer }] },
 ];
 
 /** The groups in the bar at the bottom of a phone; the rest are under More. */
