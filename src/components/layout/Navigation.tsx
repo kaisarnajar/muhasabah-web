@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { Bell, UserRound } from 'lucide-react';
 import { logoutAction } from '@/features/auth/actions';
 import type { AppNotification } from '@/app/(dashboard)/layout';
-import Sprig from './Sprig';
 import { MENU, TAB_BAR, findPage } from './menu';
 
 type OpenMenu = 'alerts' | 'account' | 'more' | null;
@@ -131,7 +130,6 @@ export default function Navigation({ notifications }: { notifications: AppNotifi
 
       {!isToday && (
         <div className="page-band">
-          <Sprig />
           <div className="page-band-inner">
             <h1>{current?.group.label ?? 'Profile'}</h1>
             {current && (

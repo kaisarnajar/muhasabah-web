@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Personal Accountability, Spiritual Faith and Productivity Tracker',
     start_url: '/',
     display: 'standalone',
-    background_color: '#eef6ea',
-    theme_color: '#12372a',
+    background_color: '#f7f4ec',
+    theme_color: '#0a4936',
     orientation: 'portrait',
     icons: [
       {
