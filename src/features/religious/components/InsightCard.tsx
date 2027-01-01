@@ -10,7 +10,7 @@ interface InsightCardProps {
 /** The latest few lines the user wrote about a period, with the rest behind "See all". */
 export default function InsightCard({ title, entries, emptyText, onClick }: InsightCardProps) {
   return (
-    <section>
+    <section className="panel">
       <div className="section-head">
         <h2>{title}</h2>
         {entries.length > 0 && <button type="button" className="text-btn" onClick={onClick}>See all {entries.length}</button>}

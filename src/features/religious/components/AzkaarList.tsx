@@ -10,7 +10,7 @@ export default function AzkaarList({ azkaar, defaultReference }: AzkaarListProps
     <div className="container-max">
       <ol className="azkaar">
         {azkaar.map((item, index) => (
-          <li key={item.id}>
+          <li key={item.id} className="panel">
             <h2><span className="num text-on-surface-variant">{index + 1}.</span> {item.title}</h2>
             <p className="arabic-text" lang="ar">{item.arabic}</p>
             <p className="text-on-surface-variant" style={{ fontStyle: 'italic' }}>{item.transliteration}</p>

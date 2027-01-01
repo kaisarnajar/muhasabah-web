@@ -63,7 +63,7 @@ export default function SpiritualDashboard({
 
   return (
     <div>
-      <section>
+      <section className="panel">
         <div className="section-head first">
           <h2>Today</h2>
           <span>{completedCount} of {totalCount} done</span>
@@ -105,9 +105,11 @@ export default function SpiritualDashboard({
           />
         </span>
       </div>
-      <PrayerStats stats={prayerStats(days, range)} onOpen={setActiveStatsDetail} />
+      <div className="panel" style={{ marginBottom: '20px', paddingBlock: '8px' }}>
+        <PrayerStats stats={prayerStats(days, range)} onOpen={setActiveStatsDetail} />
+      </div>
 
-      <div className="entries two">
+      <div className="insights">
         <InsightCard
           title="Good deeds"
           entries={goodDeeds}
