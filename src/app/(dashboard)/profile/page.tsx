@@ -10,22 +10,26 @@ export default async function Profile() {
 
   return (
     <div className="container-max" style={{ maxWidth: '640px' }}>
-      <h2 className="display" style={{ fontSize: '40px', lineHeight: 1.2, marginBottom: '16px' }}>{user.name}</h2>
-      <Facts items={[
-        ['Email', user.email],
-        ['Here since', user.createdAt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })],
-      ]} />
-      <UpdateProfileForm name={user.name} email={user.email} />
-      <div className="section-head"><h2>Prayer times and Hijri date</h2></div>
-      <div className="toolbar">
-        <PrayerSettings
-          locationName={user.locationName}
-          hasLocation={user.latitude !== null}
-          calculationMethod={user.calculationMethod ?? 1}
-          asrTiming={user.asrTiming ?? 0}
-        />
-        <HijriAdjust offset={user.hijriOffset} />
-      </div>
+      <section className="panel">
+        <h2 className="display" style={{ fontSize: '32px', lineHeight: 1.2, marginBottom: '12px' }}>{user.name}</h2>
+        <Facts items={[
+          ['Email', user.email],
+          ['Here since', user.createdAt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })],
+        ]} />
+        <UpdateProfileForm name={user.name} email={user.email} />
+      </section>
+      <section className="panel" style={{ marginTop: '20px' }}>
+        <div className="section-head"><h2>Prayer times and Hijri date</h2></div>
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <PrayerSettings
+            locationName={user.locationName}
+            hasLocation={user.latitude !== null}
+            calculationMethod={user.calculationMethod ?? 1}
+            asrTiming={user.asrTiming ?? 0}
+          />
+          <HijriAdjust offset={user.hijriOffset} />
+        </div>
+      </section>
     </div>
   );
 }

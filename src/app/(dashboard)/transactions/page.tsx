@@ -190,7 +190,7 @@ export default async function TransactionsPage(props: { searchParams?: Promise<{
         </section>
 
         {byCategory.length > 0 && (
-          <section>
+          <section className="panel" style={{ alignSelf: 'start' }}>
             <div className="section-head"><h2>{activeTab === 'INCOME' ? 'Where it came from' : 'Where it went'}</h2></div>
             {byCategory.map(([name, amount]) => (
               <Link

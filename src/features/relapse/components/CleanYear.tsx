@@ -26,7 +26,7 @@ export default function CleanYear({ logs }: { logs: RelapseLog[] }) {
   const cleanDays = weeks.flat().filter(day => day && stateOf(day) === 'clean').length;
 
   return (
-    <section>
+    <section className="panel">
       <div className="section-head">
         <h2>{cleanDays} clean {cleanDays === 1 ? 'day' : 'days'} in {year}</h2>
         <span className="picker">
