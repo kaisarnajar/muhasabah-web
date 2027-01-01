@@ -2,10 +2,10 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Maximize2, Minimize2, Minus, Pause, Play, Plus, Volume2, VolumeX } from 'lucide-react';
-import GoalTree from '@/components/ui/GoalTree';
 import { addFocusSession } from '@/features/tools/actions';
 import { useToast } from '@/context/ToastContext';
 import { FocusSession } from '@prisma/client';
+import FocusRing from './FocusRing';
 
 interface PomodoroTimerProps {
   onSessionComplete?: (newSession: FocusSession) => void;
@@ -254,8 +254,9 @@ export default function PomodoroTimer({ onSessionComplete }: PomodoroTimerProps)
 
   return (
     <div ref={containerRef} className={`focus ${isFullscreen ? 'full' : ''}`}>
-      <GoalTree progress={Math.round(progress * 100)} />
-      <p className="display num clock" role="timer">{formatTime(secondsLeft)}</p>
+      <FocusRing progress={Math.round(progress * 1000) / 10}>
+        <p className="display num clock" role="timer">{formatTime(secondsLeft)}</p>
+      </FocusRing>
 
       {!hasStarted && !isRunning && (
         <div className="controls">
