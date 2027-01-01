@@ -6,7 +6,7 @@ A personal website for taking account of the day: prayers and habits, tasks, one
 
 | Group | Pages |
 |---|---|
-| Today | The words of Umar, the goal with its full tree, the five prayers, the fixed day around them, the Hijri months, the weekend list and the month's balance. Reminders are behind the bell. |
+| Today | The words of Umar, the goal, the five prayers, the fixed day around them, the Hijri months, the weekend list and the month's balance. Reminders are behind the bell. |
 | Deen | Prayers and habits with their history, morning, evening and bedtime azkaar, and your own duas |
 | Tasks | The weekend list and care reminders |
 | Money | Income and expenses with filters and a CSV export, and a ledger of who owes whom |
@@ -62,7 +62,7 @@ The seed makes `test1@example.com` with a full set of data and `test2@example.co
 ## Look
 
 - Colours, fonts and shared classes are at the top of `src/app/globals.css`. Light and dark follow the device.
-- Young Serif for titles, Figtree for numbers and the rest, an IndoPak font for Arabic.
+- Source Serif 4 for titles, Poppins for the rest, an IndoPak font for Arabic: the same files as the Darse Quran Academy website.
 - Lists are plain rows with a line between them. A row opens a dialog, and editing and deleting are in there.
 - Every dialog is `Dialog`, and every form in one is `DialogForm`, which saves the fields by their names.
 - Amounts are always shown with `formatMoney`, in rupees.
