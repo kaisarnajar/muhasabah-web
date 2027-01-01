@@ -14,6 +14,8 @@ const sourceSerif = localFont({
 const indoPak = localFont({
   src: '../../public/fonts/indopak-nastaleeq.woff2',
   weight: '400',
+  // Its brackets, hyphen and digits are blank, so another font draws them.
+  declarations: [{ prop: 'unicode-range', value: 'U+20, U+600-65F, U+66A-6FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF' }],
   variable: '--font-indo-pak',
 });
 
